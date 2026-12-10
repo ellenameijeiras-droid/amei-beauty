@@ -31,7 +31,6 @@ export default function HomePage() {
       .catch(console.error);
   }, []);
 
-  // Total de slides: 1 (Banner Principal) + produtos em destaque (até 5)
   const featuredProducts = products.slice(0, 5);
   const totalSlides = 1 + featuredProducts.length;
 
@@ -50,8 +49,8 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* Banner Rotativo Oficial (Banner Principal sem cortes + Produtos) */}
-      <section className="max-w-7xl mx-auto px-4 pt-6">
+      {/* Banner Rotativo Compacto (Proporção intacta + Produtos) */}
+      <section className="max-w-4xl mx-auto px-4 pt-5">
         <div className="relative overflow-hidden rounded-3xl border border-taupe-light shadow-sm bg-surface">
           {currentSlide === 0 ? (
             <Link href="/categoria/todos" className="block">
@@ -66,31 +65,31 @@ export default function HomePage() {
               const item = featuredProducts[currentSlide - 1];
               if (!item) return null;
               return (
-                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[440px] gap-8">
-                  <div className="space-y-4 text-left">
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-12 py-8 sm:py-10 min-h-[280px] sm:min-h-[360px] gap-6">
+                  <div className="space-y-3 text-left">
                     <span className="inline-flex items-center gap-1.5 bg-rose-soft text-graphite text-xs font-semibold px-3 py-1 rounded-full">
-                      <ShieldCheck className="w-4 h-4 text-sage" /> Destaque •{" "}
+                      <ShieldCheck className="w-3.5 h-3.5 text-sage" /> Destaque •{" "}
                       {item.originCountry}
                     </span>
-                    <p className="text-xs font-bold uppercase tracking-wider text-clay">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-clay">
                       {item.brand} • {item.categoryLabel}
                     </p>
-                    <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-graphite leading-tight">
+                    <h2 className="font-serif text-xl sm:text-3xl font-semibold text-graphite leading-tight">
                       {item.name}
                     </h2>
-                    <p className="text-sm text-graphite-muted max-w-md line-clamp-2">
+                    <p className="text-xs sm:text-sm text-graphite-muted max-w-md line-clamp-2">
                       {item.subtitle}
                     </p>
-                    <div className="pt-1">
-                      <span className="text-2xl sm:text-3xl font-bold text-sage">
+                    <div className="pt-0.5">
+                      <span className="text-xl sm:text-2xl font-bold text-sage">
                         R$ {item.pricePix.toFixed(2).replace(".", ",")}
                       </span>{" "}
                       <span className="text-xs text-graphite-muted">no Pix</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
                       <Link
                         href={`/produto/${item.slug}`}
-                        className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-sm px-6 py-3 rounded-full transition"
+                        className="inline-flex items-center gap-1.5 bg-sage hover:bg-sage-hover text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition"
                       >
                         Ver produto <ArrowRight className="w-4 h-4" />
                       </Link>
@@ -106,16 +105,16 @@ export default function HomePage() {
                             imageUrl: item.imageUrl,
                           })
                         }
-                        className="inline-flex items-center gap-2 bg-surface hover:bg-rose-soft border border-taupe text-graphite font-semibold text-sm px-5 py-3 rounded-full transition"
+                        className="inline-flex items-center gap-1.5 bg-surface hover:bg-rose-soft border border-taupe text-graphite font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition"
                       >
-                        <ShoppingBag className="w-4 h-4 text-clay" /> Comprar agora
+                        <ShoppingBag className="w-3.5 h-3.5 text-clay" /> Comprar agora
                       </button>
                     </div>
                   </div>
 
                   <Link
                     href={`/produto/${item.slug}`}
-                    className="flex items-center justify-center h-60 sm:h-80"
+                    className="flex items-center justify-center h-48 sm:h-64"
                   >
                     <img
                       src={item.imageUrl}
@@ -135,7 +134,7 @@ export default function HomePage() {
             aria-label="Banner anterior"
             className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             type="button"
@@ -143,19 +142,19 @@ export default function HomePage() {
             aria-label="Próximo banner"
             className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
 
           {/* Indicadores (Bolinhas) */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-taupe-light">
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface/80 backdrop-blur-sm px-3 py-1 rounded-full border border-taupe-light">
             {Array.from({ length: totalSlides }).map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setCurrentSlide(idx)}
                 aria-label={`Ir para slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  currentSlide === idx ? "w-6 bg-sage" : "w-2 bg-taupe"
+                className={`h-1.5 rounded-full transition-all ${
+                  currentSlide === idx ? "w-5 bg-sage" : "w-1.5 bg-taupe"
                 }`}
               />
             ))}
@@ -164,7 +163,7 @@ export default function HomePage() {
       </section>
 
       {/* Atalhos Rápidos dos 3 Nichos + Quiz */}
-      <section className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { title: "Skincare Coreano", sub: "K-Beauty original", href: "/categoria/skincare-coreano" },
           { title: "Haircare", sub: "Coreia & Japão (J-Beauty)", href: "/categoria/haircare" },
