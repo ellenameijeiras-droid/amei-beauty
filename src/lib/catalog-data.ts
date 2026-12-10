@@ -102,4 +102,10 @@ export const INITIAL_PRODUCTS: Product[] = [
     origin: 'Original • Coreia do Sul',
     originCountry: 'Coreia do Sul',
     shortDescription: 'Kit com 4 máscaras em gel iluminadoras com ácido kójico e cúrcuma',
-    description: 'Combo com 4 unidades da
+    description: 'Combo com 4 unidades da máscara Medicube Kojic Acid Turmeric para clarear e uniformizar a pele.',
+    priceCard: 160,
+    pricePix: 152,
+    imageUrl: P3,
+    images: [P3],
+    badge: 'Kit 4 Unidades',
+    featured: true
