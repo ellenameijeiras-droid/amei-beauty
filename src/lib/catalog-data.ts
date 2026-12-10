@@ -1,8 +1,10 @@
 export interface ProductVariant {
   id: string;
+  name: string;
   label: string;
   priceCard: number;
   pricePix: number;
+  stock?: number;
 }
 
 export interface Product {
@@ -27,7 +29,7 @@ export interface Product {
   volume?: string;
   benefits?: string[];
   howToUse?: string;
-  variants?: ProductVariant[];
+  variants: ProductVariant[];
 }
 
 const IMG_PDRN =
@@ -71,8 +73,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     howToUse:
       'Aplique sobre a pele limpa e tonificada por 20 a 30 minutos e massageie o sérum restante.',
     variants: [
-      { id: 'medicube-pdrn-1un', label: '1 Unidade (28g)', priceCard: 40.0, pricePix: 38.0 },
-      { id: 'medicube-pdrn-4un', label: 'Caixa com 4 Unidades', priceCard: 160.0, pricePix: 152.0 },
+      { id: 'medicube-pdrn-1un', name: '1 Unidade (28g)', label: '1 Unidade (28g)', priceCard: 40.0, pricePix: 38.0, stock: 20 },
+      { id: 'medicube-pdrn-4un', name: 'Caixa com 4 Unidades', label: 'Caixa com 4 Unidades', priceCard: 160.0, pricePix: 152.0, stock: 10 },
     ],
   },
   {
@@ -104,8 +106,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     howToUse:
       'Ajuste a máscara sobre o rosto limpo, deixe agir por 20 minutos e remova massageando suavemente.',
     variants: [
-      { id: 'numbuzin-no9-1un', label: '1 Unidade', priceCard: 40.0, pricePix: 38.0 },
-      { id: 'numbuzin-no9-4un', label: 'Caixa com 4 Unidades', priceCard: 160.0, pricePix: 152.0 },
+      { id: 'numbuzin-no9-1un', name: '1 Unidade', label: '1 Unidade', priceCard: 40.0, pricePix: 38.0, stock: 20 },
+      { id: 'numbuzin-no9-4un', name: 'Caixa com 4 Unidades', label: 'Caixa com 4 Unidades', priceCard: 160.0, pricePix: 152.0, stock: 10 },
     ],
   },
   {
@@ -135,6 +137,9 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Kit econômico com 4 máscaras',
     ],
     howToUse: 'Aplique sobre a pele limpa à noite por 20 a 30 minutos e retire sem enxaguar.',
+    variants: [
+      { id: 'kit-4-kojic-un', name: 'Kit 4 Unidades (28g)', label: 'Kit 4 Unidades (28g)', priceCard: 160.0, pricePix: 152.0, stock: 15 },
+    ],
   },
 ];
 
