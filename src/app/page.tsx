@@ -2,7 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ShieldCheck, Sparkles, ShoppingBag, Heart, ArrowRight } from "lucide-react";
+import {
+  ShieldCheck,
+  Sparkles,
+  ShoppingBag,
+  Heart,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { DEMO_PRODUCTS } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
@@ -10,6 +18,7 @@ import { useStore } from "@/context/StoreContext";
 export default function HomePage() {
   const { addToCart, toggleWishlist, wishlist } = useStore();
   const [products, setProducts] = useState(DEMO_PRODUCTS);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
     fetch("/api/products")
@@ -22,17 +31,136 @@ export default function HomePage() {
       .catch(console.error);
   }, []);
 
+  // Total de slides: 1 (Banner Principal) + produtos em destaque (até 5)
+  const featuredProducts = products.slice(0, 5);
+  const totalSlides = 1 + featuredProducts.length;
+
+  useEffect(() => {
+    if (totalSlides <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [totalSlides]);
+
+  const prevSlide = () =>
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  const nextSlide = () =>
+    setCurrentSlide((prev) => (prev + 1) % totalSlides);
+
   return (
     <SiteShell>
-      {/* Banner Principal Oficial da Amei Beauty */}
+      {/* Banner Rotativo Oficial (Banner Principal sem cortes + Produtos) */}
       <section className="max-w-7xl mx-auto px-4 pt-6">
-        <Link href="/categoria/todos" className="block overflow-hidden rounded-3xl border border-taupe-light shadow-sm">
-          <img
-            src="/images/banner-principal.jpg"
-            alt="Amei Beauty - Cuidado, inovação e beleza em um só lugar"
-            className="w-full max-h-[540px] object-cover"
-          />
-        </Link>
+        <div className="relative overflow-hidden rounded-3xl border border-taupe-light shadow-sm bg-surface">
+          {currentSlide === 0 ? (
+            <Link href="/categoria/todos" className="block">
+              <img
+                src="/images/banner-principal.jpg"
+                alt="Amei Beauty - Cuidado, inovação e beleza em um só lugar"
+                className="w-full h-auto block"
+              />
+            </Link>
+          ) : (
+            (() => {
+              const item = featuredProducts[currentSlide - 1];
+              if (!item) return null;
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[440px] gap-8">
+                  <div className="space-y-4 text-left">
+                    <span className="inline-flex items-center gap-1.5 bg-rose-soft text-graphite text-xs font-semibold px-3 py-1 rounded-full">
+                      <ShieldCheck className="w-4 h-4 text-sage" /> Destaque •{" "}
+                      {item.originCountry}
+                    </span>
+                    <p className="text-xs font-bold uppercase tracking-wider text-clay">
+                      {item.brand} • {item.categoryLabel}
+                    </p>
+                    <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-graphite leading-tight">
+                      {item.name}
+                    </h2>
+                    <p className="text-sm text-graphite-muted max-w-md line-clamp-2">
+                      {item.subtitle}
+                    </p>
+                    <div className="pt-1">
+                      <span className="text-2xl sm:text-3xl font-bold text-sage">
+                        R$ {item.pricePix.toFixed(2).replace(".", ",")}
+                      </span>{" "}
+                      <span className="text-xs text-graphite-muted">no Pix</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <Link
+                        href={`/produto/${item.slug}`}
+                        className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-sm px-6 py-3 rounded-full transition"
+                      >
+                        Ver produto <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <button
+                        onClick={() =>
+                          addToCart({
+                            variantId: item.variants[0].id,
+                            productSlug: item.slug,
+                            productName: item.name,
+                            variantName: item.variants[0].name,
+                            pricePix: item.variants[0].pricePix,
+                            priceCard: item.variants[0].priceCard,
+                            imageUrl: item.imageUrl,
+                          })
+                        }
+                        className="inline-flex items-center gap-2 bg-surface hover:bg-rose-soft border border-taupe text-graphite font-semibold text-sm px-5 py-3 rounded-full transition"
+                      >
+                        <ShoppingBag className="w-4 h-4 text-clay" /> Comprar agora
+                      </button>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={`/produto/${item.slug}`}
+                    className="flex items-center justify-center h-60 sm:h-80"
+                  >
+                    <img
+                      src={item.imageUrl}
+                      alt={item.name}
+                      className="max-h-full max-w-full object-contain rounded-2xl drop-shadow-md transition-transform duration-300 hover:scale-105"
+                    />
+                  </Link>
+                </div>
+              );
+            })()
+          )}
+
+          {/* Setas de Navegação */}
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Banner anterior"
+            className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Próximo banner"
+            className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Indicadores (Bolinhas) */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-taupe-light">
+            {Array.from({ length: totalSlides }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setCurrentSlide(idx)}
+                aria-label={`Ir para slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  currentSlide === idx ? "w-6 bg-sage" : "w-2 bg-taupe"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Atalhos Rápidos dos 3 Nichos + Quiz */}
