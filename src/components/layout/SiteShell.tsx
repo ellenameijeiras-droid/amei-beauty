@@ -54,7 +54,7 @@ export function SiteShell({
         <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <img
-              src="/images/logo-amei.jpg"
+              src="/images/logo-amei.svg"
               alt="Amei Beauty"
               className="h-12 sm:h-14 w-auto object-contain rounded-lg"
             />
@@ -207,7 +207,7 @@ export function SiteShell({
         <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3">
             <img
-              src="/images/logo-amei.jpg"
+              src="/images/logo-amei.svg"
               alt="Amei Beauty"
               className="h-16 w-auto object-contain rounded-lg"
             />
