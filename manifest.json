@@ -1,0 +1,9 @@
+{
+  "name": "Amei Beauty",
+  "short_name": "Amei Beauty",
+  "description": "Beleza que faz sentido - Skincare Coreano, Haircare e Perfumes Árabes Originais",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F4",
+  "theme_color": "#98A988"
+}
