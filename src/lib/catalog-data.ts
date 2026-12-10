@@ -102,3 +102,5 @@ export const INITIAL_PRODUCTS: Product[] = [
     featured: true,
   },
 ];
+
+export const DEMO_PRODUCTS = INITIAL_PRODUCTS;
