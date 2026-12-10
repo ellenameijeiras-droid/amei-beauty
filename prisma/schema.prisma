@@ -1,0 +1,355 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  SUPPORT
+  FINANCE
+  ADMIN
+}
+
+enum Niche {
+  SKINCARE
+  HAIRCARE
+  PERFUME
+}
+
+enum AffiliateTier {
+  BRONZE
+  PRATA
+  OURO
+}
+
+enum AffiliateStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum ClubTier {
+  NONE
+  GOLD
+  BLACK
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  PIX
+  CREDIT_CARD
+}
+
+enum LedgerType {
+  CREDIT
+  REVERSAL
+  PAYOUT_HOLD
+  PAYOUT_RELEASE
+}
+
+enum LedgerStatus {
+  PENDING_HOLD
+  AVAILABLE
+  REVERSED
+  PAID
+}
+
+enum PayoutStatus {
+  REQUESTED
+  APPROVED
+  PAID
+  REJECTED
+}
+
+model User {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  passwordHash    String
+  cpf             String?   @unique
+  phone           String?
+  role            UserRole  @default(CUSTOMER)
+  clubTier        ClubTier  @default(NONE)
+  skinHairProfile Json?
+  lgpdConsentAt   DateTime?
+  anonymizedAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  addresses           Address[]
+  orders              Order[]
+  reviews             Review[]
+  wishlist            WishlistItem[]
+  affiliateProfile    AffiliateProfile?
+  customerAttribution CustomerAttribution?
+}
+
+model Address {
+  id           String  @id @default(cuid())
+  userId       String
+  label        String  @default("Casa")
+  zipCode      String
+  street       String
+  number       String
+  complement   String?
+  neighborhood String
+  city         String
+  state        String
+  isDefault    Boolean @default(false)
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  niche    Niche
+  products Product[]
+}
+
+model Brand {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  originCountry String
+  description   String?
+  products      Product[]
+}
+
+model Product {
+  id                 String    @id @default(cuid())
+  slug               String    @unique
+  name               String
+  subtitle           String?
+  description        String    @db.Text
+  niche              Niche
+  categoryId         String
+  brandId            String
+  originCountry      String
+  barcode            String?
+  isOriginalSeal     Boolean   @default(true)
+  provenanceNote     String    @default("Importação oficial com selo de autenticidade e rastreabilidade de lote.")
+  attributes         Json
+  avgConsumptionDays Int       @default(45)
+  isDailyDeal        Boolean   @default(false)
+  dailyDealEndsAt    DateTime?
+  isFeatured         Boolean   @default(false)
+  active             Boolean   @default(true)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  category Category         @relation(fields: [categoryId], references: [id])
+  brand    Brand            @relation(fields: [brandId], references: [id])
+  variants ProductVariant[]
+  reviews  Review[]
+  wishlist WishlistItem[]
+}
+
+model ProductVariant {
+  id                   String   @id @default(cuid())
+  productId            String
+  sku                  String   @unique
+  name                 String
+  volumeText           String
+  isDecant             Boolean  @default(false)
+  priceCard            Decimal  @db.Decimal(10, 2)
+  pricePix             Decimal  @db.Decimal(10, 2)
+  compareAtPrice       Decimal? @db.Decimal(10, 2)
+  weightGrams          Int      @default(150)
+  isFreeSampleEligible Boolean  @default(false)
+  imageUrl             String
+
+  product    Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  batches    ProductBatch[]
+  orderItems OrderItem[]
+}
+
+model ProductBatch {
+  id                String   @id @default(cuid())
+  variantId         String
+  batchCode         String
+  expiresAt         DateTime
+  quantityAvailable Int
+  createdAt         DateTime @default(now())
+
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@index([variantId, expiresAt])
+}
+
+model Order {
+  id                    String        @id @default(cuid())
+  orderNumber           String        @unique
+  userId                String
+  status                OrderStatus   @default(PENDING_PAYMENT)
+  paymentMethod         PaymentMethod
+  subtotal              Decimal       @db.Decimal(10, 2)
+  shippingCost          Decimal       @db.Decimal(10, 2)
+  discountAmount        Decimal       @default(0) @db.Decimal(10, 2)
+  totalAmount           Decimal       @db.Decimal(10, 2)
+  couponCode            String?
+  shippingAddress       Json
+  trackingCode          String?
+  asaasPaymentId        String?       @unique
+  pixQrCodeBase64       String?       @db.Text
+  pixCopyPaste          String?       @db.Text
+  paidAt                DateTime?
+  attributedAffiliateId String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  user        User               @relation(fields: [userId], references: [id])
+  items       OrderItem[]
+  ledgerItems CommissionLedger[]
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  variantId    String
+  productName  String
+  variantName  String
+  batchCode    String?
+  quantity     Int
+  unitPrice    Decimal @db.Decimal(10, 2)
+  isFreeSample Boolean @default(false)
+
+  order   Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant ProductVariant @relation(fields: [variantId], references: [id])
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  productId    String
+  userId       String
+  rating       Int
+  comment      String   @db.Text
+  photoUrl     String?
+  skinHairType String?
+  usageTime    String?
+  verified     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WishlistItem {
+  id            String   @id @default(cuid())
+  userId        String
+  productId     String
+  notifyRestock Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model AffiliateProfile {
+  id                String          @id @default(cuid())
+  userId            String          @unique
+  code              String          @unique
+  parentAffiliateId String?
+  tier              AffiliateTier   @default(BRONZE)
+  status            AffiliateStatus @default(ACTIVE)
+  pixKey            String?
+  pixKeyType        String?
+  cpfVerified       Boolean         @default(false)
+  memberSince       DateTime        @default(now())
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent       AffiliateProfile?     @relation("AffiliateNetwork", fields: [parentAffiliateId], references: [id])
+  children     AffiliateProfile[]    @relation("AffiliateNetwork")
+  clicks       ReferralClick[]
+  attributions CustomerAttribution[]
+  ledger       CommissionLedger[]
+  payouts      PayoutRequest[]
+}
+
+model ReferralClick {
+  id           String   @id @default(cuid())
+  affiliateId  String
+  visitorHash  String
+  landingPath  String
+  isSuspicious Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  affiliate AffiliateProfile @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+}
+
+model CustomerAttribution {
+  id           String   @id @default(cuid())
+  customerId   String   @unique
+  affiliateId  String
+  attributedAt DateTime @default(now())
+  expiresAt    DateTime
+
+  customer  User             @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  affiliate AffiliateProfile @relation(fields: [affiliateId], references: [id])
+}
+
+model CommissionLedger {
+  id           String       @id @default(cuid())
+  affiliateId  String
+  orderId      String?
+  networkLevel Int          @default(1)
+  type         LedgerType
+  status       LedgerStatus
+  amount       Decimal      @db.Decimal(10, 2)
+  availableAt  DateTime?
+  description  String
+  createdAt    DateTime     @default(now())
+
+  affiliate AffiliateProfile @relation(fields: [affiliateId], references: [id])
+  order     Order?           @relation(fields: [orderId], references: [id])
+}
+
+model PayoutRequest {
+  id                 String       @id @default(cuid())
+  affiliateId        String
+  amount             Decimal      @db.Decimal(10, 2)
+  pixKey             String
+  pixKeyType         String
+  status             PayoutStatus @default(REQUESTED)
+  externalTransferId String?      @unique
+  rejectionReason    String?
+  requestedAt        DateTime     @default(now())
+  processedAt        DateTime?
+
+  affiliate AffiliateProfile @relation(fields: [affiliateId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  targetType String
+  targetId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+}
+
+model SiteConfig {
+  id                    String  @id @default("singleton")
+  seasonalBannerText    String  @default("NATAL AMEI: Ganhe uma amostra K-Beauty em compras acima de R$ 249")
+  seasonalBannerBadge   String  @default("NATAL")
+  seasonalBannerActive  Boolean @default(true)
+  freeSampleMinOrder    Decimal @default(249.00) @db.Decimal(10, 2)
+  attributionWindowDays Int     @default(180)
+  commissionHoldDays    Int     @default(7)
+  minPayoutAmount       Decimal @default(50.00) @db.Decimal(10, 2)
+}
