@@ -32,8 +32,8 @@ export interface Product {
   variants: ProductVariant[];
 }
 
-const P1 = '/Medicube%20PDRN%20Pink%20Collagen%20Gel%20Mask%20-%20Mascara%20Facial%20em%20Gel%20Caixa%204Pc%2028g/1781888512844.webp';
-const P2 = '/M%C3%A1scara/numbuzin-no9-mascara-facial-lifting-nad-50-peptideos-4un.webp';
+const P1 = '/Medicube PDRN Pink Collagen Gel Mask - Mascara Facial em Gel Caixa 4Pc 28g/medicube-pdrn-pink-collagen.webp';
+const P2 = '/Máscara/numbuzin-no9-mascara-facial-lifting-nad-50-peptideos-4un.webp';
 const P3 = '/Kojic/D_NQ_NP_2X_835615-MLB116010937002_092026-F-kit-4-mascaras-faciais-medicube-acido-kojico-curcuma-28g.webp';
 
 export const INITIAL_PRODUCTS: Product[] = [
@@ -102,21 +102,4 @@ export const INITIAL_PRODUCTS: Product[] = [
     origin: 'Original • Coreia do Sul',
     originCountry: 'Coreia do Sul',
     shortDescription: 'Kit com 4 máscaras em gel iluminadoras com ácido kójico e cúrcuma',
-    description: 'Combo com 4 unidades da máscara Medicube Kojic Acid Turmeric para clarear e uniformizar a pele.',
-    priceCard: 160,
-    pricePix: 152,
-    imageUrl: P3,
-    images: [P3],
-    badge: 'Kit 4 Unidades',
-    featured: true,
-    stock: 15,
-    volume: '4 x 28g',
-    benefits: ['Ação iluminadora', 'Kit econômico com 4 máscaras'],
-    howToUse: 'Aplique à noite por 20 a 30 minutos e retire sem enxaguar.',
-    variants: [
-      { id: 'kojic-4', name: 'Kit 4 Unidades (28g)', label: 'Kit 4 Unidades (28g)', priceCard: 160, pricePix: 152, stock: 15 },
-    ],
-  },
-];
-
-export const DEMO_PRODUCTS = INITIAL_PRODUCTS;
+    description: 'Combo com 4 unidades da
