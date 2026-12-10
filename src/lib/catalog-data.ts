@@ -6,7 +6,6 @@ export interface ProductVariant {
   pricePix: number;
   stock?: number;
 }
-
 export interface Product {
   id: string;
   slug: string;
@@ -31,11 +30,9 @@ export interface Product {
   howToUse?: string;
   variants: ProductVariant[];
 }
-
 const P1 = '/Medicube PDRN Pink Collagen Gel Mask - Mascara Facial em Gel Caixa 4Pc 28g/medicube-pdrn-pink-collagen.webp';
 const P2 = '/Máscara/numbuzin-no9-mascara-facial-lifting-nad-50-peptideos-4un.webp';
 const P3 = '/Kojic/D_NQ_NP_2X_835615-MLB116010937002_092026-F-kit-4-mascaras-faciais-medicube-acido-kojico-curcuma-28g.webp';
-
 export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'medicube-pdrn-pink-collagen',
@@ -108,4 +105,12 @@ export const INITIAL_PRODUCTS: Product[] = [
     imageUrl: P3,
     images: [P3],
     badge: 'Kit 4 Unidades',
-    featured: true
+    featured: true,
+    stock: 15,
+    volume: '4 x 28g',
+    benefits: ['Ação iluminadora', 'Kit econômico com 4 máscaras'],
+    howToUse: 'Aplique à noite por 20 a 30 minutos e retire sem enxaguar.',
+    variants: [{ id: 'kojic-4', name: 'Kit 4 Unidades (28g)', label: 'Kit 4 Unidades (28g)', priceCard: 160, pricePix: 152, stock: 15 }],
+  },
+];
+export const DEMO_PRODUCTS = INITIAL_PRODUCTS;
