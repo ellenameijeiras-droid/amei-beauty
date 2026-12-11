@@ -30,6 +30,7 @@ export interface Product {
   rating: number;
   reviewCount: number;
   imageUrl: string;
+  images: string[];
   gallery: string[];
   variants: ProductVariant[];
 }
@@ -55,6 +56,14 @@ export const CATEGORIES = [
     name: "Kits e Combos",
     description: "Rotinas completas selecionadas com condições especiais.",
   },
+];
+
+const CELIMAX_IMAGES = [
+  "/images/products/celimax-retinal-shot-1.webp",
+  "/images/products/celimax-retinal-shot-2.webp",
+  "/images/products/celimax-retinal-shot-3.webp",
+  "/images/products/celimax-retinal-shot-4.webp",
+  "/images/products/celimax-retinal-shot-5.webp",
 ];
 
 export const DEMO_PRODUCTS: Product[] = [
@@ -87,14 +96,9 @@ export const DEMO_PRODUCTS: Product[] = [
     isOfferOfDay: true,
     rating: 4.9,
     reviewCount: 48,
-    imageUrl: "/images/products/celimax-retinal-shot-1.webp",
-    gallery: [
-      "/images/products/celimax-retinal-shot-1.webp",
-      "/images/products/celimax-retinal-shot-2.webp",
-      "/images/products/celimax-retinal-shot-3.webp",
-      "/images/products/celimax-retinal-shot-4.webp",
-      "/images/products/celimax-retinal-shot-5.webp",
-    ],
+    imageUrl: CELIMAX_IMAGES[0],
+    images: CELIMAX_IMAGES,
+    gallery: CELIMAX_IMAGES,
     variants: [
       {
         id: "celimax-retinal-15ml",
