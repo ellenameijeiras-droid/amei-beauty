@@ -14,10 +14,16 @@ export interface Product {
   brand: string;
   category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
   badge?: string;
+  pricePix: number;
+  priceCard: number;
+  originalPrice?: number;
+  stock: number;
   shortDescription: string;
   description: string;
   howToUse: string;
   ingredientsHighlight: string[];
+  benefits: string[];
+  tags: string[];
   skinTypes?: string[];
   isBestSeller?: boolean;
   isOfferOfDay?: boolean;
@@ -59,6 +65,10 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "CELIMAX",
     category: "Skincare Coreano",
     badge: "Oferta • -23% OFF",
+    pricePix: 169.0,
+    priceCard: 179.9,
+    originalPrice: 219.0,
+    stock: 15,
     shortDescription:
       "Booster intensivo com Retinal 0,1% e Matrixyl 3% para firmeza, poros dilatados e textura uniforme.",
     description:
@@ -66,6 +76,12 @@ export const DEMO_PRODUCTS: Product[] = [
     howToUse:
       "À noite, após limpar e tonificar a pele, aplique uma pequena quantidade (tamanho de uma ervilha) nas áreas desejadas ou em todo o rosto, evitando a região imediata dos olhos. Finalize com hidratante reparador. Use protetor solar na manhã seguinte.",
     ingredientsHighlight: ["Retinal 0,1%", "Matrixyl® 3000 (3%)", "Pantenol 1%", "Niacinamida"],
+    benefits: [
+      "Reduz visivelmente poros dilatados",
+      "Aumenta a firmeza e elasticidade com Retinal 0,1%",
+      "Suaviza linhas finas sem irritar",
+    ],
+    tags: ["Poros", "Anti-idade", "Firmeza", "Retinal", "CELIMAX"],
     skinTypes: ["Todos os tipos de pele", "Pele madura", "Poros dilatados"],
     isBestSeller: true,
     isOfferOfDay: true,
