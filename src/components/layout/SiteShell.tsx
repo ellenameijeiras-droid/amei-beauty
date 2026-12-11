@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { CookieConsentBanner } from "./CookieConsentBanner";
+import { AffiliateTracker } from "@/components/AffiliateTracker";
 
 export function SiteShell({
   children,
@@ -49,6 +50,8 @@ export function SiteShell({
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-graphite">
+      <AffiliateTracker />
+
       {/* Header Principal */}
       <header className="sticky top-0 z-40 bg-surface border-b border-taupe-light shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-6">
@@ -230,11 +233,11 @@ export function SiteShell({
           <div>
             <h4 className="font-semibold mb-3">Institucional & LGPD</h4>
             <ul className="space-y-2 text-xs text-graphite-muted">
-              <li><Link href="/institucional/sobre-nos">Sobre nós</Link></li>
-              <li><Link href="/institucional/entrega">Entrega e Rastreio</Link></li>
-              <li><Link href="/institucional/trocas-e-devolucoes">Trocas e Devoluções</Link></li>
+              <li><Link href="/institucional/procedencia">Procedência & Originalidade</Link></li>
+              <li><Link href="/institucional/rastreio">Entrega e Rastreio</Link></li>
+              <li><Link href="/institucional/trocas">Trocas e Devoluções</Link></li>
               <li><Link href="/institucional/privacidade">Política de Privacidade (LGPD)</Link></li>
-              <li><Link href="/institucional/termos-afiliados">Termos do Programa de Afiliados</Link></li>
+              <li><Link href="/painel">Programa de Afiliados</Link></li>
             </ul>
           </div>
           <div className="space-y-3">
