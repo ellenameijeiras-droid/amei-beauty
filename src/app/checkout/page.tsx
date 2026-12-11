@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   ShieldCheck,
@@ -18,9 +18,12 @@ import {
   Check,
   Award,
   ShoppingBag,
+  Loader2,
+  ExternalLink,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { useStore } from "@/context/StoreContext";
+import { getSavedAffiliateRef } from "@/components/AffiliateTracker";
 
 const VALID_COUPONS: Record<string, { discountPercent: number; label: string }> = {
   ROTINA10: { discountPercent: 10, label: "10% OFF — Diagnóstico de Rotina" },
@@ -47,16 +50,23 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState("");
   const [affiliateRef, setAffiliateRef] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"pix" | "card">("pix");
-
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardHolder, setCardHolder] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvv, setCardCvv] = useState("");
   const [installments, setInstallments] = useState(3);
 
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [orderSubmitted, setOrderSubmitted] = useState(false);
   const [orderCode, setOrderCode] = useState("");
+  const [pixQrBase64, setPixQrBase64] = useState<string | null>(null);
+  const [pixCopyPasteCode, setPixCopyPasteCode] = useState("");
+  const [cardRedirectUrl, setCardRedirectUrl] = useState<string | null>(null);
   const [copiedPix, setCopiedPix] = useState(false);
+
+  useEffect(() => {
+    const savedRef = getSavedAffiliateRef();
+    if (savedRef) {
+      setAffiliateRef(savedRef);
+    }
+  }, []);
 
   const subtotalPix = useMemo(
     () => cart.reduce((sum, item) => sum + item.pricePix * item.quantity, 0),
@@ -93,19 +103,67 @@ export default function CheckoutPage() {
     }
   };
 
-  const handleFinishOrder = (e: React.FormEvent) => {
+  const handleFinishOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (cart.length === 0) return;
-    const generated = `#AB-${Math.floor(1000 + Math.random() * 9000)}`;
-    setOrderCode(generated);
-    setOrderSubmitted(true);
-    clearCart();
+    if (cart.length === 0 || submitting) return;
+
+    setSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: { fullName, email, cpf, phone },
+          shipping: {
+            cep,
+            street,
+            number,
+            complement,
+            neighborhood,
+            cityState,
+            cost: shippingCost,
+          },
+          items: cart,
+          paymentMethod,
+          coupon: appliedCoupon,
+          affiliateRef,
+          totalAmount: finalTotal,
+          installments,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setSubmitError(
+          data.error || "Não foi possível processar o pagamento. Tente novamente."
+        );
+        setSubmitting(false);
+        return;
+      }
+
+      setOrderCode(data.orderCode);
+      if (data.pix) {
+        setPixQrBase64(data.pix.qrCodeBase64 || null);
+        setPixCopyPasteCode(data.pix.copyPaste || "");
+      }
+      if (data.checkoutUrl) {
+        setCardRedirectUrl(data.checkoutUrl);
+      }
+
+      setOrderSubmitted(true);
+      clearCart();
+    } catch {
+      setSubmitError("Erro de conexão ao finalizar pedido.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const pixCopyPasteCode =
-    "00020126580014BR.GOV.BCB.PIX0136ameibeauty-pagamentos@ameibeauty.com.br5204000053039865802BR5913AMEI BEAUTY6014BELO HORIZONTE62070503***6304A1B2";
-
   const handleCopyPix = () => {
+    if (!pixCopyPasteCode) return;
     navigator.clipboard.writeText(pixCopyPasteCode);
     setCopiedPix(true);
     setTimeout(() => setCopiedPix(false), 3000);
@@ -122,13 +180,13 @@ export default function CheckoutPage() {
 
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
-                Pedido {orderCode} Confirmado
+                Pedido {orderCode} Registrado
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite">
                 Obrigada pela sua confiança, {fullName.split(" ")[0] || "Cliente"}!
               </h1>
               <p className="text-sm text-graphite-muted max-w-lg mx-auto leading-relaxed">
-                Enviamos os detalhes da sua compra e o código de rastreamento para{" "}
+                Enviamos os detalhes da sua compra e o acompanhamento para{" "}
                 <strong className="text-graphite">{email || "seu e-mail"}</strong>.
               </p>
             </div>
@@ -138,13 +196,26 @@ export default function CheckoutPage() {
                 <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-sage">
                   <QrCode className="w-4 h-4" /> Pagamento Instantâneo via Pix
                 </div>
+
                 <p className="text-2xl font-bold text-graphite">
                   R$ {finalTotal.toFixed(2).replace(".", ",")}
                 </p>
+
+                {pixQrBase64 && (
+                  <div className="bg-white p-4 rounded-2xl border border-taupe-light inline-block mx-auto">
+                    <img
+                      src={`data:image/png;base64,${pixQrBase64}`}
+                      alt="QR Code Pix Amei Beauty"
+                      className="w-48 h-48 mx-auto"
+                    />
+                  </div>
+                )}
+
                 <p className="text-xs text-graphite-muted">
-                  Copie o código Pix abaixo e pague no aplicativo do seu banco para
-                  liberar o envio imediato:
+                  Escaneie o QR Code acima ou copie o código Pix Copia e Cola no
+                  app do seu banco para liberar o envio imediato:
                 </p>
+
                 <button
                   type="button"
                   onClick={handleCopyPix}
@@ -160,6 +231,23 @@ export default function CheckoutPage() {
                     </>
                   )}
                 </button>
+              </div>
+            )}
+
+            {paymentMethod === "card" && cardRedirectUrl && (
+              <div className="bg-cream border border-taupe-light rounded-2xl p-6 max-w-md mx-auto space-y-4">
+                <p className="text-sm text-graphite">
+                  Clique abaixo para concluir o pagamento no cartão de crédito em
+                  ambiente certificado:
+                </p>
+                <a
+                  href={cardRedirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3.5 px-5 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition"
+                >
+                  Concluir pagamento no Cartão <ExternalLink className="w-4 h-4" />
+                </a>
               </div>
             )}
 
@@ -227,6 +315,7 @@ export default function CheckoutPage() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
             <div className="lg:col-span-7 space-y-6">
+              {/* 1. Dados Pessoais */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -282,7 +371,7 @@ export default function CheckoutPage() {
 
                   <div className="sm:col-span-2 space-y-1">
                     <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      CPF (para emissão de Nota Fiscal) *
+                      CPF (obrigatório para Pix e Nota Fiscal) *
                     </label>
                     <input
                       type="text"
@@ -296,6 +385,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
+              {/* 2. Endereço */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -392,6 +482,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
+              {/* 3. Forma de Pagamento */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -418,7 +509,7 @@ export default function CheckoutPage() {
                         Pix Instantâneo
                       </p>
                       <p className="text-xs text-sage font-semibold">
-                        Desconto especial à vista + envio prioritário
+                        QR Code na hora + desconto à vista
                       </p>
                     </div>
                   </button>
@@ -445,88 +536,33 @@ export default function CheckoutPage() {
                 </div>
 
                 {paymentMethod === "card" && (
-                  <div className="grid grid-cols-1 sm:grid-cols-6 gap-4 pt-2 border-t border-taupe-light">
-                    <div className="sm:col-span-6 space-y-1">
-                      <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                        Número do Cartão *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={cardNumber}
-                        onChange={(e) => setCardNumber(e.target.value)}
-                        placeholder="0000 0000 0000 0000"
-                        className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-6 space-y-1">
-                      <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                        Nome impresso no cartão *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={cardHolder}
-                        onChange={(e) => setCardHolder(e.target.value)}
-                        placeholder="NOME COMPLETO"
-                        className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                        Validade *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={cardExpiry}
-                        onChange={(e) => setCardExpiry(e.target.value)}
-                        placeholder="MM/AA"
-                        className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                        CVV *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={cardCvv}
-                        onChange={(e) => setCardCvv(e.target.value)}
-                        placeholder="123"
-                        className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2 space-y-1">
-                      <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                        Parcelas
-                      </label>
-                      <select
-                        value={installments}
-                        onChange={(e) => setInstallments(Number(e.target.value))}
-                        className="w-full bg-cream border border-taupe-light rounded-xl px-3 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                      >
-                        <option value={1}>
-                          1x de R$ {finalTotal.toFixed(2).replace(".", ",")}
-                        </option>
-                        <option value={2}>
-                          2x de R$ {(finalTotal / 2).toFixed(2).replace(".", ",")}
-                        </option>
-                        <option value={3}>
-                          3x de R$ {(finalTotal / 3).toFixed(2).replace(".", ",")}
-                        </option>
-                      </select>
-                    </div>
+                  <div className="bg-cream border border-taupe-light rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-graphite">
+                      Parcelamento desejado:
+                    </span>
+                    <select
+                      value={installments}
+                      onChange={(e) => setInstallments(Number(e.target.value))}
+                      className="bg-white border border-taupe-light rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-graphite focus:outline-none focus:border-sage"
+                    >
+                      <option value={1}>
+                        1x de R$ {finalTotal.toFixed(2).replace(".", ",")} sem juros
+                      </option>
+                      <option value={2}>
+                        2x de R$ {(finalTotal / 2).toFixed(2).replace(".", ",")}{" "}
+                        sem juros
+                      </option>
+                      <option value={3}>
+                        3x de R$ {(finalTotal / 3).toFixed(2).replace(".", ",")}{" "}
+                        sem juros
+                      </option>
+                    </select>
                   </div>
                 )}
               </div>
             </div>
 
+            {/* COLUNA DIREITA: RESUMO */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
                 <h2 className="font-serif text-2xl font-semibold text-graphite">
@@ -681,61 +717,4 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="space-y-2 border-t border-taupe-light pt-4 text-xs sm:text-sm">
-                  <div className="flex justify-between text-graphite-muted">
-                    <span>Subtotal</span>
-                    <span>
-                      R$ {baseSubtotal.toFixed(2).replace(".", ",")}
-                    </span>
-                  </div>
-
-                  {discountAmount > 0 && (
-                    <div className="flex justify-between text-sage font-semibold">
-                      <span>Desconto ({appliedCoupon})</span>
-                      <span>
-                        - R$ {discountAmount.toFixed(2).replace(".", ",")}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex justify-between text-graphite-muted">
-                    <span>Frete</span>
-                    <span>
-                      {shippingCost === 0 ? (
-                        <strong className="text-sage">Grátis</strong>
-                      ) : (
-                        `R$ ${shippingCost.toFixed(2).replace(".", ",")}`
-                      )}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between items-baseline pt-3 border-t border-taupe-light">
-                    <span className="font-bold text-graphite text-base">
-                      Total
-                    </span>
-                    <div className="text-right">
-                      <p className="text-2xl font-bold text-sage">
-                        R$ {finalTotal.toFixed(2).replace(".", ",")}
-                      </p>
-                      <p className="text-[11px] text-graphite-muted">
-                        {paymentMethod === "pix"
-                          ? "Pagamento instantâneo no Pix"
-                          : `ou em até ${installments}x sem juros`}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-4 rounded-full text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition"
-                >
-                  <ShieldCheck className="w-5 h-5" /> Finalizar Compra Segura
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
-      </section>
-    </SiteShell>
-  );
-}
+                  <div
