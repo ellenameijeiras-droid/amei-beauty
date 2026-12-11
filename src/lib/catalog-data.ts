@@ -81,6 +81,13 @@ const CELIMAX_CREME_CLAREADOR_IMAGES = [
   "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 5.webp",
 ];
 
+const DR_ALTHEA_345_IMAGES = [
+  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
+  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 2.webp",
+  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 3.webp",
+  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 4.webp",
+];
+
 export const DEMO_PRODUCTS: Product[] = [
   {
     id: "celimax-retinal-shot-15ml",
@@ -177,6 +184,53 @@ export const DEMO_PRODUCTS: Product[] = [
         priceCard: 189.0,
         originalPrice: 219.0,
         stock: 12,
+      },
+    ],
+  },
+  {
+    id: "dr-althea-345-relief-cream-50ml",
+    slug: "dr-althea-345-relief-cream-creme-facial-calmante-50ml",
+    name: "345 Relief Cream - Creme Facial Calmante 50ml",
+    subtitle: "Gel-Creme Regenerador Pós-Acne & Barreira Cutânea",
+    brand: "DR. ALTHEA",
+    category: "Skincare Coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "100% Original • Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    volume: "50ml",
+    badge: "Viral K-Beauty",
+    pricePix: 269.0,
+    priceCard: 269.0,
+    stock: 14,
+    shortDescription:
+      "Gel-creme coreano viral com Niacinamida, Pantenol e Resveratrol para acalmar vermelhidão e reparar a barreira cutânea.",
+    description:
+      "O fenômeno viral do K-Beauty: o 345 Relief Cream combina 3 ativos focados em manchas pós-acne (Niacinamida, Hibisco e Resveratrol), 4 ativos nutritivos (Ceramida NP, Beta-Glucano, Ácido Hialurônico e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Calêndula e Houttuynia Cordata). Textura leve em gel-creme que hidrata profundamente sem obstruir os poros.",
+    howToUse:
+      "Como etapa final da rotina de skincare (manhã e noite), aplique uma camada uniforme sobre o rosto e pescoço, massageando suavemente até total absorção. Ideal também após o uso de ácidos ou retinoides.",
+    ingredientsHighlight: ["Niacinamida", "Pantenol", "Centella Asiática", "Resveratrol", "Ceramida NP"],
+    benefits: [
+      "Acalma imediatamente a vermelhidão e pele sensibilizada",
+      "Atenua marcas pós-acne sem deixar oleosidade",
+      "Fortalece a barreira cutânea com textura gel-creme leve",
+    ],
+    tags: ["Calmante", "Barreira Cutânea", "Pós-Acne", "Sensível", "Dr. Althea"],
+    skinTypes: ["Pele sensível", "Pele acneica", "Todos os tipos de pele"],
+    isBestSeller: true,
+    isOfferOfDay: false,
+    rating: 5.0,
+    reviewCount: 64,
+    imageUrl: DR_ALTHEA_345_IMAGES[0],
+    images: DR_ALTHEA_345_IMAGES,
+    gallery: DR_ALTHEA_345_IMAGES,
+    variants: [
+      {
+        id: "dr-althea-345-50ml",
+        name: "Bisnaga Original 50ml",
+        label: "50ml",
+        pricePix: 269.0,
+        priceCard: 269.0,
+        stock: 14,
       },
     ],
   },
