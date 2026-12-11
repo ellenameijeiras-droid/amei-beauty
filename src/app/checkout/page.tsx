@@ -315,7 +315,6 @@ export default function CheckoutPage() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
             <div className="lg:col-span-7 space-y-6">
-              {/* 1. Dados Pessoais */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -385,7 +384,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* 2. Endereço */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -482,7 +480,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* 3. Forma de Pagamento */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -562,7 +559,6 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* COLUNA DIREITA: RESUMO */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
                 <h2 className="font-serif text-2xl font-semibold text-graphite">
@@ -611,110 +607,3 @@ export default function CheckoutPage() {
                         key={item.variantId}
                         className="py-3.5 flex items-center gap-3.5"
                       >
-                        <img
-                          src={item.imageUrl}
-                          alt={item.productName}
-                          className="w-16 h-20 object-cover rounded-xl border border-taupe-light bg-white shrink-0"
-                        />
-                        <div className="flex-1 min-w-0 space-y-1">
-                          <p className="font-serif font-semibold text-sm text-graphite line-clamp-1">
-                            {item.productName}
-                          </p>
-                          <p className="text-xs text-graphite-muted">
-                            {item.variantName}
-                          </p>
-                          <p className="text-sm font-bold text-sage">
-                            R${" "}
-                            {(unitPrice * item.quantity)
-                              .toFixed(2)
-                              .replace(".", ",")}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-col items-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => removeFromCart(item.variantId)}
-                            aria-label="Remover item"
-                            className="text-graphite-muted hover:text-clay transition"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-
-                          <div className="flex items-center border border-taupe-light rounded-full bg-cream">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQty(item.variantId, item.quantity - 1)
-                              }
-                              className="p-1.5 text-graphite hover:text-sage"
-                            >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <span className="px-2 text-xs font-bold text-graphite">
-                              {item.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQty(item.variantId, item.quantity + 1)
-                              }
-                              className="p-1.5 text-graphite hover:text-sage"
-                            >
-                              <Plus className="w-3 h-3" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="space-y-2 pt-2 border-t border-taupe-light">
-                  <label className="text-xs font-bold uppercase tracking-wider text-graphite flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-clay" /> Cupom de Desconto
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="Ex: ROTINA10"
-                      className="flex-1 bg-cream border border-taupe-light rounded-xl px-3.5 py-2.5 text-xs sm:text-sm uppercase text-graphite focus:outline-none focus:border-sage"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleApplyCoupon}
-                      className="bg-graphite text-white font-semibold text-xs px-4 py-2.5 rounded-xl hover:opacity-90 transition"
-                    >
-                      Aplicar
-                    </button>
-                  </div>
-                  {couponError && (
-                    <p className="text-xs text-clay font-medium">{couponError}</p>
-                  )}
-                  {appliedCoupon && VALID_COUPONS[appliedCoupon] && (
-                    <p className="text-xs text-sage font-semibold">
-                      ✓ {VALID_COUPONS[appliedCoupon].label} aplicado!
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-graphite-muted flex items-center gap-1.5">
-                    <Award className="w-3.5 h-3.5 text-sage" /> Código da Consultora
-                    (opcional)
-                  </label>
-                  <input
-                    type="text"
-                    value={affiliateRef}
-                    onChange={(e) =>
-                      setAffiliateRef(e.target.value.toUpperCase())
-                    }
-                    placeholder="Ex: AMEI-VIP"
-                    className="w-full bg-cream border border-taupe-light rounded-xl px-3.5 py-2 text-xs uppercase text-graphite focus:outline-none focus:border-sage"
-                  />
-                </div>
-
-                <div className="space-y-2 border-t border-taupe-light pt-4 text-xs sm:text-sm">
-                  <div
