@@ -1,6 +1,7 @@
 export interface ProductVariant {
   id: string;
   name: string;
+  label?: string;
   pricePix: number;
   priceCard: number;
   originalPrice?: number;
@@ -113,6 +114,7 @@ export const DEMO_PRODUCTS: Product[] = [
       {
         id: "celimax-retinal-15ml",
         name: "Frasco Original 15ml",
+        label: "15ml",
         pricePix: 169.0,
         priceCard: 179.9,
         originalPrice: 219.0,
