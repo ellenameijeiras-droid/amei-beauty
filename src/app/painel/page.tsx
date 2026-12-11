@@ -73,14 +73,13 @@ export default function AffiliatePanelPage() {
   const storeLink = `${baseUrl}/?ref=${affiliateCode}`;
   const networkInviteLink = `${baseUrl}/painel?convite=${affiliateCode}`;
 
-  const availableBalance = DEMO_SALES.filter((s) => s.status === "Disponível").reduce(
-    (acc, cur) => acc + cur.commission,
-    0
-  );
-  const pendingBalance = DEMO_SALES.filter((s) => s.status === "Em liberação").reduce(
-    (acc, cur) => acc + cur.commission,
-    0
-  );
+  const availableBalance = DEMO_SALES.filter(
+    (s) => s.status === "Disponível"
+  ).reduce((acc, cur) => acc + cur.commission, 0);
+
+  const pendingBalance = DEMO_SALES.filter(
+    (s) => s.status === "Em liberação"
+  ).reduce((acc, cur) => acc + cur.commission, 0);
 
   const handleCopy = (text: string, type: "store" | "invite") => {
     navigator.clipboard.writeText(text);
