@@ -13,6 +13,7 @@ export interface Product {
   name: string;
   brand: string;
   category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
+  originCountry: string;
   badge?: string;
   pricePix: number;
   priceCard: number;
@@ -73,6 +74,7 @@ export const DEMO_PRODUCTS: Product[] = [
     name: "Retinal Shot Tightening Booster 15ml",
     brand: "CELIMAX",
     category: "Skincare Coreano",
+    originCountry: "Coreia do Sul",
     badge: "Oferta • -23% OFF",
     pricePix: 169.0,
     priceCard: 179.9,
