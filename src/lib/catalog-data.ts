@@ -11,8 +11,10 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  subtitle?: string;
   brand: string;
   category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
+  categoryLabel: string;
   originCountry: string;
   badge?: string;
   pricePix: number;
@@ -72,8 +74,10 @@ export const DEMO_PRODUCTS: Product[] = [
     id: "celimax-retinal-shot-15ml",
     slug: "celimax-retinal-shot-tightening-booster-15ml",
     name: "Retinal Shot Tightening Booster 15ml",
+    subtitle: "Booster Intensivo de Retinal 0,1% & Matrixyl 3%",
     brand: "CELIMAX",
     category: "Skincare Coreano",
+    categoryLabel: "Skincare Coreano",
     originCountry: "Coreia do Sul",
     badge: "Oferta • -23% OFF",
     pricePix: 169.0,
