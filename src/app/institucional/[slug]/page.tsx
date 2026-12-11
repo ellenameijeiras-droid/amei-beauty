@@ -118,7 +118,6 @@ export default function InstitutionalPage({
 
   return (
     <SiteShell>
-      {/* Cabeçalho Institucional */}
       <section className="w-full bg-gradient-to-b from-cream via-surface to-surface border-b border-taupe-light">
         <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16 space-y-4">
           <Link
@@ -138,7 +137,6 @@ export default function InstitutionalPage({
             {page.subtitle}
           </p>
 
-          {/* Navegação entre páginas institucionais */}
           <div className="flex flex-wrap gap-2 pt-3">
             {[
               { key: "procedencia", label: "Procedência & Originalidade", icon: ShieldCheck },
@@ -166,9 +164,7 @@ export default function InstitutionalPage({
         </div>
       </section>
 
-      {/* Conteúdo */}
       <section className="max-w-4xl mx-auto px-4 py-12 space-y-8">
-        {/* Ferramenta interativa de rastreio se estiver na aba rastreio */}
         {slug === "rastreio" && (
           <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
             <h2 className="font-serif text-2xl font-semibold text-graphite">
