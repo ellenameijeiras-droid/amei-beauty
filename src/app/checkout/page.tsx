@@ -3,27 +3,20 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
-  ShieldCheck,
   Lock,
   ArrowLeft,
-  Trash2,
-  Plus,
-  Minus,
-  Tag,
-  Truck,
   QrCode,
   CreditCard,
   CheckCircle2,
   Copy,
   Check,
-  Award,
   ShoppingBag,
-  Loader2,
   ExternalLink,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { useStore } from "@/context/StoreContext";
 import { getSavedAffiliateRef } from "@/components/AffiliateTracker";
+import { CheckoutSummary } from "@/components/checkout/CheckoutSummary";
 
 const VALID_COUPONS: Record<string, { discountPercent: number; label: string }> = {
   ROTINA10: { discountPercent: 10, label: "10% OFF — Diagnóstico de Rotina" },
@@ -63,9 +56,7 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const savedRef = getSavedAffiliateRef();
-    if (savedRef) {
-      setAffiliateRef(savedRef);
-    }
+    if (savedRef) setAffiliateRef(savedRef);
   }, []);
 
   const subtotalPix = useMemo(
@@ -78,8 +69,8 @@ export default function CheckoutPage() {
   );
 
   const baseSubtotal = paymentMethod === "pix" ? subtotalPix : subtotalCard;
-
   const freeShippingThreshold = 299;
+
   const shippingCost = useMemo(() => {
     if (baseSubtotal === 0 || baseSubtotal >= freeShippingThreshold) return 0;
     return cep.replace(/\D/g, "").length === 8 ? 18.9 : 22.9;
@@ -106,7 +97,6 @@ export default function CheckoutPage() {
   const handleFinishOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0 || submitting) return;
-
     setSubmitting(true);
     setSubmitError("");
 
@@ -135,11 +125,8 @@ export default function CheckoutPage() {
       });
 
       const data = await response.json();
-
       if (!response.ok || !data.success) {
-        setSubmitError(
-          data.error || "Não foi possível processar o pagamento. Tente novamente."
-        );
+        setSubmitError(data.error || "Não foi possível processar o pagamento.");
         setSubmitting(false);
         return;
       }
@@ -149,9 +136,7 @@ export default function CheckoutPage() {
         setPixQrBase64(data.pix.qrCodeBase64 || null);
         setPixCopyPasteCode(data.pix.copyPaste || "");
       }
-      if (data.checkoutUrl) {
-        setCardRedirectUrl(data.checkoutUrl);
-      }
+      if (data.checkoutUrl) setCardRedirectUrl(data.checkoutUrl);
 
       setOrderSubmitted(true);
       clearCart();
@@ -186,7 +171,7 @@ export default function CheckoutPage() {
                 Obrigada pela sua confiança, {fullName.split(" ")[0] || "Cliente"}!
               </h1>
               <p className="text-sm text-graphite-muted max-w-lg mx-auto leading-relaxed">
-                Enviamos os detalhes da sua compra e o acompanhamento para{" "}
+                Enviamos os detalhes da sua compra para{" "}
                 <strong className="text-graphite">{email || "seu e-mail"}</strong>.
               </p>
             </div>
@@ -211,11 +196,6 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
-                <p className="text-xs text-graphite-muted">
-                  Escaneie o QR Code acima ou copie o código Pix Copia e Cola no
-                  app do seu banco para liberar o envio imediato:
-                </p>
-
                 <button
                   type="button"
                   onClick={handleCopyPix}
@@ -236,10 +216,6 @@ export default function CheckoutPage() {
 
             {paymentMethod === "card" && cardRedirectUrl && (
               <div className="bg-cream border border-taupe-light rounded-2xl p-6 max-w-md mx-auto space-y-4">
-                <p className="text-sm text-graphite">
-                  Clique abaixo para concluir o pagamento no cartão de crédito em
-                  ambiente certificado:
-                </p>
                 <a
                   href={cardRedirectUrl}
                   target="_blank"
@@ -290,10 +266,6 @@ export default function CheckoutPage() {
             <h1 className="font-serif text-3xl font-semibold text-graphite">
               Sua sacola está vazia
             </h1>
-            <p className="text-sm text-graphite-muted">
-              Explore nossa curadoria internacional de skincare, haircare e
-              perfumaria árabe para montar sua rotina.
-            </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 href="/categoria/todos"
@@ -559,51 +531,33 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
-              <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
-                <h2 className="font-serif text-2xl font-semibold text-graphite">
-                  Resumo do Pedido ({cart.length})
-                </h2>
-
-                <div className="bg-rose-soft/50 border border-taupe-light rounded-2xl p-3.5 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-graphite">
-                    <Truck className="w-4 h-4 text-sage shrink-0" />
-                    {baseSubtotal >= freeShippingThreshold ? (
-                      <span className="text-sage">
-                        Parabéns! Você ganhou <strong>Frete Grátis</strong>.
-                      </span>
-                    ) : (
-                      <span>
-                        Faltam{" "}
-                        <strong>
-                          R${" "}
-                          {(freeShippingThreshold - baseSubtotal)
-                            .toFixed(2)
-                            .replace(".", ",")}
-                        </strong>{" "}
-                        para <strong>Frete Grátis</strong>
-                      </span>
-                    )}
-                  </div>
-                  <div className="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-sage transition-all duration-300"
-                      style={{
-                        width: `${Math.min(
-                          100,
-                          (baseSubtotal / freeShippingThreshold) * 100
-                        )}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div className="divide-y divide-taupe-light/60 max-h-72 overflow-y-auto pr-1">
-                  {cart.map((item) => {
-                    const unitPrice =
-                      paymentMethod === "pix" ? item.pricePix : item.priceCard;
-                    return (
-                      <div
-                        key={item.variantId}
-                        className="py-3.5 flex items-center gap-3.5"
-                      >
+            <CheckoutSummary
+              cart={cart}
+              paymentMethod={paymentMethod}
+              installments={installments}
+              baseSubtotal={baseSubtotal}
+              freeShippingThreshold={freeShippingThreshold}
+              shippingCost={shippingCost}
+              discountAmount={discountAmount}
+              finalTotal={finalTotal}
+              couponInput={couponInput}
+              setCouponInput={setCouponInput}
+              onApplyCoupon={handleApplyCoupon}
+              appliedCoupon={appliedCoupon}
+              couponLabel={
+                appliedCoupon ? VALID_COUPONS[appliedCoupon]?.label : undefined
+              }
+              couponError={couponError}
+              affiliateRef={affiliateRef}
+              setAffiliateRef={setAffiliateRef}
+              updateQty={updateQty}
+              removeFromCart={removeFromCart}
+              submitting={submitting}
+              submitError={submitError}
+            />
+          </form>
+        )}
+      </section>
+    </SiteShell>
+  );
+}
