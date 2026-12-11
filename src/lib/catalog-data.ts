@@ -12,7 +12,7 @@ export interface Product {
   slug: string;
   name: string;
   brand: string;
-  category: "skincare-coreano" | "haircare" | "perfumes-arabes" | "kits";
+  category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
   badge?: string;
   shortDescription: string;
   description: string;
@@ -57,7 +57,7 @@ export const DEMO_PRODUCTS: Product[] = [
     slug: "celimax-retinal-shot-tightening-booster-15ml",
     name: "Retinal Shot Tightening Booster 15ml",
     brand: "CELIMAX",
-    category: "skincare-coreano",
+    category: "Skincare Coreano",
     badge: "Oferta • -23% OFF",
     shortDescription:
       "Booster intensivo com Retinal 0,1% e Matrixyl 3% para firmeza, poros dilatados e textura uniforme.",
@@ -100,5 +100,7 @@ export function getProductBySlug(slug: string): Product | undefined {
 
 export function getProductsByCategory(categorySlug: string): Product[] {
   if (categorySlug === "todos") return DEMO_PRODUCTS;
-  return DEMO_PRODUCTS.filter((p) => p.category === categorySlug);
+  const cat = CATEGORIES.find((c) => c.slug === categorySlug);
+  if (!cat) return DEMO_PRODUCTS;
+  return DEMO_PRODUCTS.filter((p) => p.category === cat.name);
 }
