@@ -10,6 +10,10 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Truck,
+  Award,
+  Globe,
+  CheckCircle2,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { DEMO_PRODUCTS } from "@/lib/catalog-data";
@@ -31,14 +35,14 @@ export default function HomePage() {
       .catch(console.error);
   }, []);
 
-  const featuredProducts = products.slice(0, 5);
+  const featuredProducts = products.slice(0, 4);
   const totalSlides = 1 + featuredProducts.length;
 
   useEffect(() => {
     if (totalSlides <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
   }, [totalSlides]);
 
@@ -49,49 +53,59 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* Banner Rotativo */}
-      <section className="max-w-5xl mx-auto px-4 pt-5">
-        <div className="relative overflow-hidden rounded-3xl border border-taupe-light shadow-sm bg-surface">
-          {currentSlide === 0 ? (
-            <Link href="/categoria/todos" className="block">
+      {/* 1. HERO BANNER FULL-WIDTH DE GRANDE PORTE */}
+      <section className="w-full relative overflow-hidden bg-cream border-b border-taupe-light">
+        {currentSlide === 0 ? (
+          <div className="relative w-full">
+            <Link href="/categoria/todos" className="block w-full">
               <img
                 src="/images/banner-principal.jpg"
-                alt="Amei Beauty - Cuidado, inovação e beleza em um só lugar"
-                className="w-full h-auto block"
+                alt="Amei Beauty - Curadoria Internacional de Beleza"
+                className="w-full max-h-[560px] object-cover block"
               />
             </Link>
-          ) : (
-            (() => {
-              const item = featuredProducts[currentSlide - 1];
-              if (!item) return null;
-              return (
-                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-12 py-8 sm:py-10 min-h-[300px] sm:min-h-[380px] gap-6">
-                  <div className="space-y-3 text-left">
-                    <span className="inline-flex items-center gap-1.5 bg-rose-soft text-graphite text-xs font-semibold px-3 py-1 rounded-full">
-                      <ShieldCheck className="w-3.5 h-3.5 text-sage" /> Destaque •{" "}
-                      {item.originCountry}
-                    </span>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-clay">
-                      {item.brand} • {item.categoryLabel}
-                    </p>
-                    <h2 className="font-serif text-xl sm:text-3xl font-semibold text-graphite leading-tight">
-                      {item.name}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-graphite-muted max-w-md line-clamp-2">
+          </div>
+        ) : (
+          (() => {
+            const item = featuredProducts[currentSlide - 1];
+            if (!item) return null;
+            return (
+              <div className="w-full bg-gradient-to-r from-cream via-surface to-rose-soft/50">
+                <div className="max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 items-center gap-10 min-h-[420px] sm:min-h-[500px]">
+                  <div className="space-y-5 text-left">
+                    <div className="inline-flex items-center gap-2 bg-white/90 border border-taupe-light text-graphite text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-xs">
+                      <ShieldCheck className="w-4 h-4 text-sage" />
+                      <span>Procedência Garantida • {item.originCountry}</span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
+                        {item.brand} — {item.categoryLabel}
+                      </p>
+                      <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-graphite leading-[1.12]">
+                        {item.name}
+                      </h1>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-graphite-muted max-w-lg leading-relaxed">
                       {item.subtitle}
                     </p>
-                    <div className="pt-0.5">
-                      <span className="text-xl sm:text-2xl font-bold text-sage">
+
+                    <div className="flex items-baseline gap-3 pt-1">
+                      <span className="text-2xl sm:text-3xl font-bold text-sage">
                         R$ {item.pricePix.toFixed(2).replace(".", ",")}
-                      </span>{" "}
-                      <span className="text-xs text-graphite-muted">no Pix</span>
+                      </span>
+                      <span className="text-xs sm:text-sm text-graphite-muted">
+                        à vista no Pix ou R$ {item.priceCard.toFixed(2).replace(".", ",")} no cartão
+                      </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
                       <Link
                         href={`/produto/${item.slug}`}
-                        className="inline-flex items-center gap-1.5 bg-sage hover:bg-sage-hover text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition"
+                        className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-sm transition"
                       >
-                        Ver produto <ArrowRight className="w-4 h-4" />
+                        Conhecer produto <ArrowRight className="w-4 h-4" />
                       </Link>
                       <button
                         onClick={() =>
@@ -105,124 +119,194 @@ export default function HomePage() {
                             imageUrl: item.imageUrl,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 bg-surface hover:bg-rose-soft border border-taupe text-graphite font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition"
+                        className="inline-flex items-center gap-2 bg-white hover:bg-rose-soft/60 border border-taupe text-graphite font-semibold text-sm px-6 py-3.5 rounded-full transition"
                       >
-                        <ShoppingBag className="w-3.5 h-3.5 text-clay" /> Comprar agora
+                        <ShoppingBag className="w-4 h-4 text-clay" /> Adicionar à sacola
                       </button>
                     </div>
                   </div>
 
                   <Link
                     href={`/produto/${item.slug}`}
-                    className="flex items-center justify-center h-56 sm:h-72 overflow-hidden rounded-2xl bg-white"
+                    className="flex items-center justify-center"
                   >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
+                    <div className="w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden bg-white shadow-lg border border-taupe-light/60">
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    </div>
                   </Link>
                 </div>
-              );
-            })()
-          )}
+              </div>
+            );
+          })()
+        )}
 
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="Banner anterior"
-            className="absolute left-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Próximo banner"
-            className="absolute right-3 top-1/2 -translate-y-1/2 bg-surface/85 hover:bg-surface text-graphite p-2 rounded-full border border-taupe-light shadow transition"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+        {/* Controles do Hero */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Slide anterior"
+          className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-graphite p-3 rounded-full border border-taupe-light shadow-md transition z-10"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Próximo slide"
+          className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-graphite p-3 rounded-full border border-taupe-light shadow-md transition z-10"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
 
-          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface/80 backdrop-blur-sm px-3 py-1 rounded-full border border-taupe-light">
-            {Array.from({ length: totalSlides }).map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Ir para slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  currentSlide === idx ? "w-5 bg-sage" : "w-1.5 bg-taupe"
-                }`}
-              />
-            ))}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2.5 bg-white/85 backdrop-blur-md px-4 py-1.5 rounded-full border border-taupe-light shadow-xs z-10">
+          {Array.from({ length: totalSlides }).map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Slide ${idx + 1}`}
+              className={`h-1.5 rounded-full transition-all ${
+                currentSlide === idx ? "w-7 bg-sage" : "w-1.5 bg-taupe"
+              }`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* 2. FAIXA INSTITUCIONAL DE AUTORIDADE & SEGURANÇA */}
+      <section className="w-full bg-surface border-b border-taupe-light">
+        <div className="max-w-7xl mx-auto px-4 py-5 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-sage" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">100% Originais</p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Lotes importados com procedência
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Globe className="w-5 h-5 text-clay" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">Curadoria Global</p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Coreia, Japão & Alta Perfumaria Árabe
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Truck className="w-5 h-5 text-sage" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">Envio Seguro & Rastreado</p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Embalagem protegida para todo o Brasil
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5 text-clay" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">Consultoria Especializada</p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Protocolos sob medida para você
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Atalhos Rápidos dos 3 Nichos + Quiz */}
-      <section className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          { title: "Skincare Coreano", sub: "K-Beauty original", href: "/categoria/skincare-coreano" },
-          { title: "Haircare", sub: "Coreia & Japão (J-Beauty)", href: "/categoria/haircare" },
-          { title: "Perfumes Árabes", sub: "Frascos & Decants 5/10ml", href: "/categoria/perfumes-arabes" },
-          { title: "Monte sua Rotina", sub: "Quiz personalizado", href: "/quiz" },
-        ].map((box) => (
-          <Link
-            key={box.title}
-            href={box.href}
-            className="bg-surface hover:bg-rose-soft/60 border border-taupe-light rounded-2xl p-5 flex items-center justify-between transition"
-          >
-            <div>
-              <h2 className="font-serif text-lg sm:text-xl font-semibold">{box.title}</h2>
-              <p className="text-xs text-graphite-muted mt-0.5">{box.sub}</p>
-            </div>
-            <ArrowRight className="w-4 h-4 text-clay shrink-0" />
-          </Link>
-        ))}
+      {/* 3. UNIVERSOS DA AMEI BEAUTY */}
+      <section className="max-w-7xl mx-auto px-4 pt-12 pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {[
+            { tag: "K-BEAUTY", title: "Skincare Coreano", sub: "Fórmulas virais & alta tecnologia", href: "/categoria/skincare-coreano" },
+            { tag: "J-BEAUTY & K-HAIR", title: "Haircare", sub: "Tratamentos capilares intensivos", href: "/categoria/haircare" },
+            { tag: "ORIENTE MÉDIO", title: "Perfumes Árabes", sub: "Frascos originais & Decants 5/10ml", href: "/categoria/perfumes-arabes" },
+            { tag: "DIAGNÓSTICO", title: "Monte sua Rotina", sub: "Quiz personalizado em 1 minuto", href: "/quiz" },
+          ].map((box) => (
+            <Link
+              key={box.title}
+              href={box.href}
+              className="group bg-surface hover:bg-rose-soft/40 border border-taupe-light hover:border-clay/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-md"
+            >
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-clay">
+                  {box.tag}
+                </span>
+                <h2 className="font-serif text-xl sm:text-2xl font-semibold text-graphite group-hover:text-sage transition">
+                  {box.title}
+                </h2>
+                <p className="text-xs text-graphite-muted">{box.sub}</p>
+              </div>
+              <div className="pt-4 flex items-center gap-1.5 text-xs font-semibold text-sage">
+                <span>Explorar</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* Vitrine Editorial de Destaques */}
-      <section className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        <div className="flex items-end justify-between">
-          <div>
-            <span className="text-xs uppercase tracking-wider text-clay font-semibold">
-              Curadoria & Procedência
+      {/* 4. VITRINE EDITORIAL MINIMALISTA */}
+      <section className="max-w-7xl mx-auto px-4 py-10 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-taupe-light pb-5">
+          <div className="space-y-1">
+            <span className="text-xs uppercase tracking-[0.2em] text-clay font-bold">
+              Seleção Oficial
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite">
               Mais desejados da Amei Beauty
             </h2>
           </div>
-          <Link href="/categoria/todos" className="text-sm font-semibold text-sage hover:underline">
-            Ver todos →
+          <Link
+            href="/categoria/todos"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sage hover:text-sage-hover transition"
+          >
+            Ver catálogo completo <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
           {products.map((product) => {
             const liked = wishlist.includes(product.slug);
-            const secondImage = product.images && product.images.length > 1 ? product.images[1] : null;
+            const secondImage =
+              product.images && product.images.length > 1 ? product.images[1] : null;
             return (
               <div
                 key={product.id}
-                className="group bg-surface border border-taupe-light rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-taupe transition-all duration-300"
+                className="group flex flex-col justify-between bg-surface rounded-2xl border border-taupe-light/80 overflow-hidden hover:shadow-xl hover:border-taupe transition-all duration-300"
               >
                 <div>
-                  {/* Imagem Grande Editorial 4:5 Full-Bleed */}
+                  {/* Fotografia Vertical 4:5 sem cortes nem moldura */}
                   <div className="relative aspect-[4/5] w-full bg-white overflow-hidden">
                     <Link href={`/produto/${product.slug}`} className="block w-full h-full">
                       <img
                         src={product.imageUrl}
                         alt={product.name}
-                        className={`w-full h-full object-cover transition-all duration-500 ${
+                        className={`w-full h-full object-cover transition-all duration-700 ${
                           secondImage ? "group-hover:opacity-0" : "group-hover:scale-105"
                         }`}
                       />
                       {secondImage && (
                         <img
                           src={secondImage}
-                          alt={`${product.name} - detalhe`}
-                          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                          alt={`${product.name} - textura`}
+                          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                         />
                       )}
                     </Link>
@@ -230,30 +314,36 @@ export default function HomePage() {
                     <button
                       onClick={() => toggleWishlist(product.slug)}
                       aria-label="Favoritar"
-                      className="absolute top-3.5 right-3.5 p-2.5 bg-white/90 backdrop-blur-sm hover:bg-white rounded-full shadow-sm transition z-10"
+                      className="absolute top-3 right-3 p-2.5 bg-white/90 backdrop-blur-md hover:bg-white rounded-full shadow-xs transition z-10"
                     >
-                      <Heart className={`w-4 h-4 ${liked ? "fill-clay text-clay" : "text-graphite"}`} />
+                      <Heart
+                        className={`w-4 h-4 ${
+                          liked ? "fill-clay text-clay" : "text-graphite"
+                        }`}
+                      />
                     </button>
 
-                    <span className="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-sm text-graphite text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm flex items-center gap-1 z-10">
-                      <ShieldCheck className="w-3.5 h-3.5 text-sage" /> {product.originCountry}
-                    </span>
+                    {product.badge && (
+                      <span className="absolute top-3 left-3 bg-graphite/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full z-10">
+                        {product.badge}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="p-5 space-y-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-clay">
-                      {product.brand} • {product.categoryLabel}
-                    </span>
+                  {/* Informações Limpas de Marca de Luxo */}
+                  <div className="p-5 pb-3 space-y-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-clay">
+                      {product.brand}
+                    </p>
                     <Link href={`/produto/${product.slug}`}>
                       <h3 className="font-serif font-semibold text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
                         {product.name}
                       </h3>
                     </Link>
-                    <p className="text-xs text-graphite-muted line-clamp-2">{product.subtitle}</p>
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-3 border-t border-taupe-light/70 space-y-3">
+                <div className="px-5 pb-5 pt-2 space-y-3.5">
                   <div>
                     <p className="text-xl font-bold text-sage">
                       R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
@@ -276,7 +366,7 @@ export default function HomePage() {
                         imageUrl: product.imageUrl,
                       })
                     }
-                    className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition"
+                    className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
                   >
                     <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
                   </button>
@@ -287,38 +377,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Banner Quiz & Afiliados */}
-      <section className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-rose-soft border border-taupe-light rounded-3xl p-8 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-clay">Consultoria Gratuita</span>
-          <h3 className="font-serif text-2xl sm:text-3xl font-semibold">
-            Não sabe por onde começar? Monte sua rotina em 1 minuto.
-          </h3>
-          <p className="text-sm text-graphite-muted">
-            Responda 5 perguntas rápidas sobre sua pele, cabelo ou estilo de perfume e receba sua seleção personalizada.
-          </p>
-          <Link
-            href="/quiz"
-            className="inline-flex items-center gap-2 bg-sage text-white font-semibold text-sm px-6 py-3 rounded-full"
-          >
-            <Sparkles className="w-4 h-4" /> Começar Quiz Agora
-          </Link>
-        </div>
+      {/* 5. MANIFESTO DE CONFIANÇA & EXPERIÊNCIA */}
+      <section className="w-full bg-surface border-y border-taupe-light my-8">
+        <div className="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
+              Padrão Amei Beauty
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite leading-tight">
+              Beleza internacional com rigor de procedência e curadoria clínica.
+            </h2>
+            <p className="text-sm sm:text-base text-graphite-muted leading-relaxed">
+              Cada fórmula disponível na Amei Beauty passa por seleção criteriosa junto a
+              fornecedores oficiais da Coreia do Sul, Japão e Oriente Médio. Garantimos
+              autenticidade integral, armazenamento controlado e envio imediato para sua
+              rotina de autocuidado.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {[
+                "Produtos lacrados e rastreáveis",
+                "Ativos de alta performance comprovada",
+                "Decants fracionados com higiene rigorosa",
+                "Suporte pós-compra especializado",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-graphite">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-        <div className="bg-surface border border-taupe-light rounded-3xl p-8 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-sage">Programa de Afiliados</span>
-          <h3 className="font-serif text-2xl sm:text-3xl font-semibold">
-            Indique seus favoritos e ganhe comissão em cada venda.
-          </h3>
-          <p className="text-sm text-graphite-muted">
-            Janela de atribuição de 180 dias renovável a cada compra, saque via Pix e bônus de rede em 2 níveis.
-          </p>
-          <Link
-            href="/painel"
-            className="inline-flex items-center gap-2 bg-clay text-white font-semibold text-sm px-6 py-3 rounded-full"
-          >
-            Acessar Meu Painel de Afiliada →
-          </Link>
+          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div className="bg-rose-soft/70 border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-clay">
+                Consultoria Gratuita
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Monte sua rotina em 1 minuto
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Descubra os ativos ideais para sua pele, cabelo ou assinatura olfativa.
+              </p>
+              <Link
+                href="/quiz"
+                className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+              >
+                <Sparkles className="w-4 h-4" /> Iniciar Diagnóstico
+              </Link>
+            </div>
+
+            <div className="bg-cream border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+                Parceria Oficial
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Programa de Afiliados Amei
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Comissões recorrentes por 180 dias, bônus em 2 níveis e saque instantâneo via Pix.
+              </p>
+              <Link
+                href="/painel"
+                className="inline-flex items-center gap-2 bg-clay text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+              >
+                Acessar Painel de Afiliada <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </SiteShell>
