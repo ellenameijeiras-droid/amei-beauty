@@ -65,11 +65,12 @@ export const CATEGORIES = [
 ];
 
 const CELIMAX_IMAGES = [
-  "/images/products/celimax-retinal-shot-1.webp",
-  "/images/products/celimax-retinal-shot-2.webp",
-  "/images/products/celimax-retinal-shot-3.webp",
-  "/images/products/celimax-retinal-shot-4.webp",
-  "/images/products/celimax-retinal-shot-5.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp",
+  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp",
 ];
 
 export const DEMO_PRODUCTS: Product[] = [
