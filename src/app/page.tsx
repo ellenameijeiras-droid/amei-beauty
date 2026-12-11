@@ -49,8 +49,8 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* Banner Rotativo Compacto (Proporção intacta + Produtos) */}
-      <section className="max-w-4xl mx-auto px-4 pt-5">
+      {/* Banner Rotativo */}
+      <section className="max-w-5xl mx-auto px-4 pt-5">
         <div className="relative overflow-hidden rounded-3xl border border-taupe-light shadow-sm bg-surface">
           {currentSlide === 0 ? (
             <Link href="/categoria/todos" className="block">
@@ -65,7 +65,7 @@ export default function HomePage() {
               const item = featuredProducts[currentSlide - 1];
               if (!item) return null;
               return (
-                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-12 py-8 sm:py-10 min-h-[280px] sm:min-h-[360px] gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center bg-gradient-to-r from-cream via-surface to-rose-soft/60 px-6 sm:px-12 py-8 sm:py-10 min-h-[300px] sm:min-h-[380px] gap-6">
                   <div className="space-y-3 text-left">
                     <span className="inline-flex items-center gap-1.5 bg-rose-soft text-graphite text-xs font-semibold px-3 py-1 rounded-full">
                       <ShieldCheck className="w-3.5 h-3.5 text-sage" /> Destaque •{" "}
@@ -114,12 +114,12 @@ export default function HomePage() {
 
                   <Link
                     href={`/produto/${item.slug}`}
-                    className="flex items-center justify-center h-48 sm:h-64"
+                    className="flex items-center justify-center h-56 sm:h-72 overflow-hidden rounded-2xl bg-white"
                   >
                     <img
                       src={item.imageUrl}
                       alt={item.name}
-                      className="max-h-full max-w-full object-contain rounded-2xl drop-shadow-md transition-transform duration-300 hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                   </Link>
                 </div>
@@ -127,7 +127,6 @@ export default function HomePage() {
             })()
           )}
 
-          {/* Setas de Navegação */}
           <button
             type="button"
             onClick={prevSlide}
@@ -145,7 +144,6 @@ export default function HomePage() {
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          {/* Indicadores (Bolinhas) */}
           <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-surface/80 backdrop-blur-sm px-3 py-1 rounded-full border border-taupe-light">
             {Array.from({ length: totalSlides }).map((_, idx) => (
               <button
@@ -184,7 +182,7 @@ export default function HomePage() {
         ))}
       </section>
 
-      {/* Vitrine de Destaques */}
+      {/* Vitrine Editorial de Destaques */}
       <section className="max-w-7xl mx-auto px-4 py-6 space-y-6">
         <div className="flex items-end justify-between">
           <div>
@@ -200,41 +198,54 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
           {products.map((product) => {
             const liked = wishlist.includes(product.slug);
+            const secondImage = product.images && product.images.length > 1 ? product.images[1] : null;
             return (
               <div
                 key={product.id}
-                className="bg-surface border border-taupe-light rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-md transition"
+                className="group bg-surface border border-taupe-light rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-xl hover:border-taupe transition-all duration-300"
               >
                 <div>
-                  <div className="relative bg-cream h-64 p-4 flex items-center justify-center">
-                    <Link href={`/produto/${product.slug}`} className="w-full h-full flex items-center justify-center">
+                  {/* Imagem Grande Editorial 4:5 Full-Bleed */}
+                  <div className="relative aspect-[4/5] w-full bg-white overflow-hidden">
+                    <Link href={`/produto/${product.slug}`} className="block w-full h-full">
                       <img
                         src={product.imageUrl}
                         alt={product.name}
-                        className="max-h-full max-w-full object-contain rounded-xl"
+                        className={`w-full h-full object-cover transition-all duration-500 ${
+                          secondImage ? "group-hover:opacity-0" : "group-hover:scale-105"
+                        }`}
                       />
+                      {secondImage && (
+                        <img
+                          src={secondImage}
+                          alt={`${product.name} - detalhe`}
+                          className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                        />
+                      )}
                     </Link>
+
                     <button
                       onClick={() => toggleWishlist(product.slug)}
                       aria-label="Favoritar"
-                      className="absolute top-3 right-3 p-2 bg-surface/90 rounded-full border border-taupe-light"
+                      className="absolute top-3.5 right-3.5 p-2.5 bg-white/90 backdrop-blur-sm hover:bg-white rounded-full shadow-sm transition z-10"
                     >
                       <Heart className={`w-4 h-4 ${liked ? "fill-clay text-clay" : "text-graphite"}`} />
                     </button>
-                    <span className="absolute top-3 left-3 bg-rose-soft text-graphite text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-sage" /> Original • {product.originCountry}
+
+                    <span className="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-sm text-graphite text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm flex items-center gap-1 z-10">
+                      <ShieldCheck className="w-3.5 h-3.5 text-sage" /> {product.originCountry}
                     </span>
                   </div>
 
-                  <div className="p-5 space-y-2">
+                  <div className="p-5 space-y-1.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-clay">
                       {product.brand} • {product.categoryLabel}
                     </span>
                     <Link href={`/produto/${product.slug}`}>
-                      <h3 className="font-semibold text-base hover:text-sage transition line-clamp-2">
+                      <h3 className="font-serif font-semibold text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
                         {product.name}
                       </h3>
                     </Link>
@@ -242,7 +253,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-2 border-t border-taupe-light space-y-3">
+                <div className="px-5 pb-5 pt-3 border-t border-taupe-light/70 space-y-3">
                   <div>
                     <p className="text-xl font-bold text-sage">
                       R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
@@ -265,7 +276,7 @@ export default function HomePage() {
                         imageUrl: product.imageUrl,
                       })
                     }
-                    className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2.5 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+                    className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition"
                   >
                     <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
                   </button>
