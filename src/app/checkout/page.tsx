@@ -31,7 +31,6 @@ const VALID_COUPONS: Record<string, { discountPercent: number; label: string }> 
 export default function CheckoutPage() {
   const { cart, updateQty, removeFromCart, clearCart } = useStore();
 
-  // Dados do cliente e entrega
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [cpf, setCpf] = useState("");
@@ -43,26 +42,22 @@ export default function CheckoutPage() {
   const [neighborhood, setNeighborhood] = useState("");
   const [cityState, setCityState] = useState("");
 
-  // Cupom, Afiliada e Pagamento
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [couponError, setCouponError] = useState("");
   const [affiliateRef, setAffiliateRef] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"pix" | "card">("pix");
 
-  // Dados do cartão (simulação visual segura)
   const [cardNumber, setCardNumber] = useState("");
   const [cardHolder, setCardHolder] = useState("");
   const [cardExpiry, setCardExpiry] = useState("");
   const [cardCvv, setCardCvv] = useState("");
   const [installments, setInstallments] = useState(3);
 
-  // Estado de finalização
   const [orderSubmitted, setOrderSubmitted] = useState(false);
   const [orderCode, setOrderCode] = useState("");
   const [copiedPix, setCopiedPix] = useState(false);
 
-  // Cálculos de subtotal, frete e descontos
   const subtotalPix = useMemo(
     () => cart.reduce((sum, item) => sum + item.pricePix * item.quantity, 0),
     [cart]
@@ -116,7 +111,6 @@ export default function CheckoutPage() {
     setTimeout(() => setCopiedPix(false), 3000);
   };
 
-  // Tela de Pedido Confirmado
   if (orderSubmitted) {
     return (
       <SiteShell>
@@ -185,7 +179,6 @@ export default function CheckoutPage() {
 
   return (
     <SiteShell>
-      {/* Topo de Segurança */}
       <section className="w-full bg-cream border-b border-taupe-light">
         <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <Link
@@ -233,9 +226,7 @@ export default function CheckoutPage() {
             onSubmit={handleFinishOrder}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
-            {/* COLUNA ESQUERDA: DADOS PESSOAIS, ENTREGA E PAGAMENTO */}
             <div className="lg:col-span-7 space-y-6">
-              {/* 1. Dados Pessoais */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -305,7 +296,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* 2. Endereço de Entrega */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -402,7 +392,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* 3. Forma de Pagamento */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
@@ -538,14 +527,12 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* COLUNA DIREITA: RESUMO DA SACOLA, CUPOM & AFILIADA */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
                 <h2 className="font-serif text-2xl font-semibold text-graphite">
                   Resumo do Pedido ({cart.length})
                 </h2>
 
-                {/* Barra de Frete Grátis */}
                 <div className="bg-rose-soft/50 border border-taupe-light rounded-2xl p-3.5 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-graphite">
                     <Truck className="w-4 h-4 text-sage shrink-0" />
@@ -579,7 +566,6 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                {/* Lista de Itens */}
                 <div className="divide-y divide-taupe-light/60 max-h-72 overflow-y-auto pr-1">
                   {cart.map((item) => {
                     const unitPrice =
@@ -648,7 +634,6 @@ export default function CheckoutPage() {
                   })}
                 </div>
 
-                {/* Cupom de Desconto */}
                 <div className="space-y-2 pt-2 border-t border-taupe-light">
                   <label className="text-xs font-bold uppercase tracking-wider text-graphite flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5 text-clay" /> Cupom de Desconto
@@ -679,7 +664,6 @@ export default function CheckoutPage() {
                   )}
                 </div>
 
-                {/* Código da Consultora / Afiliada */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase tracking-wider text-graphite-muted flex items-center gap-1.5">
                     <Award className="w-3.5 h-3.5 text-sage" /> Código da Consultora
@@ -696,7 +680,6 @@ export default function CheckoutPage() {
                   />
                 </div>
 
-                {/* Totais */}
                 <div className="space-y-2 border-t border-taupe-light pt-4 text-xs sm:text-sm">
                   <div className="flex justify-between text-graphite-muted">
                     <span>Subtotal</span>
