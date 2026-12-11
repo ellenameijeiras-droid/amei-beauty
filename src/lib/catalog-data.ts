@@ -64,13 +64,21 @@ export const CATEGORIES = [
   },
 ];
 
-const CELIMAX_IMAGES = [
+const CELIMAX_RETINAL_IMAGES = [
   "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
   "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp",
   "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp",
   "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp",
   "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp",
   "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp",
+];
+
+const CELIMAX_CREME_CLAREADOR_IMAGES = [
+  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 1.webp",
+  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 2.webp",
+  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 3.webp",
+  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 4.webp",
+  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 5.webp",
 ];
 
 export const DEMO_PRODUCTS: Product[] = [
@@ -108,9 +116,9 @@ export const DEMO_PRODUCTS: Product[] = [
     isOfferOfDay: true,
     rating: 4.9,
     reviewCount: 48,
-    imageUrl: CELIMAX_IMAGES[0],
-    images: CELIMAX_IMAGES,
-    gallery: CELIMAX_IMAGES,
+    imageUrl: CELIMAX_RETINAL_IMAGES[0],
+    images: CELIMAX_RETINAL_IMAGES,
+    gallery: CELIMAX_RETINAL_IMAGES,
     variants: [
       {
         id: "celimax-retinal-15ml",
@@ -120,6 +128,55 @@ export const DEMO_PRODUCTS: Product[] = [
         priceCard: 179.9,
         originalPrice: 219.0,
         stock: 15,
+      },
+    ],
+  },
+  {
+    id: "celimax-creme-clareador-iluminador-35ml",
+    slug: "celimax-creme-clareador-e-iluminador-35ml",
+    name: "Creme Clareador e Iluminador 35ml",
+    subtitle: "Tratamento Antimanchas & Luminosidade Uniforme",
+    brand: "CELIMAX",
+    category: "Skincare Coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "100% Original • Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    volume: "35ml",
+    badge: "14% OFF",
+    pricePix: 189.0,
+    priceCard: 189.0,
+    originalPrice: 219.0,
+    stock: 12,
+    shortDescription:
+      "Creme coreano de ação clareadora e iluminadora que uniformiza o tom da pele e devolve o viço natural.",
+    description:
+      "Desenvolvido pela CELIMAX para tratar manchas escuras, marcas pós-acne e opacidade. Sua fórmula combina ativos clareadores de alta eficácia com agentes calmantes e hidratantes que fortalecem a barreira cutânea, deixando a pele visivelmente mais luminosa, uniforme e macia.",
+    howToUse:
+      "Após a limpeza e o sérum, aplique uma quantidade adequada sobre o rosto e pescoço, espalhando suavemente até completa absorção. Pode ser usado de manhã (seguido de protetor solar) e à noite.",
+    ingredientsHighlight: ["Niacinamida", "Ácido Tranexâmico", "Alpha-Arbutin", "Pantenol"],
+    benefits: [
+      "Clareia manchas e marcas escurecidas",
+      "Uniformiza o tom e devolve o viço glass skin",
+      "Hidrata profundamente sem pesar ou obstruir os poros",
+    ],
+    tags: ["Manchas", "Clareador", "Iluminador", "Uniformização", "CELIMAX"],
+    skinTypes: ["Todos os tipos de pele", "Pele com manchas", "Pele opaca"],
+    isBestSeller: true,
+    isOfferOfDay: false,
+    rating: 4.9,
+    reviewCount: 31,
+    imageUrl: CELIMAX_CREME_CLAREADOR_IMAGES[0],
+    images: CELIMAX_CREME_CLAREADOR_IMAGES,
+    gallery: CELIMAX_CREME_CLAREADOR_IMAGES,
+    variants: [
+      {
+        id: "celimax-creme-clareador-35ml",
+        name: "Bisnaga Original 35ml",
+        label: "35ml",
+        pricePix: 189.0,
+        priceCard: 189.0,
+        originalPrice: 219.0,
+        stock: 12,
       },
     ],
   },
