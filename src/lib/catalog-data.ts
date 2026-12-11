@@ -1,4 +1,58 @@
-{
+export interface ProductVariant {
+  id: string;
+  name: string;
+  pricePix: number;
+  priceCard: number;
+  originalPrice?: number;
+  stock: number;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string;
+  category: "skincare-coreano" | "haircare" | "perfumes-arabes" | "kits";
+  badge?: string;
+  shortDescription: string;
+  description: string;
+  howToUse: string;
+  ingredientsHighlight: string[];
+  skinTypes?: string[];
+  isBestSeller?: boolean;
+  isOfferOfDay?: boolean;
+  rating: number;
+  reviewCount: number;
+  imageUrl: string;
+  gallery: string[];
+  variants: ProductVariant[];
+}
+
+export const CATEGORIES = [
+  {
+    slug: "skincare-coreano",
+    name: "Skincare Coreano",
+    description: "Tecnologia coreana de alta performance para barreira cutânea, luminosidade e poros.",
+  },
+  {
+    slug: "haircare",
+    name: "Haircare",
+    description: "Tratamentos capilares japoneses e coreanos de reconstrução profunda e brilho espelhado.",
+  },
+  {
+    slug: "perfumes-arabes",
+    name: "Perfumes Árabes",
+    description: "Fragrâncias orientais intensas, marcantes e de altíssima fixação.",
+  },
+  {
+    slug: "kits",
+    name: "Kits e Combos",
+    description: "Rotinas completas selecionadas com condições especiais.",
+  },
+];
+
+export const PRODUCTS: Product[] = [
+  {
     id: "celimax-retinal-shot-15ml",
     slug: "celimax-retinal-shot-tightening-booster-15ml",
     name: "Retinal Shot Tightening Booster 15ml",
@@ -36,3 +90,13 @@
       },
     ],
   },
+];
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getProductsByCategory(categorySlug: string): Product[] {
+  if (categorySlug === "todos") return PRODUCTS;
+  return PRODUCTS.filter((p) => p.category === categorySlug);
+}
