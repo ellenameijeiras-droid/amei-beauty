@@ -15,7 +15,9 @@ export interface Product {
   brand: string;
   category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
   categoryLabel: string;
+  origin: string;
   originCountry: string;
+  volume?: string;
   badge?: string;
   pricePix: number;
   priceCard: number;
@@ -78,7 +80,9 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "CELIMAX",
     category: "Skincare Coreano",
     categoryLabel: "Skincare Coreano",
+    origin: "100% Original • Coreia do Sul",
     originCountry: "Coreia do Sul",
+    volume: "15ml",
     badge: "Oferta • -23% OFF",
     pricePix: 169.0,
     priceCard: 179.9,
