@@ -51,7 +51,7 @@ export const CATEGORIES = [
   },
 ];
 
-export const PRODUCTS: Product[] = [
+export const DEMO_PRODUCTS: Product[] = [
   {
     id: "celimax-retinal-shot-15ml",
     slug: "celimax-retinal-shot-tightening-booster-15ml",
@@ -92,11 +92,13 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export const PRODUCTS = DEMO_PRODUCTS;
+
 export function getProductBySlug(slug: string): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === slug);
+  return DEMO_PRODUCTS.find((p) => p.slug === slug);
 }
 
 export function getProductsByCategory(categorySlug: string): Product[] {
-  if (categorySlug === "todos") return PRODUCTS;
-  return PRODUCTS.filter((p) => p.category === categorySlug);
+  if (categorySlug === "todos") return DEMO_PRODUCTS;
+  return DEMO_PRODUCTS.filter((p) => p.category === categorySlug);
 }
