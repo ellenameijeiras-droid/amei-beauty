@@ -1,6 +1,8 @@
 export interface ProductVariant {
   id: string;
   name: string;
+  label?: string;
+  sku?: string;
   pricePix: number;
   priceCard: number;
   stock: number;
@@ -16,9 +18,11 @@ export interface Product {
   origin: string;
   originCountry: string;
   badge?: string;
+  tag?: string;
   subtitle?: string;
   shortDescription: string;
   fullDescription: string;
+  description?: string;
   imageUrl: string;
   images?: string[];
   originalPrice?: number;
@@ -27,6 +31,7 @@ export interface Product {
   installments?: number;
   benefits?: string[];
   howToUse?: string;
+  specs?: string[];
   variants: ProductVariant[];
 }
 
@@ -41,11 +46,14 @@ export const DEMO_PRODUCTS: Product[] = [
     origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Viral Coreano",
+    tag: "Viral Coreano",
     subtitle: "Booster concentrado com Retinal 0,1% + Matrixyl 3% para firmeza, poros e textura uniforme",
     shortDescription:
       "Tratamento intensivo noturno com microespículas (A-Shot™) e Retinal de alta absorção que estimula colágeno, refina poros dilatados e suaviza linhas finas.",
     fullDescription:
       "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos. Promove renovação celular acelerada, melhora visível da elasticidade e redução de poros sem comprometer a barreira cutânea.",
+    description:
+      "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos.",
     imageUrl: "/images/products/celimax-retinal-shot-1.webp",
     images: [
       "/images/products/celimax-retinal-shot-1.webp",
@@ -68,6 +76,7 @@ export const DEMO_PRODUCTS: Product[] = [
       {
         id: "var-celimax-retinal-15ml",
         name: "Bisnaga 15ml",
+        label: "Bisnaga 15ml",
         pricePix: 179.9,
         priceCard: 189.9,
         stock: 18,
@@ -84,11 +93,14 @@ export const DEMO_PRODUCTS: Product[] = [
     origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Alta Procura",
+    tag: "Alta Procura",
     subtitle: "Creme clareador multifuncional com Niacinamida 5%, Ácido Tranexâmico 3% e Melazero V2",
     shortDescription:
       "Fórmula coreana de alta potência para uniformizar o tom da pele, clarear manchas de acne e melasma e refinar a aparência dos poros.",
     fullDescription:
       "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2. Hidrata profundamente com textura leve de rápida absorção, devolvendo luminosidade uniforme (efeito Glass Skin) sem deixar sensação oleosa.",
+    description:
+      "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2.",
     imageUrl: "/images/products/celimax-creme-clareador-1.webp",
     images: [
       "/images/products/celimax-creme-clareador-1.webp",
@@ -111,6 +123,7 @@ export const DEMO_PRODUCTS: Product[] = [
       {
         id: "var-celimax-clareador-35ml",
         name: "Bisnaga 35ml",
+        label: "Bisnaga 35ml",
         pricePix: 169.9,
         priceCard: 179.9,
         stock: 20,
@@ -127,11 +140,14 @@ export const DEMO_PRODUCTS: Product[] = [
     origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Best Seller",
+    tag: "Best Seller",
     subtitle: "Creme regenerador pós-acne com Resveratrol, Niacinamida, Pantenol e Centella Asiática",
     shortDescription:
       "Hidratante gel-creme calmante e reparador da barreira cutânea, ideal para peles sensibilizadas, com vermelhidão ou marcas pós-acne.",
     fullDescription:
       "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas (Niacinamida, Resveratrol e Hibisco), 4 ingredientes nutritivos (Beta-Glucana, Ácido Hialurônico, Ceramidas e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Houttuynia Cordata e Calêndula). Sua textura leve em gel-creme acalma irritações imediatamente, acelera a recuperação da pele e devolve viço saudável sem obstruir os poros.",
+    description:
+      "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas, 4 ingredientes nutritivos e 5 ativos calmantes para recuperar a barreira cutânea e suavizar marcas pós-acne.",
     imageUrl: "/images/products/dr-althea-345-1.webp",
     images: [
       "/images/products/dr-althea-345-1.webp",
@@ -154,6 +170,7 @@ export const DEMO_PRODUCTS: Product[] = [
       {
         id: "var-dr-althea-345-50ml",
         name: "Bisnaga 50ml",
+        label: "Bisnaga 50ml",
         pricePix: 189.9,
         priceCard: 199.9,
         stock: 22,
@@ -170,11 +187,14 @@ export const DEMO_PRODUCTS: Product[] = [
     origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "13% OFF • Best Seller",
+    tag: "13% OFF • Best Seller",
     subtitle: "Discos tônicos esfoliantes com AHA + BHA para desobstruir poros, controlar oleosidade e refinar a textura da pele",
     shortDescription:
       "Toner pads duplos embebidos em essência com AHA (ácido lático) e BHA (ácido salicílico) que removem células mortas, reduzem cravos e minimizam a aparência dos poros dilatados sem ressecar.",
     fullDescription:
       "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade. Cada pote contém 70 discos de dupla face (um lado texturizado para esfoliação suave e remoção de impurezas e outro lado macio para acalmar e hidratar) acompanhados de pinça higiênica. Sua fórmula combina AHA e BHA naturais com Pantenol, Alantoína e Ácido Hialurônico para purificar profundamente enquanto mantém a barreira cutânea hidratada e equilibrada.",
+    description:
+      "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade, com 70 discos de dupla face embebidos em AHA, BHA, Pantenol e Ácido Hialurônico.",
     imageUrl: "/images/products/medicube-zero-pore-pad-1.webp",
     images: [
       "/images/products/medicube-zero-pore-pad-1.webp",
@@ -197,6 +217,7 @@ export const DEMO_PRODUCTS: Product[] = [
       {
         id: "var-medicube-zero-pore-70",
         name: "Pote 155g (70 Pads + Pinça)",
+        label: "Pote 155g (70 Pads + Pinça)",
         pricePix: 259.0,
         priceCard: 259.0,
         stock: 15,
