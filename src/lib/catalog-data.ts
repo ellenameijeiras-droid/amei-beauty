@@ -269,4 +269,49 @@ export const DEMO_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: "prod-medicube-pdrn-pink-peptide-serum",
+    slug: "medicube-serum-pink-de-peptideo-com-pdrn-30ml",
+    name: "MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml",
+    brand: "MEDICUBE",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    badge: "Viral Glass Skin",
+    tag: "Viral Glass Skin",
+    subtitle: "Sérum reparador e iluminador com PDRN de Salmão + Complexo de 5 Peptídeos e Niacinamida",
+    shortDescription:
+      "Tratamento coreano de alta performance com PDRN rosa e 5 tipos de peptídeos que estimulam o colágeno, uniformizam o tom da pele e entregam brilho espelhado (Glass Skin).",
+    fullDescription:
+      "O MEDICUBE PDRN Pink Peptide Serum 30ml combina o poder regenerador do PDRN (DNA de salmão altamente purificado) com um complexo de 5 Peptídeos, Niacinamida e Extrato de Manjericão Sagrado. Sua fórmula de coloração naturalmente rosada (proveniente da vitamina B12, sem corantes artificiais) acelera a renovação celular, melhora a elasticidade, suaviza marcas e devolve luminosidade intensa desde as primeiras aplicações.",
+    description:
+      "Sérum coreano com PDRN de salmão, 5 peptídeos e Niacinamida para regeneração profunda, elasticidade, uniformização do tom e efeito Glass Skin.",
+    imageUrl: "/images/products/medicube-pdrn-pink-peptide-serum-1.webp",
+    images: [
+      "/images/products/medicube-pdrn-pink-peptide-serum-1.webp",
+    ],
+    originalPrice: 269.0,
+    pricePix: 229.0,
+    priceCard: 229.0,
+    installments: 6,
+    benefits: [
+      "Regeneração celular e estímulo de colágeno com PDRN + 5 Peptídeos",
+      "Uniformiza o tom da pele e devolve luminosidade Glass Skin",
+      "Melhora a firmeza, elasticidade e hidratação profunda",
+      "Cor rosa natural da Vitamina B12, sem corantes artificiais",
+    ],
+    howToUse:
+      "Após limpar e tonificar o rosto, aplique de 2 a 3 gotas e espalhe suavemente por todo o rosto e pescoço até completa absorção. Pode ser usado de manhã (com protetor solar) e à noite.",
+    variants: [
+      {
+        id: "var-medicube-pdrn-pink-30ml",
+        name: "Frasco 30ml",
+        label: "Frasco 30ml",
+        pricePix: 229.0,
+        priceCard: 229.0,
+        stock: 20,
+      },
+    ],
+  },
 ];
