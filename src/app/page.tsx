@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import CouponBanner from "@/components/CouponBanner";
+import ProductPromoBanners from "@/components/ProductPromoBanners";
 import { DEMO_PRODUCTS } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
 
@@ -233,6 +234,9 @@ export default function HomePage() {
 
       {/* BANNER INTERATIVO DE CUPONS PROGRESSIVOS */}
       <CouponBanner />
+
+      {/* BANNERS INTERATIVOS DOS PRODUTOS */}
+      <ProductPromoBanners products={products} />
 
       {/* 3. UNIVERSOS DA AMEI BEAUTY */}
       <section className="max-w-7xl mx-auto px-4 pt-12 pb-6">
