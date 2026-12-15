@@ -16,6 +16,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import CouponBanner from "@/components/CouponBanner";
 import { DEMO_PRODUCTS } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
 
@@ -229,6 +230,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* BANNER INTERATIVO DE CUPONS PROGRESSIVOS */}
+      <CouponBanner />
 
       {/* 3. UNIVERSOS DA AMEI BEAUTY */}
       <section className="max-w-7xl mx-auto px-4 pt-12 pb-6">
