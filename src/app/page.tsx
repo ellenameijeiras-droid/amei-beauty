@@ -14,7 +14,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
-import CouponBanner from "@/components/CouponBanner";
+import HeroCampaignCarousel from "@/components/HeroCampaignCarousel";
 import { DEMO_PRODUCTS } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
 
@@ -35,8 +35,8 @@ export default function HomePage() {
 
   return (
     <SiteShell>
-      {/* 1. BANNER INTERATIVO DE CUPONS NO TOPO */}
-      <CouponBanner />
+      {/* 1. CARROSSEL FULL-WIDTH DE 4 BANNERS (ESTILO KS COSMÉTICOS) */}
+      <HeroCampaignCarousel />
 
       {/* 2. FAIXA INSTITUCIONAL DE AUTORIDADE & SEGURANÇA */}
       <section className="w-full bg-surface border-b border-taupe-light">
@@ -123,7 +123,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. VITRINE EDITORIAL MINIMALISTA */}
+      {/* 4. VITRINE DE NOVIDADES & MAIS DESEJADOS */}
       <section className="max-w-7xl mx-auto px-4 py-10 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-taupe-light pb-5">
           <div className="space-y-1">
@@ -131,14 +131,14 @@ export default function HomePage() {
               Seleção Oficial
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite">
-              Mais desejados da Amei Beauty
+              Novidades & Mais Desejados
             </h2>
           </div>
           <Link
             href="/categoria/todos"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-sage hover:text-sage-hover transition"
           >
-            Ver catálogo completo <ArrowRight className="w-4 h-4" />
+            Ver todos <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -209,7 +209,7 @@ export default function HomePage() {
                       <span className="text-xs font-normal text-graphite-muted">no Pix</span>
                     </p>
                     <p className="text-xs text-graphite-muted">
-                      ou R$ {product.priceCard.toFixed(2).replace(".", ",")} no cartão
+                      ou 6x de R$ {(product.priceCard / 6).toFixed(2).replace(".", ",")} sem juros
                     </p>
                   </div>
 
@@ -227,7 +227,7 @@ export default function HomePage() {
                     }
                     className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
                   >
-                    <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
+                    <ShoppingBag className="w-4 h-4" /> Comprar
                   </button>
                 </div>
               </div>
