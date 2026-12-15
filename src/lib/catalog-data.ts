@@ -251,13 +251,13 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE Sérum Firmador com EGF + NAD 30ml reúne dois dos ativos mais avançados da biotecnologia dermatológica coreana: o EGF (Fator de Crescimento Epidérmico), que acelera a regeneração da pele e a síntese de colágeno e elastina, e o NAD+ (Nicotinamida Adenina Dinucleotídeo), coenzima essencial para a vitalidade celular e prevenção do envelhecimento precoce. Sua textura leve de rápida absorção devolve firmeza imediata, melhora o contorno facial e promove luminosidade revitalizada sem deixar sensação pegajosa.",
     description:
       "Sérum firmador coreano com EGF + NAD+ para regeneração celular profunda, melhora da elasticidade, firmeza do contorno facial e redução de linhas finas.",
-    imageUrl: img("MEDICUBE Serum Firmador com EGF + NAD 30ml.webp"),
+    imageUrl: img("medicube-serum-egf-nad-1.webp"),
     images: [
-      img("MEDICUBE Serum Firmador com EGF + NAD 30ml.webp"),
-      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 2.webp"),
-      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 3.webp"),
-      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 4.webp"),
-      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 5.webp"),
+      img("medicube-serum-egf-nad-1.webp"),
+      img("medicube-serum-egf-nad-2.webp"),
+      img("medicube-serum-egf-nad-3.webp"),
+      img("medicube-serum-egf-nad-4.webp"),
+      img("medicube-serum-egf-nad-5.webp"),
     ],
     originalPrice: 289.0,
     pricePix: 249.0,
@@ -359,70 +359,4 @@ export const DEMO_PRODUCTS: Product[] = [
     priceCard: 189.0,
     installments: 6,
     benefits: [
-      "Efeito preenchedor e volumizador imediato com PDRN + Colágeno",
-      "Suaviza linhas finas na região dos olhos, bigode chinês e pescoço",
-      "Proporciona acabamento luminoso Glass Skin sem pesar",
-      "Formato em bastão portátil para reaplicar por cima da maquiagem",
-    ],
-   howToUse:
-      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hidratação, firmeza ou luminosidade extra (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser usado na etapa final do skincare ou ao longo do dia.",
-    variants: [
-      {
-        id: "var-medicube-pdrn-multibalm-10g",
-        name: "Bastão 10g",
-        label: "Bastão 10g",
-        pricePix: 189.0,
-        priceCard: 189.0,
-        stock: 18,
-      },
-    ],
-  },
-{
-    id: "prod-medicube-egf-nad-multibalm",
-    slug: "medicube-multibalm-firmador-com-egf-nad-10g",
-    name: "MEDICUBE MultiBalm Firmador com EGF + NAD 10g",
-    brand: "MEDICUBE",
-    category: "skincare-coreano",
-    categoryLabel: "Skincare Coreano",
-    origin: "Coreia do Sul",
-    originCountry: "Coreia do Sul",
-    badge: "14% OFF • Lifting Stick",
-    tag: "14% OFF • Lifting Stick",
-    subtitle: "Bastão firmador anti-idade com Fator de Crescimento Epidérmico (EGF) + NAD+ para firmeza imediata, elasticidade e preenchimento de linhas finas",
-    shortDescription:
-      "Balm em bastão concentrado com EGF e NAD+ que estimula a regeneração celular, devolve firmeza ao contorno facial e suaviza linhas finas nos olhos, lábios e pescoço.",
-    fullDescription:
-      "O MEDICUBE MultiBalm Firmador com EGF + NAD 10g combina a biotecnologia coreana do EGF (Fator de Crescimento Epidérmico) e do NAD+ em um bastão prático de alta absorção. Desenvolvido para tratar perda de elasticidade e linhas de expressão de forma direcionada, promove efeito lifting suave, hidratação profunda e viço imediato sem deixar sensação pegajosa, podendo ser reaplicado ao longo do dia.",
-    description:
-      "Bastão firmador coreano com EGF + NAD+ para firmeza, elasticidade, regeneração celular e suavização de linhas finas a qualquer hora do dia.",
-    imageUrl: img("medicube-egf-nad-multibalm-1.webp"),
-    images: [
-      img("medicube-egf-nad-multibalm-1.webp"),
-      img("medicube-egf-nad-multibalm-2.webp"),
-      img("medicube-egf-nad-multibalm-3.webp"),
-      img("medicube-egf-nad-multibalm-4.webp"),
-    ],
-    originalPrice: 219.0,
-    pricePix: 189.0,
-    priceCard: 189.0,
-    installments: 6,
-    benefits: [
-      "Ação firmadora e redensificadora com EGF + NAD+",
-      "Suaviza linhas finas na área dos olhos, bigode chinês e pescoço",
-      "Devolve elasticidade e luminosidade saudável sem pesar",
-      "Formato em bastão portátil para retoques rápidos no dia a dia",
-    ],
-    howToUse:
-      "Gire a base do bastão e deslize suavemente sobre as regiões que precisam de firmeza e hidratação (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser aplicado na etapa final do skincare ou ao longo do dia.",
-    variants: [
-      {
-        id: "var-medicube-egf-nad-multibalm-10g",
-        name: "Bastão 10g",
-        label: "Bastão 10g",
-        pricePix: 189.0,
-        priceCard: 189.0,
-        stock: 18,
-      },
-    ],
-  },
-];
+      "Efeito preenchedor e volumizador imediato com PDR
