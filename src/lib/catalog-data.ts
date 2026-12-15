@@ -35,6 +35,9 @@ export interface Product {
   variants: ProductVariant[];
 }
 
+const img = (filename: string) =>
+  `/images/products/${encodeURIComponent(filename)}`;
+
 export const DEMO_PRODUCTS: Product[] = [
   {
     id: "prod-celimax-retinal-shot",
@@ -54,14 +57,14 @@ export const DEMO_PRODUCTS: Product[] = [
       "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos. Promove renovação celular acelerada, melhora visível da elasticidade e redução de poros sem comprometer a barreira cutânea.",
     description:
       "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos.",
-    imageUrl: "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
+    imageUrl: img("CELIMAX - Retinal Shot Tightening Booster15ml 0.webp"),
     images: [
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp",
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp",
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp",
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp",
-      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp",
+      img("CELIMAX - Retinal Shot Tightening Booster15ml 0.webp"),
+      img("CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp"),
+      img("CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp"),
+      img("CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp"),
+      img("CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp"),
+      img("CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp"),
     ],
     originalPrice: 239.0,
     pricePix: 179.9,
@@ -104,13 +107,13 @@ export const DEMO_PRODUCTS: Product[] = [
       "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2. Hidrata profundamente com textura leve de rápida absorção, devolvendo luminosidade uniforme (efeito Glass Skin) sem deixar sensação oleosa.",
     description:
       "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2.",
-    imageUrl: "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml.webp",
+    imageUrl: img("CELIMAX - Creme Clareador e Iluminador 35ml.webp"),
     images: [
-      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml.webp",
-      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 2.webp",
-      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 3.webp",
-      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 4.webp",
-      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 5.webp",
+      img("CELIMAX - Creme Clareador e Iluminador 35ml.webp"),
+      img("CELIMAX - Creme Clareador e Iluminador 35ml 2.webp"),
+      img("CELIMAX - Creme Clareador e Iluminador 35ml 3.webp"),
+      img("CELIMAX - Creme Clareador e Iluminador 35ml 4.webp"),
+      img("CELIMAX - Creme Clareador e Iluminador 35ml 5.webp"),
     ],
     originalPrice: 229.0,
     pricePix: 169.9,
@@ -153,12 +156,12 @@ export const DEMO_PRODUCTS: Product[] = [
       "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas (Niacinamida, Resveratrol e Hibisco), 4 ingredientes nutritivos (Beta-Glucana, Ácido Hialurônico, Ceramidas e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Houttuynia Cordata e Calêndula). Sua textura leve em gel-creme acalma irritações imediatamente, acelera a recuperação da pele e devolve viço saudável sem obstruir os poros.",
     description:
       "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas, 4 ingredientes nutritivos e 5 ativos calmantes para recuperar a barreira cutânea e suavizar marcas pós-acne.",
-    imageUrl: "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
+    imageUrl: img("Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp"),
     images: [
-      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
-      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 2.webp",
-      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 3.webp",
-      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 4.webp",
+      img("Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp"),
+      img("Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 2.webp"),
+      img("Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 3.webp"),
+      img("Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 4.webp"),
     ],
     originalPrice: 249.0,
     pricePix: 189.9,
@@ -201,11 +204,11 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade. Cada pote contém 70 discos de dupla face (um lado texturizado para esfoliação suave e remoção de impurezas e outro lado macio para acalmar e hidratar) acompanhados de pinça higiênica. Sua fórmula combina AHA e BHA naturais com Pantenol, Alantoína e Ácido Hialurônico para purificar profundamente enquanto mantém a barreira cutânea hidratada e equilibrada.",
     description:
       "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade, com 70 discos de dupla face embebidos em AHA, BHA, Pantenol e Ácido Hialurônico.",
-    imageUrl: "/images/products/medicube-zero-pore-pad- 1.webp",
+    imageUrl: img("medicube-zero-pore-pad- 1.webp"),
     images: [
-      "/images/products/medicube-zero-pore-pad- 1.webp",
-      "/images/products/medicube-zero-pore-pad- 2.webp",
-      "/images/products/medicube-zero-pore-pad- 3.webp",
+      img("medicube-zero-pore-pad- 1.webp"),
+      img("medicube-zero-pore-pad- 2.webp"),
+      img("medicube-zero-pore-pad- 3.webp"),
     ],
     originalPrice: 298.0,
     pricePix: 259.0,
@@ -248,13 +251,13 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE Sérum Firmador com EGF + NAD 30ml reúne dois dos ativos mais avançados da biotecnologia dermatológica coreana: o EGF (Fator de Crescimento Epidérmico), que acelera a regeneração da pele e a síntese de colágeno e elastina, e o NAD+ (Nicotinamida Adenina Dinucleotídeo), coenzima essencial para a vitalidade celular e prevenção do envelhecimento precoce. Sua textura leve de rápida absorção devolve firmeza imediata, melhora o contorno facial e promove luminosidade revitalizada sem deixar sensação pegajosa.",
     description:
       "Sérum firmador coreano com EGF + NAD+ para regeneração celular profunda, melhora da elasticidade, firmeza do contorno facial e redução de linhas finas.",
-    imageUrl: "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml.webp",
+    imageUrl: img("MEDICUBE Serum Firmador com EGF + NAD 30ml.webp"),
     images: [
-      "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml.webp",
-      "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml 2.webp",
-      "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml 3.webp",
-      "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml 4.webp",
-      "/images/products/MEDICUBE Serum Firmador com EGF + NAD 30ml 5.webp",
+      img("MEDICUBE Serum Firmador com EGF + NAD 30ml.webp"),
+      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 2.webp"),
+      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 3.webp"),
+      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 4.webp"),
+      img("MEDICUBE Serum Firmador com EGF + NAD 30ml 5.webp"),
     ],
     originalPrice: 289.0,
     pricePix: 249.0,
@@ -297,11 +300,11 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE PDRN Pink Peptide Serum 30ml combina o poder regenerador do PDRN (DNA de salmão altamente purificado) com um complexo de 5 Peptídeos, Niacinamida e Extrato de Manjericão Sagrado. Sua fórmula de coloração naturalmente rosada (proveniente da vitamina B12, sem corantes artificiais) acelera a renovação celular, melhora a elasticidade, suaviza marcas e devolve luminosidade intensa desde as primeiras aplicações.",
     description:
       "Sérum coreano com PDRN de salmão, 5 peptídeos e Niacinamida para regeneração profunda, elasticidade, uniformização do tom e efeito Glass Skin.",
-    imageUrl: "/images/products/MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 1.webp",
+    imageUrl: img("MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 1.webp"),
     images: [
-      "/images/products/MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 1.webp",
-      "/images/products/MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 2.webp",
-      "/images/products/MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 3.webp",
+      img("MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 1.webp"),
+      img("MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 2.webp"),
+      img("MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml 3.webp"),
     ],
     originalPrice: 269.0,
     pricePix: 229.0,
