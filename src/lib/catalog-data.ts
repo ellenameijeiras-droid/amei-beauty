@@ -54,11 +54,14 @@ export const DEMO_PRODUCTS: Product[] = [
       "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos. Promove renovação celular acelerada, melhora visível da elasticidade e redução de poros sem comprometer a barreira cutânea.",
     description:
       "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos.",
-    imageUrl: "/images/products/celimax-retinal-shot-1.webp",
+    imageUrl: "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
     images: [
-      "/images/products/celimax-retinal-shot-1.webp",
-      "/images/products/celimax-retinal-shot-2.webp",
-      "/images/products/celimax-retinal-shot-3.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp",
+      "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp",
     ],
     originalPrice: 239.0,
     pricePix: 179.9,
@@ -101,11 +104,13 @@ export const DEMO_PRODUCTS: Product[] = [
       "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2. Hidrata profundamente com textura leve de rápida absorção, devolvendo luminosidade uniforme (efeito Glass Skin) sem deixar sensação oleosa.",
     description:
       "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2.",
-    imageUrl: "/images/products/celimax-creme-clareador-1.webp",
+    imageUrl: "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml.webp",
     images: [
-      "/images/products/celimax-creme-clareador-1.webp",
-      "/images/products/celimax-creme-clareador-2.webp",
-      "/images/products/celimax-creme-clareador-3.webp",
+      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml.webp",
+      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 2.webp",
+      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 3.webp",
+      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 4.webp",
+      "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 5.webp",
     ],
     originalPrice: 229.0,
     pricePix: 169.9,
@@ -148,11 +153,12 @@ export const DEMO_PRODUCTS: Product[] = [
       "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas (Niacinamida, Resveratrol e Hibisco), 4 ingredientes nutritivos (Beta-Glucana, Ácido Hialurônico, Ceramidas e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Houttuynia Cordata e Calêndula). Sua textura leve em gel-creme acalma irritações imediatamente, acelera a recuperação da pele e devolve viço saudável sem obstruir os poros.",
     description:
       "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas, 4 ingredientes nutritivos e 5 ativos calmantes para recuperar a barreira cutânea e suavizar marcas pós-acne.",
-    imageUrl: "/images/products/dr-althea-345-1.webp",
+    imageUrl: "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
     images: [
-      "/images/products/dr-althea-345-1.webp",
-      "/images/products/dr-althea-345-2.webp",
-      "/images/products/dr-althea-345-3.webp",
+      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
+      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 2.webp",
+      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 3.webp",
+      "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 4.webp",
     ],
     originalPrice: 249.0,
     pricePix: 189.9,
@@ -195,11 +201,11 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade. Cada pote contém 70 discos de dupla face (um lado texturizado para esfoliação suave e remoção de impurezas e outro lado macio para acalmar e hidratar) acompanhados de pinça higiênica. Sua fórmula combina AHA e BHA naturais com Pantenol, Alantoína e Ácido Hialurônico para purificar profundamente enquanto mantém a barreira cutânea hidratada e equilibrada.",
     description:
       "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade, com 70 discos de dupla face embebidos em AHA, BHA, Pantenol e Ácido Hialurônico.",
-    imageUrl: "/images/products/medicube-zero-pore-pad-1.webp",
+    imageUrl: "/images/products/medicube-zero-pore-pad- 1.webp",
     images: [
-      "/images/products/medicube-zero-pore-pad-1.webp",
-      "/images/products/medicube-zero-pore-pad-2.webp",
-      "/images/products/medicube-zero-pore-pad-3.webp",
+      "/images/products/medicube-zero-pore-pad- 1.webp",
+      "/images/products/medicube-zero-pore-pad- 2.webp",
+      "/images/products/medicube-zero-pore-pad- 3.webp",
     ],
     originalPrice: 298.0,
     pricePix: 259.0,
@@ -235,83 +241,4 @@ export const DEMO_PRODUCTS: Product[] = [
     originCountry: "Coreia do Sul",
     badge: "Lançamento K-Beauty",
     tag: "Lançamento K-Beauty",
-    subtitle: "Sérum anti-idade avançado com Fator de Crescimento Epidérmico (EGF) + NAD+ para firmeza, elasticidade e regeneração celular",
-    shortDescription:
-      "Concentrado firmador de alta tecnologia coreana que combina EGF e NAD+ para estimular a renovação celular, restaurar o volume facial e suavizar linhas profundas.",
-    fullDescription:
-      "O MEDICUBE Sérum Firmador com EGF + NAD 30ml reúne dois dos ativos mais avançados da biotecnologia dermatológica coreana: o EGF (Fator de Crescimento Epidérmico), que acelera a regeneração da pele e a síntese de colágeno e elastina, e o NAD+ (Nicotinamida Adenina Dinucleotídeo), coenzima essencial para a vitalidade celular e prevenção do envelhecimento precoce. Sua textura leve de rápida absorção devolve firmeza imediata, melhora o contorno facial e promove luminosidade revitalizada sem deixar sensação pegajosa.",
-    description:
-      "Sérum firmador coreano com EGF + NAD+ para regeneração celular profunda, melhora da elasticidade, firmeza do contorno facial e redução de linhas finas.",
-    imageUrl: "/images/products/medicube-egf-nad-serum-1.webp",
-    images: [
-      "/images/products/medicube-egf-nad-serum-1.webp",
-    ],
-    originalPrice: 289.0,
-    pricePix: 249.0,
-    priceCard: 249.0,
-    installments: 6,
-    benefits: [
-      "Efeito firmador e redensificador com EGF + NAD+",
-      "Estimula a produção natural de colágeno e elastina",
-      "Suaviza linhas finas, vincos e sinais de fadiga",
-      "Textura sedosa de rápida absorção para uso diurno e noturno",
-    ],
-    howToUse:
-      "Após limpar e tonificar a pele, aplique de 2 a 3 gotas no rosto e pescoço, espalhando com movimentos ascendentes suaves até total absorção. Finalize com seu hidratante habitual.",
-    variants: [
-      {
-        id: "var-medicube-egf-nad-30ml",
-        name: "Frasco 30ml",
-        label: "Frasco 30ml",
-        pricePix: 249.0,
-        priceCard: 249.0,
-        stock: 16,
-      },
-    ],
-  },
-  {
-    id: "prod-medicube-pdrn-pink-peptide-serum",
-    slug: "medicube-serum-pink-de-peptideo-com-pdrn-30ml",
-    name: "MEDICUBE Sérum Pink de Peptídeo com PDRN 30ml",
-    brand: "MEDICUBE",
-    category: "skincare-coreano",
-    categoryLabel: "Skincare Coreano",
-    origin: "Coreia do Sul",
-    originCountry: "Coreia do Sul",
-    badge: "Viral Glass Skin",
-    tag: "Viral Glass Skin",
-    subtitle: "Sérum reparador e iluminador com PDRN de Salmão + Complexo de 5 Peptídeos e Niacinamida",
-    shortDescription:
-      "Tratamento coreano de alta performance com PDRN rosa e 5 tipos de peptídeos que estimulam o colágeno, uniformizam o tom da pele e entregam brilho espelhado (Glass Skin).",
-    fullDescription:
-      "O MEDICUBE PDRN Pink Peptide Serum 30ml combina o poder regenerador do PDRN (DNA de salmão altamente purificado) com um complexo de 5 Peptídeos, Niacinamida e Extrato de Manjericão Sagrado. Sua fórmula de coloração naturalmente rosada (proveniente da vitamina B12, sem corantes artificiais) acelera a renovação celular, melhora a elasticidade, suaviza marcas e devolve luminosidade intensa desde as primeiras aplicações.",
-    description:
-      "Sérum coreano com PDRN de salmão, 5 peptídeos e Niacinamida para regeneração profunda, elasticidade, uniformização do tom e efeito Glass Skin.",
-    imageUrl: "/images/products/medicube-pdrn-pink-peptide-serum-1.webp",
-    images: [
-      "/images/products/medicube-pdrn-pink-peptide-serum-1.webp",
-    ],
-    originalPrice: 269.0,
-    pricePix: 229.0,
-    priceCard: 229.0,
-    installments: 6,
-    benefits: [
-      "Regeneração celular e estímulo de colágeno com PDRN + 5 Peptídeos",
-      "Uniformiza o tom da pele e devolve luminosidade Glass Skin",
-      "Melhora a firmeza, elasticidade e hidratação profunda",
-      "Cor rosa natural da Vitamina B12, sem corantes artificiais",
-    ],
-    howToUse:
-      "Após limpar e tonificar o rosto, aplique de 2 a 3 gotas e espalhe suavemente por todo o rosto e pescoço até completa absorção. Pode ser usado de manhã (com protetor solar) e à noite.",
-    variants: [
-      {
-        id: "var-medicube-pdrn-pink-30ml",
-        name: "Frasco 30ml",
-        label: "Frasco 30ml",
-        pricePix: 229.0,
-        priceCard: 229.0,
-        stock: 20,
-      },
-    ],
-  },
-];
+    subtitle: "Sérum anti-idade avanç
