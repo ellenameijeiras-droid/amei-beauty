@@ -10,20 +10,24 @@ const COUPONS = [
   { code: "AMEI100", min: "R$ 999", off: "R$ 100" },
 ];
 
+// Tempo individual por slide (em milissegundos):
+// Slide 0 (Principal): 3.5s | Slide 1 (Cupons): 8.5s | Slide 2 (K-Beauty): 3.5s | Slide 3 (Quiz): 3.5s
+const SLIDE_DURATIONS = [3500, 8500, 3500, 3500];
+
 export default function HeroCampaignCarousel() {
   const [current, setCurrent] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
-  const [paused, setPaused] = useState(false);
 
-  const totalSlides = 4;
+  const totalSlides = SLIDE_DURATIONS.length;
 
   useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
+    const duration = SLIDE_DURATIONS[current] ?? 3500;
+    const timer = setTimeout(() => {
       setCurrent((prev) => (prev + 1) % totalSlides);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [paused]);
+    }, duration);
+
+    return () => clearTimeout(timer);
+  }, [current, copied, totalSlides]);
 
   const prev = () => setCurrent((c) => (c - 1 + totalSlides) % totalSlides);
   const next = () => setCurrent((c) => (c + 1) % totalSlides);
@@ -33,30 +37,30 @@ export default function HeroCampaignCarousel() {
       navigator.clipboard.writeText(code);
     }
     setCopied(code);
-    setTimeout(() => setCopied(null), 2000);
+    setTimeout(() => setCopied(null), 2500);
   };
 
   return (
-    <section
-      className="relative w-full overflow-hidden bg-cream border-b border-taupe-light select-none"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* SLIDE 1: BANNER PRINCIPAL INSTITUCIONAL */}
-      {current === 0 && (
-        <Link href="/categoria/todos" className="block w-full">
-          <img
-            src="/images/banner-principal.jpg"
-            alt="Amei Beauty - Curadoria Internacional"
-            className="w-full max-h-[500px] object-cover block"
-          />
-        </Link>
-      )}
+    <section className="relative w-full overflow-hidden bg-cream border-b border-taupe-light select-none">
+      {/* Trilho deslizante suave */}
+      <div
+        className="flex transition-transform duration-700 ease-out"
+        style={{ transform: `translateX(-${current * 100}%)` }}
+      >
+        {/* SLIDE 1: BANNER PRINCIPAL INSTITUCIONAL (3,5s) */}
+        <div className="w-full shrink-0">
+          <Link href="/categoria/todos" className="block w-full">
+            <img
+              src="/images/banner-principal.jpg"
+              alt="Amei Beauty - Curadoria Internacional"
+              className="w-full max-h-[500px] object-cover block"
+            />
+          </Link>
+        </div>
 
-      {/* SLIDE 2: CUPONS PROGRESSIVOS ATÉ R$ 100 OFF */}
-      {current === 1 && (
-        <div className="w-full bg-gradient-to-r from-[#C87D70] via-[#D89588] to-[#8C9A84] text-white">
-          <div className="max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+        {/* SLIDE 2: CUPONS PROGRESSIVOS ATÉ R$ 100 OFF (8,5s) */}
+        <div className="w-full shrink-0 bg-gradient-to-r from-[#C87D70] via-[#D89588] to-[#8C9A84] text-white flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
             <div className="lg:col-span-5 text-center lg:text-left space-y-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-widest">
                 <Sparkles className="w-3.5 h-3.5" /> Benefício Exclusivo
@@ -101,12 +105,10 @@ export default function HeroCampaignCarousel() {
             </div>
           </div>
         </div>
-      )}
 
-      {/* SLIDE 3: SKINCARE COREANO (K-BEAUTY) */}
-      {current === 2 && (
-        <div className="w-full bg-gradient-to-r from-[#F9F3EF] via-[#F2E4DC] to-[#E6ECE3]">
-          <div className="max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] flex flex-col md:flex-row items-center justify-between gap-8">
+        {/* SLIDE 3: SKINCARE COREANO (K-BEAUTY) (3,5s) */}
+        <div className="w-full shrink-0 bg-gradient-to-r from-[#F9F3EF] via-[#F2E4DC] to-[#E6ECE3] flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-4 max-w-xl text-center md:text-left">
               <span className="inline-block bg-clay text-white text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full">
                 K-Beauty Oficial • Coreia do Sul
@@ -143,12 +145,10 @@ export default function HeroCampaignCarousel() {
             </div>
           </div>
         </div>
-      )}
 
-      {/* SLIDE 4: DIAGNÓSTICO DE ROTINA & PERFUMARIA ÁRABE */}
-      {current === 3 && (
-        <div className="w-full bg-gradient-to-r from-[#2E2A28] via-[#3D3633] to-[#594A44] text-white">
-          <div className="max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] flex flex-col md:flex-row items-center justify-between gap-8">
+        {/* SLIDE 4: DIAGNÓSTICO DE ROTINA & PERFUMARIA ÁRABE (3,5s) */}
+        <div className="w-full shrink-0 bg-gradient-to-r from-[#2E2A28] via-[#3D3633] to-[#594A44] text-white flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-6 sm:px-14 py-10 sm:py-14 min-h-[340px] sm:min-h-[420px] flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-4 max-w-xl text-center md:text-left">
               <span className="inline-block bg-white/15 text-rose-soft text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full">
                 Consultoria Personalizada
@@ -176,7 +176,7 @@ export default function HeroCampaignCarousel() {
             </div>
           </div>
         </div>
-      )}
+      </div>
 
       {/* SETAS LATERAIS */}
       <button
