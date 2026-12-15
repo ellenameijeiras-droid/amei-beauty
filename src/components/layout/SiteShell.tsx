@@ -54,12 +54,20 @@ export function SiteShell({
 
       {/* Header Principal */}
       <header className="sticky top-0 z-40 bg-surface border-b border-taupe-light shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-6">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+        <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-5">
+          {/* Retrato Circular da Modelo + Logo Oficial Amei Beauty */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-clay/60 shadow-sm shrink-0 bg-rose-soft">
+              <img
+                src="/images/banner-principal.jpg"
+                alt="Fundadora Amei Beauty"
+                className="w-full h-full object-cover object-[52%_18%] scale-125 transition-transform duration-500 group-hover:scale-135"
+              />
+            </div>
             <img
               src="/images/logo-amei.svg"
               alt="Amei Beauty"
-              className="h-12 sm:h-14 w-auto object-contain rounded-lg"
+              className="h-11 sm:h-13 w-auto object-contain rounded-lg"
             />
           </Link>
 
