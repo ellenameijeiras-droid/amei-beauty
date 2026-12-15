@@ -15,19 +15,23 @@ import {
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import HeroCampaignCarousel from "@/components/HeroCampaignCarousel";
-import { DEMO_PRODUCTS } from "@/lib/catalog-data";
+import { DEMO_PRODUCTS, Product } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
 
 export default function HomePage() {
   const { addToCart, toggleWishlist, wishlist } = useStore();
-  const [products, setProducts] = useState(DEMO_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS);
 
   useEffect(() => {
     fetch("/api/products")
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
-          setProducts(data);
+          const demoSlugs = new Set(DEMO_PRODUCTS.map((p) => p.slug));
+          const extraFromDb = data.filter(
+            (p: Product) => p?.slug && !demoSlugs.has(p.slug)
+          );
+          setProducts([...DEMO_PRODUCTS, ...extraFromDb]);
         }
       })
       .catch(console.error);
