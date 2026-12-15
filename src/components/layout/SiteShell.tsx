@@ -22,6 +22,13 @@ import { useStore } from "@/context/StoreContext";
 import { CookieConsentBanner } from "./CookieConsentBanner";
 import { AffiliateTracker } from "@/components/AffiliateTracker";
 
+const TOP_ANNOUNCEMENTS = [
+  '10% OFF NA PRIMEIRA COMPRA! USE CUPOM "BEMVINDO"',
+  "FRETE GRÁTIS A PARTIR DE R$ 299,00!",
+  'CUPONS PROGRESSIVOS: "AMEI30", "AMEI50" E "AMEI100"',
+  "PRODUTOS 100% ORIGINAIS • COREIA, JAPÃO & PERFUMARIA ÁRABE",
+];
+
 export function SiteShell({
   children,
   whatsappProduct,
@@ -51,6 +58,20 @@ export function SiteShell({
   return (
     <div className="min-h-screen flex flex-col bg-cream text-graphite">
       <AffiliateTracker />
+
+      {/* FAIXA DE ANÚNCIOS ROTATIVA NO TOPO ABSOLUTO (ESTILO KS COSMÉTICOS) */}
+      <div className="w-full bg-[#F8D7DA] text-[#2A2625] border-b border-[#EBC2C6] overflow-hidden py-2 select-none">
+        <div className="animate-amei-marquee">
+          {[...TOP_ANNOUNCEMENTS, ...TOP_ANNOUNCEMENTS].map((msg, idx) => (
+            <span
+              key={idx}
+              className="mx-8 sm:mx-14 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase whitespace-nowrap"
+            >
+              {msg}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* Header Principal */}
       <header className="sticky top-0 z-40 bg-surface border-b border-taupe-light shadow-sm">
