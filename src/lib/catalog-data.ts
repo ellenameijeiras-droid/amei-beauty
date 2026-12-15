@@ -364,5 +364,17 @@ export const DEMO_PRODUCTS: Product[] = [
       "Proporciona acabamento luminoso Glass Skin sem pesar",
       "Formato em bastão portátil para reaplicar por cima da maquiagem",
     ],
-    howToUse:
-      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hid
+   howToUse:
+      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hidratação, firmeza ou luminosidade extra (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser usado na etapa final do skincare ou ao longo do dia.",
+    variants: [
+      {
+        id: "var-medicube-pdrn-multibalm-10g",
+        name: "Bastão 10g",
+        label: "Bastão 10g",
+        pricePix: 189.0,
+        priceCard: 189.0,
+        stock: 18,
+      },
+    ],
+  },
+];
