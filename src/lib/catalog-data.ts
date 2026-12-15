@@ -1,10 +1,8 @@
 export interface ProductVariant {
   id: string;
   name: string;
-  label?: string;
   pricePix: number;
   priceCard: number;
-  originalPrice?: number;
   stock: number;
 }
 
@@ -12,239 +10,192 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
-  subtitle?: string;
   brand: string;
-  category: "Skincare Coreano" | "Haircare" | "Perfumes Árabes" | "Kits e Combos";
+  category: string;
   categoryLabel: string;
-  origin: string;
   originCountry: string;
-  volume?: string;
   badge?: string;
+  subtitle?: string;
+  shortDescription: string;
+  fullDescription: string;
+  imageUrl: string;
+  images?: string[];
+  originalPrice?: number;
   pricePix: number;
   priceCard: number;
-  originalPrice?: number;
-  stock: number;
-  shortDescription: string;
-  description: string;
-  howToUse: string;
-  ingredientsHighlight: string[];
-  benefits: string[];
-  tags: string[];
-  skinTypes?: string[];
-  isBestSeller?: boolean;
-  isOfferOfDay?: boolean;
-  rating: number;
-  reviewCount: number;
-  imageUrl: string;
-  images: string[];
-  gallery: string[];
+  installments?: number;
+  benefits?: string[];
+  howToUse?: string;
   variants: ProductVariant[];
 }
 
-export const CATEGORIES = [
-  {
-    slug: "skincare-coreano",
-    name: "Skincare Coreano",
-    description: "Tecnologia coreana de alta performance para barreira cutânea, luminosidade e poros.",
-  },
-  {
-    slug: "haircare",
-    name: "Haircare",
-    description: "Tratamentos capilares japoneses e coreanos de reconstrução profunda e brilho espelhado.",
-  },
-  {
-    slug: "perfumes-arabes",
-    name: "Perfumes Árabes",
-    description: "Fragrâncias orientais intensas, marcantes e de altíssima fixação.",
-  },
-  {
-    slug: "kits",
-    name: "Kits e Combos",
-    description: "Rotinas completas selecionadas com condições especiais.",
-  },
-];
-
-const CELIMAX_RETINAL_IMAGES = [
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster15ml 0.webp",
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 1.webp",
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 2.webp",
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 3.webp",
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 4.webp",
-  "/images/products/CELIMAX - Retinal Shot Tightening Booster 15ml 5.webp",
-];
-
-const CELIMAX_CREME_CLAREADOR_IMAGES = [
-  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 1.webp",
-  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 2.webp",
-  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 3.webp",
-  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 4.webp",
-  "/images/products/CELIMAX - Creme Clareador e Iluminador 35ml 5.webp",
-];
-
-const DR_ALTHEA_345_IMAGES = [
-  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 1.webp",
-  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 2.webp",
-  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 3.webp",
-  "/images/products/Dr.Althea 345 Relief Cream - Creme Facial Calmante 50ml 4.webp",
-];
-
 export const DEMO_PRODUCTS: Product[] = [
   {
-    id: "celimax-retinal-shot-15ml",
-    slug: "celimax-retinal-shot-tightening-booster-15ml",
-    name: "Retinal Shot Tightening Booster 15ml",
-    subtitle: "Booster Intensivo de Retinal 0,1% & Matrixyl 3%",
+    id: "prod-celimax-retinal-shot",
+    slug: "celimax-retinal-shot-15ml",
+    name: "CELIMAX The Vita-A Retinal Shot Tightening Booster 15ml",
     brand: "CELIMAX",
-    category: "Skincare Coreano",
+    category: "skincare-coreano",
     categoryLabel: "Skincare Coreano",
-    origin: "100% Original • Coreia do Sul",
     originCountry: "Coreia do Sul",
-    volume: "15ml",
-    badge: "Oferta • -23% OFF",
-    pricePix: 169.0,
-    priceCard: 179.9,
-    originalPrice: 219.0,
-    stock: 15,
+    badge: "Viral Coreano",
+    subtitle: "Booster concentrado com Retinal 0,1% + Matrixyl 3% para firmeza, poros e textura uniforme",
     shortDescription:
-      "Booster intensivo com Retinal 0,1% e Matrixyl 3% para firmeza, poros dilatados e textura uniforme.",
-    description:
-      "Tratamento coreano de alta performance formulado com Retinal puro estabilizado (0,1%), peptídeos Matrixyl® 3000 e Pantenol 1%. Estimula a renovação celular com máxima tolerância, melhora a elasticidade da pele, suaviza linhas finas e reduz visivelmente a aparência dos poros.",
-    howToUse:
-      "À noite, após limpar e tonificar a pele, aplique uma pequena quantidade (tamanho de uma ervilha) nas áreas desejadas ou em todo o rosto, evitando a região imediata dos olhos. Finalize com hidratante reparador. Use protetor solar na manhã seguinte.",
-    ingredientsHighlight: ["Retinal 0,1%", "Matrixyl® 3000 (3%)", "Pantenol 1%", "Niacinamida"],
-    benefits: [
-      "Reduz visivelmente poros dilatados",
-      "Aumenta a firmeza e elasticidade com Retinal 0,1%",
-      "Suaviza linhas finas sem irritar",
+      "Tratamento intensivo noturno com microespículas (A-Shot™) e Retinal de alta absorção que estimula colágeno, refina poros dilatados e suaviza linhas finas.",
+    fullDescription:
+      "O CELIMAX The Vita-A Retinal Shot Tightening Booster combina 0,1% de Retinal estabilizado com 3% de Matrixyl® 3000 e Pantenol, potencializados pela tecnologia exclusiva de microespículas A-Shot™ para entrega profunda dos ativos. Promove renovação celular acelerada, melhora visível da elasticidade e redução de poros sem comprometer a barreira cutânea.",
+    imageUrl: "/images/products/celimax-retinal-shot-1.webp",
+    images: [
+      "/images/products/celimax-retinal-shot-1.webp",
+      "/images/products/celimax-retinal-shot-2.webp",
+      "/images/products/celimax-retinal-shot-3.webp",
     ],
-    tags: ["Poros", "Anti-idade", "Firmeza", "Retinal", "CELIMAX"],
-    skinTypes: ["Todos os tipos de pele", "Pele madura", "Poros dilatados"],
-    isBestSeller: true,
-    isOfferOfDay: true,
-    rating: 4.9,
-    reviewCount: 48,
-    imageUrl: CELIMAX_RETINAL_IMAGES[0],
-    images: CELIMAX_RETINAL_IMAGES,
-    gallery: CELIMAX_RETINAL_IMAGES,
+    originalPrice: 239.0,
+    pricePix: 179.9,
+    priceCard: 189.9,
+    installments: 6,
+    benefits: [
+      "Retinal 0,1% + Matrixyl 3% para efeito lifting e firmeza",
+      "Tecnologia A-Shot™ que aumenta a penetração dos ativos",
+      "Minimiza poros dilatados e linhas de expressão",
+      "Com Pantenol para acalmar e proteger a pele",
+    ],
+    howToUse:
+      "À noite, após limpar e tonificar a pele, aplique uma pequena quantidade nas áreas desejadas (ou em todo o rosto) e pressione suavemente até absorver. Finalize com hidratante reparador. Use protetor solar na manhã seguinte.",
     variants: [
       {
-        id: "celimax-retinal-15ml",
-        name: "Frasco Original 15ml",
-        label: "15ml",
-        pricePix: 169.0,
+        id: "var-celimax-retinal-15ml",
+        name: "Bisnaga 15ml",
+        pricePix: 179.9,
+        priceCard: 189.9,
+        stock: 18,
+      },
+    ],
+  },
+  {
+    id: "prod-celimax-creme-clareador",
+    slug: "celimax-creme-clareador-35ml",
+    name: "CELIMAX Pore+ Dark Spot Brightening Cream 35ml",
+    brand: "CELIMAX",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    originCountry: "Coreia do Sul",
+    badge: "Alta Procura",
+    subtitle: "Creme clareador multifuncional com Niacinamida 5%, Ácido Tranexâmico 3% e Melazero V2",
+    shortDescription:
+      "Fórmula coreana de alta potência para uniformizar o tom da pele, clarear manchas de acne e melasma e refinar a aparência dos poros.",
+    fullDescription:
+      "Desenvolvido para tratar hiperpigmentação e textura irregular em todas as camadas, o CELIMAX Pore+ Dark Spot Brightening Cream reúne 5% de Niacinamida, 3% de Ácido Tranexâmico e o complexo patenteado Melazero V2. Hidrata profundamente com textura leve de rápida absorção, devolvendo luminosidade uniforme (efeito Glass Skin) sem deixar sensação oleosa.",
+    imageUrl: "/images/products/celimax-creme-clareador-1.webp",
+    images: [
+      "/images/products/celimax-creme-clareador-1.webp",
+      "/images/products/celimax-creme-clareador-2.webp",
+      "/images/products/celimax-creme-clareador-3.webp",
+    ],
+    originalPrice: 229.0,
+    pricePix: 169.9,
+    priceCard: 179.9,
+    installments: 6,
+    benefits: [
+      "Clareia manchas escuras, marcas pós-acne e melasma",
+      "Niacinamida 5% + Ácido Tranexâmico 3% + Melazero V2",
+      "Uniformiza o tom e ilumina sem pesar na pele",
+      "Refina poros e fortalece a hidratação diária",
+    ],
+    howToUse:
+      "Aplique uma quantidade adequada sobre o rosto limpo após o sérum, manhã e noite, espalhando suavemente até completa absorção. Durante o dia, associe com protetor solar FPS 50+.",
+    variants: [
+      {
+        id: "var-celimax-clareador-35ml",
+        name: "Bisnaga 35ml",
+        pricePix: 169.9,
         priceCard: 179.9,
-        originalPrice: 219.0,
+        stock: 20,
+      },
+    ],
+  },
+  {
+    id: "prod-dr-althea-345-relief-cream",
+    slug: "dr-althea-345-relief-cream-50ml",
+    name: "Dr. Althea 345 Relief Cream 50ml",
+    brand: "Dr. Althea",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    originCountry: "Coreia do Sul",
+    badge: "Best Seller",
+    subtitle: "Creme regenerador pós-acne com Resveratrol, Niacinamida, Pantenol e Centella Asiática",
+    shortDescription:
+      "Hidratante gel-creme calmante e reparador da barreira cutânea, ideal para peles sensibilizadas, com vermelhidão ou marcas pós-acne.",
+    fullDescription:
+      "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas (Niacinamida, Resveratrol e Hibisco), 4 ingredientes nutritivos (Beta-Glucana, Ácido Hialurônico, Ceramidas e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Houttuynia Cordata e Calêndula). Sua textura leve em gel-creme acalma irritações imediatamente, acelera a recuperação da pele e devolve viço saudável sem obstruir os poros.",
+    imageUrl: "/images/products/dr-althea-345-1.webp",
+    images: [
+      "/images/products/dr-althea-345-1.webp",
+      "/images/products/dr-althea-345-2.webp",
+      "/images/products/dr-althea-345-3.webp",
+    ],
+    originalPrice: 249.0,
+    pricePix: 189.9,
+    priceCard: 199.9,
+    installments: 6,
+    benefits: [
+      "Acalma vermelhidão e sensibilidade imediatamente",
+      "Auxilia na recuperação de marcas pós-acne",
+      "Reconstrói a barreira cutânea com Ceramidas e Pantenol",
+      "Textura gel-creme leve, não comedogênica e vegana",
+    ],
+    howToUse:
+      "Na última etapa da rotina de skincare (antes do protetor solar pela manhã), aplique uma camada uniforme no rosto e pescoço, massageando suavemente até absorver.",
+    variants: [
+      {
+        id: "var-dr-althea-345-50ml",
+        name: "Bisnaga 50ml",
+        pricePix: 189.9,
+        priceCard: 199.9,
+        stock: 22,
+      },
+    ],
+  },
+  {
+    id: "prod-medicube-zero-pore-pad",
+    slug: "medicube-toner-pads-zero-poros-2-0-70pad",
+    name: "MEDICUBE Toner Pads Zero Poros 2.0 - 70 Pads (155g)",
+    brand: "MEDICUBE",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    originCountry: "Coreia do Sul",
+    badge: "13% OFF • Best Seller",
+    subtitle: "Discos tônicos esfoliantes com AHA + BHA para desobstruir poros, controlar oleosidade e refinar a textura da pele",
+    shortDescription:
+      "Toner pads duplos embebidos em essência com AHA (ácido lático) e BHA (ácido salicílico) que removem células mortas, reduzem cravos e minimizam a aparência dos poros dilatados sem ressecar.",
+    fullDescription:
+      "O MEDICUBE Zero Pore Pad 2.0 é o tratamento viral coreano número 1 para controle de poros e oleosidade. Cada pote contém 70 discos de dupla face (um lado texturizado para esfoliação suave e remoção de impurezas e outro lado macio para acalmar e hidratar) acompanhados de pinça higiênica. Sua fórmula combina AHA e BHA naturais com Pantenol, Alantoína e Ácido Hialurônico para purificar profundamente enquanto mantém a barreira cutânea hidratada e equilibrada.",
+    imageUrl: "/images/products/medicube-zero-pore-pad-1.webp",
+    images: [
+      "/images/products/medicube-zero-pore-pad-1.webp",
+      "/images/products/medicube-zero-pore-pad-2.webp",
+      "/images/products/medicube-zero-pore-pad-3.webp",
+    ],
+    originalPrice: 298.0,
+    pricePix: 259.0,
+    priceCard: 259.0,
+    installments: 6,
+    benefits: [
+      "Reduz visivelmente o tamanho e a profundidade dos poros dilatados",
+      "Esfoliação química e física suave com AHA + BHA",
+      "Controla o excesso de sebo e previne cravos",
+      "Acalma e hidrata com Pantenol, Alantoína e Ácido Hialurônico",
+    ],
+    howToUse:
+      "Após limpar o rosto, utilize a pinça para retirar um disco. Passe primeiro o lado em relevo suavemente por todo o rosto (evitando a área dos olhos) para esfoliar. Em seguida, vire o disco e passe o lado macio para acalmar e hidratar a pele. Dê leves batidinhas até total absorção.",
+    variants: [
+      {
+        id: "var-medicube-zero-pore-70",
+        name: "Pote 155g (70 Pads + Pinça)",
+        pricePix: 259.0,
+        priceCard: 259.0,
         stock: 15,
       },
     ],
   },
-  {
-    id: "celimax-creme-clareador-iluminador-35ml",
-    slug: "celimax-creme-clareador-e-iluminador-35ml",
-    name: "Creme Clareador e Iluminador 35ml",
-    subtitle: "Tratamento Antimanchas & Luminosidade Uniforme",
-    brand: "CELIMAX",
-    category: "Skincare Coreano",
-    categoryLabel: "Skincare Coreano",
-    origin: "100% Original • Coreia do Sul",
-    originCountry: "Coreia do Sul",
-    volume: "35ml",
-    badge: "14% OFF",
-    pricePix: 189.0,
-    priceCard: 189.0,
-    originalPrice: 219.0,
-    stock: 12,
-    shortDescription:
-      "Creme coreano de ação clareadora e iluminadora que uniformiza o tom da pele e devolve o viço natural.",
-    description:
-      "Desenvolvido pela CELIMAX para tratar manchas escuras, marcas pós-acne e opacidade. Sua fórmula combina ativos clareadores de alta eficácia com agentes calmantes e hidratantes que fortalecem a barreira cutânea, deixando a pele visivelmente mais luminosa, uniforme e macia.",
-    howToUse:
-      "Após a limpeza e o sérum, aplique uma quantidade adequada sobre o rosto e pescoço, espalhando suavemente até completa absorção. Pode ser usado de manhã (seguido de protetor solar) e à noite.",
-    ingredientsHighlight: ["Niacinamida", "Ácido Tranexâmico", "Alpha-Arbutin", "Pantenol"],
-    benefits: [
-      "Clareia manchas e marcas escurecidas",
-      "Uniformiza o tom e devolve o viço glass skin",
-      "Hidrata profundamente sem pesar ou obstruir os poros",
-    ],
-    tags: ["Manchas", "Clareador", "Iluminador", "Uniformização", "CELIMAX"],
-    skinTypes: ["Todos os tipos de pele", "Pele com manchas", "Pele opaca"],
-    isBestSeller: true,
-    isOfferOfDay: false,
-    rating: 4.9,
-    reviewCount: 31,
-    imageUrl: CELIMAX_CREME_CLAREADOR_IMAGES[0],
-    images: CELIMAX_CREME_CLAREADOR_IMAGES,
-    gallery: CELIMAX_CREME_CLAREADOR_IMAGES,
-    variants: [
-      {
-        id: "celimax-creme-clareador-35ml",
-        name: "Bisnaga Original 35ml",
-        label: "35ml",
-        pricePix: 189.0,
-        priceCard: 189.0,
-        originalPrice: 219.0,
-        stock: 12,
-      },
-    ],
-  },
-  {
-    id: "dr-althea-345-relief-cream-50ml",
-    slug: "dr-althea-345-relief-cream-creme-facial-calmante-50ml",
-    name: "345 Relief Cream - Creme Facial Calmante 50ml",
-    subtitle: "Gel-Creme Regenerador Pós-Acne & Barreira Cutânea",
-    brand: "DR. ALTHEA",
-    category: "Skincare Coreano",
-    categoryLabel: "Skincare Coreano",
-    origin: "100% Original • Coreia do Sul",
-    originCountry: "Coreia do Sul",
-    volume: "50ml",
-    badge: "Viral K-Beauty",
-    pricePix: 269.0,
-    priceCard: 269.0,
-    stock: 14,
-    shortDescription:
-      "Gel-creme coreano viral com Niacinamida, Pantenol e Resveratrol para acalmar vermelhidão e reparar a barreira cutânea.",
-    description:
-      "O fenômeno viral do K-Beauty: o 345 Relief Cream combina 3 ativos focados em manchas pós-acne (Niacinamida, Hibisco e Resveratrol), 4 ativos nutritivos (Ceramida NP, Beta-Glucano, Ácido Hialurônico e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Calêndula e Houttuynia Cordata). Textura leve em gel-creme que hidrata profundamente sem obstruir os poros.",
-    howToUse:
-      "Como etapa final da rotina de skincare (manhã e noite), aplique uma camada uniforme sobre o rosto e pescoço, massageando suavemente até total absorção. Ideal também após o uso de ácidos ou retinoides.",
-    ingredientsHighlight: ["Niacinamida", "Pantenol", "Centella Asiática", "Resveratrol", "Ceramida NP"],
-    benefits: [
-      "Acalma imediatamente a vermelhidão e pele sensibilizada",
-      "Atenua marcas pós-acne sem deixar oleosidade",
-      "Fortalece a barreira cutânea com textura gel-creme leve",
-    ],
-    tags: ["Calmante", "Barreira Cutânea", "Pós-Acne", "Sensível", "Dr. Althea"],
-    skinTypes: ["Pele sensível", "Pele acneica", "Todos os tipos de pele"],
-    isBestSeller: true,
-    isOfferOfDay: false,
-    rating: 5.0,
-    reviewCount: 64,
-    imageUrl: DR_ALTHEA_345_IMAGES[0],
-    images: DR_ALTHEA_345_IMAGES,
-    gallery: DR_ALTHEA_345_IMAGES,
-    variants: [
-      {
-        id: "dr-althea-345-50ml",
-        name: "Bisnaga Original 50ml",
-        label: "50ml",
-        pricePix: 269.0,
-        priceCard: 269.0,
-        stock: 14,
-      },
-    ],
-  },
 ];
-
-export const PRODUCTS = DEMO_PRODUCTS;
-
-export function getProductBySlug(slug: string): Product | undefined {
-  return DEMO_PRODUCTS.find((p) => p.slug === slug);
-}
-
-export function getProductsByCategory(categorySlug: string): Product[] {
-  if (categorySlug === "todos") return DEMO_PRODUCTS;
-  const cat = CATEGORIES.find((c) => c.slug === categorySlug);
-  if (!cat) return DEMO_PRODUCTS;
-  return DEMO_PRODUCTS.filter((p) => p.category === cat.name);
-}
