@@ -10,3 +10,17 @@ body {
   background-color: #FAF7F4;
   color: #3A3A38;
 }
+@keyframes amei-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-amei-marquee {
+  display: flex;
+  width: max-content;
+  animation: amei-marquee 26s linear infinite;
+}
