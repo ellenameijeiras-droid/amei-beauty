@@ -347,9 +347,12 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE PDRN Pink Collagen MultiBalm 10g é o bastão multifuncional coreano desenvolvido para entrega direcionada de hidratação, elasticidade e efeito volumizador imediato. Enriquecido com PDRN de Salmão, Colágeno Hidrolisado e Peptídeos, desliza suavemente sem deixar sensação pegajosa, podendo ser aplicado antes ou depois da maquiagem para criar pontos de luminosidade (Glass Skin) e tratar áreas ressecadas ou com linhas de expressão ao longo do dia.",
     description:
       "Bastão hidratante e volumizador coreano com PDRN + Colágeno para preenchimento de linhas finas, firmeza e glow imediato em qualquer hora do dia.",
-    imageUrl: img("medicube-pdrn-pink-multibalm-1.webp"),
+    imageUrl: img("MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g 1.webp"),
     images: [
-      img("medicube-pdrn-pink-multibalm-1.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g 1.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g 2.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g 3.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g 4.webp"),
     ],
     originalPrice: 219.0,
     pricePix: 189.0,
