@@ -347,12 +347,12 @@ export const DEMO_PRODUCTS: Product[] = [
       "O MEDICUBE PDRN Pink Collagen MultiBalm 10g é o bastão multifuncional coreano desenvolvido para entrega direcionada de hidratação, elasticidade e efeito volumizador imediato. Enriquecido com PDRN de Salmão, Colágeno Hidrolisado e Peptídeos, desliza suavemente sem deixar sensação pegajosa, podendo ser aplicado antes ou depois da maquiagem para criar pontos de luminosidade (Glass Skin) e tratar áreas ressecadas ou com linhas de expressão ao longo do dia.",
     description:
       "Bastão hidratante e volumizador coreano com PDRN + Colágeno para preenchimento de linhas finas, firmeza e glow imediato em qualquer hora do dia.",
-    imageUrl: "/images/products/medicube-multibalm-1.webp",
+    imageUrl: img("MEDICUBE MultiBalm Volumizador de Colageno PDRN Pink 10g 1.webp"),
     images: [
-      "/images/products/medicube-multibalm-1.webp",
-      "/images/products/medicube-multibalm-2.webp",
-      "/images/products/medicube-multibalm-3.webp",
-      "/images/products/medicube-multibalm-4.webp",
+      img("MEDICUBE MultiBalm Volumizador de Colageno PDRN Pink 10g 1.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colageno PDRN Pink 10g 2.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colageno PDRN Pink 10g 3.webp"),
+      img("MEDICUBE MultiBalm Volumizador de Colageno PDRN Pink 10g 4.webp"),
     ],
     originalPrice: 219.0,
     pricePix: 189.0,
@@ -365,16 +365,4 @@ export const DEMO_PRODUCTS: Product[] = [
       "Formato em bastão portátil para reaplicar por cima da maquiagem",
     ],
     howToUse:
-      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hidratação, firmeza ou luminosidade extra (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser usado na etapa final do skincare ou ao longo do dia.",
-    variants: [
-      {
-        id: "var-medicube-pdrn-multibalm-10g",
-        name: "Bastão 10g",
-        label: "Bastão 10g",
-        pricePix: 189.0,
-        priceCard: 189.0,
-        stock: 18,
-      },
-    ],
-  },
-];
+      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hid
