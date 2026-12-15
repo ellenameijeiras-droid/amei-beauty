@@ -224,4 +224,49 @@ export const DEMO_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: "prod-medicube-egf-nad-serum",
+    slug: "medicube-serum-firmador-egf-nad-30ml",
+    name: "MEDICUBE Sérum Firmador com EGF + NAD 30ml",
+    brand: "MEDICUBE",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    badge: "Lançamento K-Beauty",
+    tag: "Lançamento K-Beauty",
+    subtitle: "Sérum anti-idade avançado com Fator de Crescimento Epidérmico (EGF) + NAD+ para firmeza, elasticidade e regeneração celular",
+    shortDescription:
+      "Concentrado firmador de alta tecnologia coreana que combina EGF e NAD+ para estimular a renovação celular, restaurar o volume facial e suavizar linhas profundas.",
+    fullDescription:
+      "O MEDICUBE Sérum Firmador com EGF + NAD 30ml reúne dois dos ativos mais avançados da biotecnologia dermatológica coreana: o EGF (Fator de Crescimento Epidérmico), que acelera a regeneração da pele e a síntese de colágeno e elastina, e o NAD+ (Nicotinamida Adenina Dinucleotídeo), coenzima essencial para a vitalidade celular e prevenção do envelhecimento precoce. Sua textura leve de rápida absorção devolve firmeza imediata, melhora o contorno facial e promove luminosidade revitalizada sem deixar sensação pegajosa.",
+    description:
+      "Sérum firmador coreano com EGF + NAD+ para regeneração celular profunda, melhora da elasticidade, firmeza do contorno facial e redução de linhas finas.",
+    imageUrl: "/images/products/medicube-egf-nad-serum-1.webp",
+    images: [
+      "/images/products/medicube-egf-nad-serum-1.webp",
+    ],
+    originalPrice: 289.0,
+    pricePix: 249.0,
+    priceCard: 249.0,
+    installments: 6,
+    benefits: [
+      "Efeito firmador e redensificador com EGF + NAD+",
+      "Estimula a produção natural de colágeno e elastina",
+      "Suaviza linhas finas, vincos e sinais de fadiga",
+      "Textura sedosa de rápida absorção para uso diurno e noturno",
+    ],
+    howToUse:
+      "Após limpar e tonificar a pele, aplique de 2 a 3 gotas no rosto e pescoço, espalhando com movimentos ascendentes suaves até total absorção. Finalize com seu hidratante habitual.",
+    variants: [
+      {
+        id: "var-medicube-egf-nad-30ml",
+        name: "Frasco 30ml",
+        label: "Frasco 30ml",
+        pricePix: 249.0,
+        priceCard: 249.0,
+        stock: 16,
+      },
+    ],
+  },
 ];
