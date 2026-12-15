@@ -13,6 +13,7 @@ export interface Product {
   brand: string;
   category: string;
   categoryLabel: string;
+  origin: string;
   originCountry: string;
   badge?: string;
   subtitle?: string;
@@ -37,6 +38,7 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "CELIMAX",
     category: "skincare-coreano",
     categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Viral Coreano",
     subtitle: "Booster concentrado com Retinal 0,1% + Matrixyl 3% para firmeza, poros e textura uniforme",
@@ -79,6 +81,7 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "CELIMAX",
     category: "skincare-coreano",
     categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Alta Procura",
     subtitle: "Creme clareador multifuncional com Niacinamida 5%, Ácido Tranexâmico 3% e Melazero V2",
@@ -121,6 +124,7 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "Dr. Althea",
     category: "skincare-coreano",
     categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "Best Seller",
     subtitle: "Creme regenerador pós-acne com Resveratrol, Niacinamida, Pantenol e Centella Asiática",
@@ -163,6 +167,7 @@ export const DEMO_PRODUCTS: Product[] = [
     brand: "MEDICUBE",
     category: "skincare-coreano",
     categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
     originCountry: "Coreia do Sul",
     badge: "13% OFF • Best Seller",
     subtitle: "Discos tônicos esfoliantes com AHA + BHA para desobstruir poros, controlar oleosidade e refinar a textura da pele",
