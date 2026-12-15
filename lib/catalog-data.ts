@@ -142,17 +142,4 @@ export const DEMO_PRODUCTS: Product[] = [
     id: "prod-dr-althea-345-relief-cream",
     slug: "dr-althea-345-relief-cream-50ml",
     name: "Dr. Althea 345 Relief Cream 50ml",
-    brand: "Dr. Althea",
-    category: "skincare-coreano",
-    categoryLabel: "Skincare Coreano",
-    origin: "Coreia do Sul",
-    originCountry: "Coreia do Sul",
-    badge: "Best Seller",
-    tag: "Best Seller",
-    subtitle: "Creme regenerador pós-acne com Resveratrol, Niacinamida, Pantenol e Centella Asiática",
-    shortDescription:
-      "Hidratante gel-creme calmante e reparador da barreira cutânea, ideal para peles sensibilizadas, com vermelhidão ou marcas pós-acne.",
-    fullDescription:
-      "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas (Niacinamida, Resveratrol e Hibisco), 4 ingredientes nutritivos (Beta-Glucana, Ácido Hialurônico, Ceramidas e Prímula) e 5 ativos calmantes (Centella Asiática, Pantenol, Madecassoside, Houttuynia Cordata e Calêndula). Sua textura leve em gel-creme acalma irritações imediatamente, acelera a recuperação da pele e devolve viço saudável sem obstruir os poros.",
-    description:
-      "O Dr. Althea 345 Relief Cream combina 3 ativos de controle de manchas
+    brand
