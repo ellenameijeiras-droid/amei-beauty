@@ -329,4 +329,52 @@ export const DEMO_PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: "prod-medicube-pdrn-pink-multibalm",
+    slug: "medicube-multibalm-volumizador-de-colageno-pdrn-pink-10g",
+    name: "MEDICUBE MultiBalm Volumizador de Colágeno PDRN Pink 10g",
+    brand: "MEDICUBE",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    badge: "14% OFF • Stick Viral",
+    tag: "14% OFF • Stick Viral",
+    subtitle: "Bastão multifuncional hidratante e volumizador com PDRN + Colágeno Hidrolisado para glow imediato e preenchimento de linhas finas",
+    shortDescription:
+      "Balm em bastão prático de alta concentração com PDRN e Colágeno que hidrata profundamente, devolve viço espelhado e suaviza linhas finas ao redor dos olhos, lábios e pescoço.",
+    fullDescription:
+      "O MEDICUBE PDRN Pink Collagen MultiBalm 10g é o bastão multifuncional coreano desenvolvido para entrega direcionada de hidratação, elasticidade e efeito volumizador imediato. Enriquecido com PDRN de Salmão, Colágeno Hidrolisado e Peptídeos, desliza suavemente sem deixar sensação pegajosa, podendo ser aplicado antes ou depois da maquiagem para criar pontos de luminosidade (Glass Skin) e tratar áreas ressecadas ou com linhas de expressão ao longo do dia.",
+    description:
+      "Bastão hidratante e volumizador coreano com PDRN + Colágeno para preenchimento de linhas finas, firmeza e glow imediato em qualquer hora do dia.",
+    imageUrl: "/images/products/medicube-multibalm-1.webp",
+    images: [
+      "/images/products/medicube-multibalm-1.webp",
+      "/images/products/medicube-multibalm-2.webp",
+      "/images/products/medicube-multibalm-3.webp",
+      "/images/products/medicube-multibalm-4.webp",
+    ],
+    originalPrice: 219.0,
+    pricePix: 189.0,
+    priceCard: 189.0,
+    installments: 6,
+    benefits: [
+      "Efeito preenchedor e volumizador imediato com PDRN + Colágeno",
+      "Suaviza linhas finas na região dos olhos, bigode chinês e pescoço",
+      "Proporciona acabamento luminoso Glass Skin sem pesar",
+      "Formato em bastão portátil para reaplicar por cima da maquiagem",
+    ],
+    howToUse:
+      "Gire a base do bastão e deslize suavemente sobre as áreas que precisam de hidratação, firmeza ou luminosidade extra (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser usado na etapa final do skincare ou ao longo do dia.",
+    variants: [
+      {
+        id: "var-medicube-pdrn-multibalm-10g",
+        name: "Bastão 10g",
+        label: "Bastão 10g",
+        pricePix: 189.0,
+        priceCard: 189.0,
+        stock: 18,
+      },
+    ],
+  },
 ];
