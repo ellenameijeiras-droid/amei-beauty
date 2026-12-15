@@ -377,4 +377,52 @@ export const DEMO_PRODUCTS: Product[] = [
       },
     ],
   },
+{
+    id: "prod-medicube-egf-nad-multibalm",
+    slug: "medicube-multibalm-firmador-com-egf-nad-10g",
+    name: "MEDICUBE MultiBalm Firmador com EGF + NAD 10g",
+    brand: "MEDICUBE",
+    category: "skincare-coreano",
+    categoryLabel: "Skincare Coreano",
+    origin: "Coreia do Sul",
+    originCountry: "Coreia do Sul",
+    badge: "14% OFF • Lifting Stick",
+    tag: "14% OFF • Lifting Stick",
+    subtitle: "Bastão firmador anti-idade com Fator de Crescimento Epidérmico (EGF) + NAD+ para firmeza imediata, elasticidade e preenchimento de linhas finas",
+    shortDescription:
+      "Balm em bastão concentrado com EGF e NAD+ que estimula a regeneração celular, devolve firmeza ao contorno facial e suaviza linhas finas nos olhos, lábios e pescoço.",
+    fullDescription:
+      "O MEDICUBE MultiBalm Firmador com EGF + NAD 10g combina a biotecnologia coreana do EGF (Fator de Crescimento Epidérmico) e do NAD+ em um bastão prático de alta absorção. Desenvolvido para tratar perda de elasticidade e linhas de expressão de forma direcionada, promove efeito lifting suave, hidratação profunda e viço imediato sem deixar sensação pegajosa, podendo ser reaplicado ao longo do dia.",
+    description:
+      "Bastão firmador coreano com EGF + NAD+ para firmeza, elasticidade, regeneração celular e suavização de linhas finas a qualquer hora do dia.",
+    imageUrl: img("medicube-egf-nad-multibalm-1.webp"),
+    images: [
+      img("medicube-egf-nad-multibalm-1.webp"),
+      img("medicube-egf-nad-multibalm-2.webp"),
+      img("medicube-egf-nad-multibalm-3.webp"),
+      img("medicube-egf-nad-multibalm-4.webp"),
+    ],
+    originalPrice: 219.0,
+    pricePix: 189.0,
+    priceCard: 189.0,
+    installments: 6,
+    benefits: [
+      "Ação firmadora e redensificadora com EGF + NAD+",
+      "Suaviza linhas finas na área dos olhos, bigode chinês e pescoço",
+      "Devolve elasticidade e luminosidade saudável sem pesar",
+      "Formato em bastão portátil para retoques rápidos no dia a dia",
+    ],
+    howToUse:
+      "Gire a base do bastão e deslize suavemente sobre as regiões que precisam de firmeza e hidratação (contorno dos olhos, maçãs do rosto, lábios e pescoço). Pode ser aplicado na etapa final do skincare ou ao longo do dia.",
+    variants: [
+      {
+        id: "var-medicube-egf-nad-multibalm-10g",
+        name: "Bastão 10g",
+        label: "Bastão 10g",
+        pricePix: 189.0,
+        priceCard: 189.0,
+        stock: 18,
+      },
+    ],
+  },
 ];
