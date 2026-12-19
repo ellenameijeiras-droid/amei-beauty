@@ -34,10 +34,9 @@ type CouponConfig = {
 const VALID_COUPONS: Record<string, CouponConfig> = {
   BEMVINDO: {
     discountPercent: 10,
-    minOrder: 199,
     maxDiscount: 60,
     onlyFullPrice: true,
-    label: "10% OFF — Primeira Compra (mín. R$ 199)",
+    label: "10% OFF — Primeira Compra",
   },
   ROTINA10: {
     discountPercent: 10,
