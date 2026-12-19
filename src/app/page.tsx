@@ -197,4 +197,104 @@ export default function HomePage() {
                       R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
                       <span className="text-[10px] sm:text-xs font-normal text-graphite-muted">no Pix</span>
                     </p>
-                    <p className="text
+                   <p className="text-[10px] sm:text-xs text-graphite-muted">
+                      ou 6x de R$ {(product.priceCard / 6).toFixed(2).replace(".", ",")} sem juros
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() =>
+                      addToCart({
+                        variantId: product.variants[0].id,
+                        productSlug: product.slug,
+                        productName: product.name,
+                        variantName: product.variants[0].name,
+                        pricePix: product.variants[0].pricePix,
+                        priceCard: product.variants[0].priceCard,
+                        imageUrl: product.imageUrl,
+                      })
+                    }
+                    className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm uppercase sm:normal-case tracking-wide sm:tracking-normal flex items-center justify-center gap-1.5 sm:gap-2 transition"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Comprar
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. MANIFESTO DE CONFIANÇA & EXPERIÊNCIA */}
+      <section className="w-full bg-surface border-y border-taupe-light my-8">
+        <div className="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
+              Padrão Amei Beauty
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite leading-tight">
+              Beleza internacional com rigor de procedência e curadoria clínica.
+            </h2>
+            <p className="text-sm sm:text-base text-graphite-muted leading-relaxed">
+              Cada fórmula disponível na Amei Beauty passa por seleção criteriosa junto a
+              fornecedores oficiais da Coreia do Sul, Japão e Oriente Médio. Garantimos
+              autenticidade integral, armazenamento controlado e envio imediato para sua
+              rotina de autocuidado.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {[
+                "Produtos lacrados e rastreáveis",
+                "Ativos de alta performance comprovada",
+                "Decants fracionados com higiene rigorosa",
+                "Suporte pós-compra especializado",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-graphite">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div className="bg-rose-soft/70 border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-clay">
+                Consultoria Gratuita
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Monte sua rotina em 1 minuto
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Descubra os ativos ideais para sua pele, cabelo ou assinatura olfativa.
+              </p>
+              <Link
+                href="/quiz"
+                className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+              >
+                <Sparkles className="w-4 h-4" /> Iniciar Diagnóstico
+              </Link>
+            </div>
+
+            <div className="bg-cream border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+                Parceria Oficial
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Programa de Afiliados Amei
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Comissões recorrentes por 180 dias, bônus em 2 níveis e saque instantâneo via Pix.
+              </p>
+              <Link
+                href="/painel"
+                className="inline-flex items-center gap-2 bg-clay text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+              >
+                Acessar Painel de Afiliada <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
