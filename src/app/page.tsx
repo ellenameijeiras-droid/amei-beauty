@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
   Sparkles,
@@ -28,6 +29,7 @@ function normalizeText(text: string): string {
 
 function ProductCard({ product }: { product: Product }) {
   const { addToCart, toggleWishlist, wishlist } = useStore();
+  const router = useRouter();
   const liked = wishlist.includes(product.slug);
   const secondImage =
     product.images && product.images.length > 1 ? product.images[1] : null;
@@ -93,12 +95,12 @@ function ProductCard({ product }: { product: Product }) {
             </span>
           </p>
           <p className="text-[10px] sm:text-xs text-graphite-muted">
-            ou 6x de R$ {(product.priceCard / 6).toFixed(2).replace(".", ",")} sem juros
+            ou 3x de R$ {(product.priceCard / 3).toFixed(2).replace(".", ",")} sem juros
           </p>
         </div>
 
         <button
-          onClick={() =>
+          onClick={() => {
             addToCart({
               variantId: product.variants[0].id,
               productSlug: product.slug,
@@ -107,8 +109,9 @@ function ProductCard({ product }: { product: Product }) {
               pricePix: product.variants[0].pricePix,
               priceCard: product.variants[0].priceCard,
               imageUrl: product.imageUrl,
-            })
-          }
+            });
+            router.push("/checkout");
+          }}
           className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm uppercase sm:normal-case tracking-wide sm:tracking-normal flex items-center justify-center gap-1.5 sm:gap-2 transition"
         >
           <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Comprar
