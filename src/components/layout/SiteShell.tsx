@@ -194,12 +194,12 @@ export function SiteShell({
               </Link>
             </li>
             <li>
-              <Link href="/kits" className="flex items-center gap-1 hover:text-sage">
+              <Link href="/categoria/kits-e-combos" className="flex items-center gap-1 hover:text-sage">
                 <Gift className="w-3.5 h-3.5 text-clay" /> Kits e Combos
               </Link>
             </li>
             <li>
-              <Link href="/ofertas" className="flex items-center gap-1 text-clay font-semibold">
+              <Link href="/categoria/ofertas" className="flex items-center gap-1 text-clay font-semibold">
                 <Sparkles className="w-3.5 h-3.5" /> Ofertas do Dia
               </Link>
             </li>
