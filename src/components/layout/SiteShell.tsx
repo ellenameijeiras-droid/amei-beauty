@@ -149,7 +149,7 @@ export function SiteShell({
               </button>
 
               <Link
-                href="/carrinho"
+                href="/checkout"
                 aria-label="Abrir carrinho"
                 className="p-2 -mr-1 text-graphite hover:text-clay transition relative"
               >
@@ -259,7 +259,7 @@ export function SiteShell({
               </Link>
 
               <Link
-                href="/carrinho"
+                href="/checkout"
                 className="flex items-center gap-2 bg-rose-soft hover:bg-taupe-light border border-taupe px-3 py-2 rounded-xl transition"
               >
                 <ShoppingBag className="w-5 h-5 text-clay" />
