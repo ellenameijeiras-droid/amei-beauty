@@ -18,7 +18,6 @@ const GOLD_BENEFITS = [
   "Acesso antecipado a lançamentos de skincare coreano e perfumes árabes",
   "5% de cashback em todas as compras na loja",
   "Cupom exclusivo mensal de 10% OFF (sem valor mínimo em itens selecionados)",
-  "Brinde especial no mês do seu aniversário",
   "Atendimento prioritário para dúvidas de rotina via WhatsApp",
 ];
 
@@ -27,7 +26,7 @@ const BLACK_BENEFITS = [
   "10% de cashback em todas as compras",
   "Frete grátis ilimitado em todos os pedidos",
   "Consultoria personalizada de skincare e haircare 1:1",
-  "Amostras e decants árabes exclusivos em cada pedido",
+  "Amostras exclusivas em cada pedido",
   "Convite para pré-vendas fechadas e edições limitadas",
 ];
 
@@ -42,7 +41,7 @@ const HOW_IT_WORKS = [
     step: "2",
     title: "Suba de nível",
     description:
-      "Ao atingir R$ 500 acumulados você entra no Gold. A partir de R$ 1.500 você vira membro Black.",
+      "Ao atingir R$ 1.500 acumulados você entra no Gold. A partir de R$ 3.000 você vira membro Black.",
   },
   {
     step: "3",
@@ -69,7 +68,7 @@ export default function ClubeAmeiPage() {
           <p className="text-sm sm:text-base text-graphite-muted max-w-xl mx-auto leading-relaxed">
             Quanto mais você cuida da sua rotina de beleza, mais vantagens exclusivas
             você desbloqueia — de cashback e frete grátis até consultoria personalizada
-            e decants árabes.
+            e amostras exclusivas.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -121,9 +120,9 @@ export default function ClubeAmeiPage() {
               <Gift className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-semibold text-sm text-graphite">Mimos &amp; decants</h2>
+              <h2 className="font-semibold text-sm text-graphite">Amostras exclusivas</h2>
               <p className="text-xs text-graphite-muted mt-0.5">
-                Amostras selecionadas e brinde especial no seu aniversário.
+                Amostras selecionadas para você conhecer novos produtos nos seus pedidos.
               </p>
             </div>
           </div>
@@ -162,7 +161,7 @@ export default function ClubeAmeiPage() {
             </div>
 
             <p className="text-xs sm:text-sm text-graphite-muted border-y border-taupe-light/70 py-3">
-              Desbloqueado a partir de <strong className="text-graphite">R$ 500</strong> em compras acumuladas.
+              Desbloqueado a partir de <strong className="text-graphite">R$ 1.500</strong> em compras acumuladas.
             </p>
 
             <ul className="space-y-3">
@@ -199,7 +198,7 @@ export default function ClubeAmeiPage() {
             </div>
 
             <p className="text-xs sm:text-sm text-white/80 border-y border-white/15 py-3">
-              Desbloqueado a partir de <strong className="text-white">R$ 1.500</strong> em compras acumuladas.
+              Desbloqueado a partir de <strong className="text-white">R$ 3.000</strong> em compras acumuladas.
             </p>
 
             <ul className="space-y-3">
