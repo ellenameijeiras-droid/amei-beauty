@@ -42,7 +42,7 @@ type CouponConfig = {
 };
 
 const VALID_COUPONS: Record<string, CouponConfig> = {
-  BEMVINDO: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
+  BEMVINDO: { discountPercent: 10, maxDiscount: 60 },
   ROTINA10: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
   AMEI10: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
   VIP15: { discountPercent: 15, minOrder: 399, maxDiscount: 90 },
