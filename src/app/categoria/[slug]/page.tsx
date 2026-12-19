@@ -105,6 +105,8 @@ function matchesSearch(product: Product, rawQuery: string): boolean {
     product.name,
     product.brand,
     product.category,
+    product.categoryLabel || "",
+    product.shortDescription || "",
     product.badge || "",
     // Campos opcionais caso existam no seu catalog-data.ts
     (product as unknown as { description?: string }).description || "",
@@ -175,15 +177,25 @@ function CategoryPageContent({ slug }: { slug: string }) {
       "Curadoria internacional de beleza com autenticidade integral e envio rápido para todo o Brasil.",
   };
 
-  // Filtra produtos pela categoria atual e pela busca (se houver)
+  // Filtra produtos pela categoria atual (aceitando slug ou nome legível) e pela busca
   const categoryProducts = useMemo(() => {
     const byCategory = meta.filterCategory
-      ? products.filter((p) => p.category === meta.filterCategory)
+      ? products.filter((p) => {
+          const prodCat = normalizeText(p.category || "");
+          const prodLabel = normalizeText(p.categoryLabel || "");
+          const targetLabel = normalizeText(meta.filterCategory || "");
+          const targetSlug = normalizeText(slug);
+          return (
+            prodCat === targetSlug ||
+            prodCat === targetLabel ||
+            prodLabel === targetLabel
+          );
+        })
       : products;
 
     if (!searchQuery) return byCategory;
     return byCategory.filter((p) => matchesSearch(p, searchQuery));
-  }, [products, meta.filterCategory, searchQuery]);
+  }, [products, meta.filterCategory, slug, searchQuery]);
 
   // Lista única de marcas disponíveis
   const availableBrands = useMemo(() => {
