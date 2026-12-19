@@ -177,14 +177,28 @@ function CategoryPageContent({ slug }: { slug: string }) {
       "Curadoria internacional de beleza com autenticidade integral e envio rápido para todo o Brasil.",
   };
 
-  // Filtra produtos pela categoria atual (aceitando slug ou nome legível) e pela busca
+  // Filtra produtos pela categoria atual (aceitando slug, nome legível e regra especial para kits) e pela busca
   const categoryProducts = useMemo(() => {
     const byCategory = meta.filterCategory
       ? products.filter((p) => {
           const prodCat = normalizeText(p.category || "");
           const prodLabel = normalizeText(p.categoryLabel || "");
+          const prodName = normalizeText(p.name || "");
           const targetLabel = normalizeText(meta.filterCategory || "");
           const targetSlug = normalizeText(slug);
+
+          // Regra especial para Kits e Combos: pega também produtos com "kit" ou "combo"
+          if (targetSlug === "kits-e-combos") {
+            return (
+              prodCat.includes("kit") ||
+              prodCat.includes("combo") ||
+              prodLabel.includes("kit") ||
+              prodLabel.includes("combo") ||
+              prodName.includes("kit") ||
+              prodName.includes("combo")
+            );
+          }
+
           return (
             prodCat === targetSlug ||
             prodCat === targetLabel ||
@@ -275,232 +289,3 @@ function CategoryPageContent({ slug }: { slug: string }) {
                 href: "/categoria/kits-e-combos",
                 key: "kits-e-combos",
               },
-            ].map((tab) => {
-              const active = slug === tab.key && !searchQuery;
-              return (
-                <Link
-                  key={tab.key}
-                  href={tab.href}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-                    active
-                      ? "bg-sage text-white shadow-xs"
-                      : "bg-white border border-taupe-light text-graphite hover:border-sage"
-                  }`}
-                >
-                  {tab.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Barra de Filtros, Marcas e Ordenação */}
-      <section className="max-w-7xl mx-auto px-4 py-8 space-y-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface border border-taupe-light rounded-2xl p-4">
-          {/* Filtro por Marca */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-graphite-muted mr-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-clay" /> Marca:
-            </span>
-            {availableBrands.map((brand) => (
-              <button
-                key={brand}
-                type="button"
-                onClick={() => setSelectedBrand(brand)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-                  selectedBrand === brand
-                    ? "bg-graphite text-white"
-                    : "bg-cream text-graphite hover:bg-rose-soft"
-                }`}
-              >
-                {brand}
-              </button>
-            ))}
-          </div>
-
-          {/* Contador + Ordenação */}
-          <div className="flex items-center justify-between md:justify-end gap-4">
-            <span className="text-xs text-graphite-muted">
-              <strong className="text-graphite">
-                {displayedProducts.length}
-              </strong>{" "}
-              {displayedProducts.length === 1 ? "produto" : "produtos"}
-            </span>
-
-            <select
-              value={sortBy}
-              onChange={(e) =>
-                setSortBy(
-                  e.target.value as "featured" | "price-asc" | "price-desc"
-                )
-              }
-              aria-label="Ordenar produtos"
-              className="bg-white border border-taupe-light rounded-full px-4 py-2 text-xs font-semibold text-graphite focus:outline-none focus:border-sage"
-            >
-              <option value="featured">Ordenar: Relevância</option>
-              <option value="price-asc">Menor preço (Pix)</option>
-              <option value="price-desc">Maior preço (Pix)</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Grade de Produtos */}
-        {displayedProducts.length === 0 ? (
-          <div className="bg-surface border border-taupe-light rounded-3xl p-12 text-center space-y-4">
-            <Sparkles className="w-8 h-8 text-clay mx-auto" />
-            <h2 className="font-serif text-2xl font-semibold text-graphite">
-              {searchQuery
-                ? `Não encontramos nada parecido com "${searchQuery}"`
-                : "Novos itens chegando em breve nesta curadoria"}
-            </h2>
-            <p className="text-sm text-graphite-muted max-w-md mx-auto">
-              {searchQuery
-                ? "Tente buscar por uma palavra mais curta, pela marca ou explore o catálogo completo."
-                : "Ainda não há produtos cadastrados com este filtro específico. Explore todo o catálogo ou faça o diagnóstico de rotina."}
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link
-                href="/categoria/todos"
-                className="bg-sage text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full"
-              >
-                Ver todos os produtos
-              </Link>
-              <Link
-                href="/quiz"
-                className="bg-rose-soft text-graphite font-semibold text-xs sm:text-sm px-6 py-3 rounded-full"
-              >
-                Montar minha rotina
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-            {displayedProducts.map((product) => {
-              const liked = wishlist.includes(product.slug);
-              const secondImage =
-                product.images && product.images.length > 1
-                  ? product.images[1]
-                  : null;
-              return (
-                <div
-                  key={product.id}
-                  className="group flex flex-col justify-between bg-surface rounded-2xl border border-taupe-light/80 overflow-hidden hover:shadow-xl hover:border-taupe transition-all duration-300"
-                >
-                  <div>
-                    <div className="relative aspect-[4/5] w-full bg-white overflow-hidden">
-                      <Link
-                        href={`/produto/${product.slug}`}
-                        className="block w-full h-full"
-                      >
-                        <img
-                          src={product.imageUrl}
-                          alt={product.name}
-                          className={`w-full h-full object-cover transition-all duration-700 ${
-                            secondImage
-                              ? "group-hover:opacity-0"
-                              : "group-hover:scale-105"
-                          }`}
-                        />
-                        {secondImage && (
-                          <img
-                            src={secondImage}
-                            alt={`${product.name} - detalhe`}
-                            className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
-                          />
-                        )}
-                      </Link>
-
-                      <button
-                        onClick={() => toggleWishlist(product.slug)}
-                        aria-label="Favoritar"
-                        className="absolute top-3 right-3 p-2.5 bg-white/90 backdrop-blur-md hover:bg-white rounded-full shadow-xs transition z-10"
-                      >
-                        <Heart
-                          className={`w-4 h-4 ${
-                            liked ? "fill-clay text-clay" : "text-graphite"
-                          }`}
-                        />
-                      </button>
-
-                      {product.badge && (
-                        <span className="absolute top-3 left-3 bg-graphite/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full z-10">
-                          {product.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="p-5 pb-3 space-y-1.5">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-clay">
-                        {product.brand}
-                      </p>
-                      <Link href={`/produto/${product.slug}`}>
-                        <h3 className="font-serif font-semibold text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
-                          {product.name}
-                        </h3>
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="px-5 pb-5 pt-2 space-y-3.5">
-                    <div>
-                      <p className="text-xl font-bold text-sage">
-                        R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
-                        <span className="text-xs font-normal text-graphite-muted">
-                          no Pix
-                        </span>
-                      </p>
-                      <p className="text-xs text-graphite-muted">
-                        ou R$ {product.priceCard.toFixed(2).replace(".", ",")} no
-                        cartão
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() =>
-                        addToCart({
-                          variantId: product.variants[0].id,
-                          productSlug: product.slug,
-                          productName: product.name,
-                          variantName: product.variants[0].name,
-                          pricePix: product.variants[0].pricePix,
-                          priceCard: product.variants[0].priceCard,
-                          imageUrl: product.imageUrl,
-                        })
-                      }
-                      className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
-                    >
-                      <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
-    </SiteShell>
-  );
-}
-
-export default function CategoryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = use(params);
-
-  return (
-    <Suspense
-      fallback={
-        <SiteShell>
-          <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-graphite-muted">
-            Carregando produtos...
-          </div>
-        </SiteShell>
-      }
-    >
-      <CategoryPageContent slug={slug} />
-    </Suspense>
-  );
-}
