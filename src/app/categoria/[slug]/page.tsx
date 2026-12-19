@@ -543,7 +543,7 @@ function CategoryPageContent({ slug }: { slug: string }) {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-10">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-10">
                 {displayedProducts.map((product, index) => {
                   const liked = wishlist.includes(product.slug);
                   const secondImage =
@@ -553,10 +553,10 @@ function CategoryPageContent({ slug }: { slug: string }) {
                   return (
                     <div
                       key={`${product.slug}-${index}`}
-                      className="group flex flex-col justify-between bg-surface rounded-xl sm:rounded-2xl border border-taupe-light/80 overflow-hidden hover:shadow-xl hover:border-taupe transition-all duration-300"
+                      className="group flex flex-col justify-between bg-transparent sm:bg-surface rounded-xl sm:rounded-2xl border-0 sm:border sm:border-taupe-light/80 overflow-hidden sm:hover:shadow-xl sm:hover:border-taupe transition-all duration-300"
                     >
                       <div>
-                        <div className="relative aspect-[4/5] w-full bg-white overflow-hidden">
+                        <div className="relative aspect-square sm:aspect-[4/5] w-full bg-white overflow-hidden rounded-xl sm:rounded-none">
                           <Link
                             href={`/produto/${product.slug}`}
                             className="block w-full h-full"
@@ -598,21 +598,21 @@ function CategoryPageContent({ slug }: { slug: string }) {
                           )}
                         </div>
 
-                        <div className="p-3 pb-2 sm:p-5 sm:pb-3 space-y-1 sm:space-y-1.5">
+                        <div className="px-1 pt-2.5 pb-1 sm:p-5 sm:pb-3 space-y-1 sm:space-y-1.5 text-center sm:text-left">
                           <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-clay truncate">
                             {product.brand}
                           </p>
                           <Link href={`/produto/${product.slug}`}>
-                            <h3 className="font-serif font-semibold text-sm sm:text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
+                            <h3 className="font-serif font-semibold text-xs sm:text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
                               {product.name}
                             </h3>
                           </Link>
                         </div>
                       </div>
 
-                      <div className="px-3 pb-3 pt-1 sm:px-5 sm:pb-5 sm:pt-2 space-y-2.5 sm:space-y-3.5">
+                      <div className="px-1 pb-1 pt-1 sm:px-5 sm:pb-5 sm:pt-2 space-y-2 sm:space-y-3.5 text-center sm:text-left">
                         <div>
-                          <p className="text-base sm:text-xl font-bold text-sage leading-tight">
+                          <p className="text-sm sm:text-xl font-bold text-sage leading-tight">
                             R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
                             <span className="text-[10px] sm:text-xs font-normal text-graphite-muted">
                               no Pix
@@ -636,10 +636,10 @@ function CategoryPageContent({ slug }: { slug: string }) {
                               imageUrl: product.imageUrl,
                             })
                           }
-                          className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition"
+                          className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm uppercase sm:normal-case tracking-wide sm:tracking-normal flex items-center justify-center gap-1.5 sm:gap-2 transition"
                         >
                           <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                          <span className="sm:hidden">Adicionar</span>
+                          <span className="sm:hidden">Comprar</span>
                           <span className="hidden sm:inline">Adicionar à sacola</span>
                         </button>
                       </div>
