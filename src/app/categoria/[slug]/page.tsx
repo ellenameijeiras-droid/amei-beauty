@@ -470,4 +470,37 @@ function CategoryPageContent({ slug }: { slug: string }) {
                       }
                       className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
                     >
-                      <ShoppingBag className="w-4 h-4" /> Adicionar
+                     <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    </SiteShell>
+  );
+}
+
+export default function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
+
+  return (
+    <Suspense
+      fallback={
+        <SiteShell>
+          <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-graphite-muted">
+            Carregando produtos...
+          </div>
+        </SiteShell>
+      }
+    >
+      <CategoryPageContent slug={slug} />
+    </Suspense>
+  );
+}
