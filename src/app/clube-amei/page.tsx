@@ -16,15 +16,15 @@ import { SiteShell } from "@/components/layout/SiteShell";
 
 const GOLD_BENEFITS = [
   "Acesso antecipado a lançamentos de skincare coreano e perfumes árabes",
-  "5% de cashback em todas as compras na loja",
-  "Cupom exclusivo mensal de 10% OFF (sem valor mínimo em itens selecionados)",
+  "5% de cashback em compras (validade de 6 meses, resgate limitado por pedido)",
+  "Cupom mensal de 10% OFF em compras acima de R$ 299 (itens selecionados)",
   "Atendimento prioritário para dúvidas de rotina via WhatsApp",
 ];
 
 const BLACK_BENEFITS = [
   "Tudo do nível Gold incluso",
-  "10% de cashback em todas as compras",
-  "Frete grátis ilimitado em todos os pedidos",
+  "10% de cashback em compras (validade de 6 meses, resgate limitado por pedido)",
+  "Frete grátis em pedidos acima de R$ 199",
   "Consultoria personalizada de skincare e haircare 1:1",
   "Amostras exclusivas em cada pedido",
   "Convite para pré-vendas fechadas e edições limitadas",
@@ -47,7 +47,7 @@ const HOW_IT_WORKS = [
     step: "3",
     title: "Aproveite seus benefícios",
     description:
-      "Use seus cupons, cashback e frete grátis diretamente no checkout nos próximos pedidos.",
+      "Use seu cashback (válido por 6 meses) e vantagens diretamente nos próximos pedidos.",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function ClubeAmeiPage() {
             <div>
               <h2 className="font-semibold text-sm text-graphite">Cashback real</h2>
               <p className="text-xs text-graphite-muted mt-0.5">
-                Até 10% de volta para usar nas suas próximas compras.
+                5% no Gold e 10% no Black, com validade de 6 meses para usar nas próximas compras.
               </p>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function ClubeAmeiPage() {
             <div>
               <h2 className="font-semibold text-sm text-graphite">Frete grátis</h2>
               <p className="text-xs text-graphite-muted mt-0.5">
-                Ilimitado para membros Black em qualquer valor de pedido.
+                Para membros Black em pedidos acima de R$ 199.
               </p>
             </div>
           </div>
@@ -220,8 +220,8 @@ export default function ClubeAmeiPage() {
         </div>
       </section>
 
-      {/* Como funciona */}
-      <section className="max-w-7xl mx-auto px-4 pb-16">
+      {/* Como funciona + Regras de uso */}
+      <section className="max-w-7xl mx-auto px-4 pb-16 space-y-6">
         <div className="bg-white border border-taupe-light rounded-3xl p-7 sm:p-10 space-y-8">
           <div className="text-center space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
@@ -246,6 +246,21 @@ export default function ClubeAmeiPage() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="bg-cream/70 border border-taupe-light/70 rounded-2xl p-5 text-xs text-graphite-muted space-y-1.5">
+            <p className="font-bold text-graphite uppercase tracking-wider text-[11px]">
+              Regras de uso dos benefícios
+            </p>
+            <p>
+              • Os benefícios do Clube não são cumulativos entre si: o cupom mensal de 10% OFF não se soma a outros cupons promocionais nem ao resgate de cashback no mesmo pedido.
+            </p>
+            <p>
+              • O cashback (5% Gold e 10% Black) tem validade de 6 meses após a confirmação do pedido, com resgate limitado a parte do valor de cada nova compra.
+            </p>
+            <p>
+              • O frete grátis do nível Black é válido para pedidos a partir de R$ 199.
+            </p>
           </div>
 
           <div className="text-center pt-2">
