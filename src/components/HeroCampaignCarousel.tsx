@@ -105,7 +105,7 @@ export default function HeroCampaignCarousel() {
                 Pele Glass Skin com os virais da Coreia
               </h2>
               <p className="text-sm sm:text-base text-graphite-muted">
-                CELIMAX, Dr. Althea e ativos de alta performance em até 6x sem juros ou desconto extra no Pix.
+                CELIMAX, Dr. Althea e ativos de alta performance em até 3x sem juros ou desconto extra no Pix.
               </p>
               <div className="pt-1">
                 <Link
@@ -118,7 +118,7 @@ export default function HeroCampaignCarousel() {
             </div>
             <div className="hidden md:grid grid-cols-2 gap-3 max-w-xs">
               <div className="bg-white/90 p-5 rounded-2xl border border-taupe-light text-center shadow-xs">
-                <p className="font-serif text-2xl font-bold text-sage">6x</p>
+                <p className="font-serif text-2xl font-bold text-sage">3x</p>
                 <p className="text-xs text-graphite-muted mt-1">Sem juros no cartão</p>
               </div>
               <div className="bg-white/90 p-5 rounded-2xl border border-taupe-light text-center shadow-xs">
