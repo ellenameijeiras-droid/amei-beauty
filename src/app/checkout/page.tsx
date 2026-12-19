@@ -14,11 +14,13 @@ import {
   ExternalLink,
   Sparkles,
   PlusCircle,
+  Plus,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { useStore } from "@/context/StoreContext";
 import { getSavedAffiliateRef } from "@/components/AffiliateTracker";
 import { CheckoutSummary } from "@/components/checkout/CheckoutSummary";
+import { DEMO_PRODUCTS } from "@/lib/catalog-data";
 
 type CouponConfig = {
   label: string;
@@ -50,7 +52,7 @@ const VALID_COUPONS: Record<string, CouponConfig> = {
 };
 
 export default function CheckoutPage() {
-  const { cart, updateQty, removeFromCart, clearCart } = useStore();
+  const { cart, addToCart, updateQty, removeFromCart, clearCart } = useStore();
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -92,6 +94,12 @@ export default function CheckoutPage() {
     () => cart.reduce((sum, item) => sum + item.priceCard * item.quantity, 0),
     [cart]
   );
+
+  // Sugestões leves: até 3 produtos que ainda NÃO estão no carrinho
+  const suggestedProducts = useMemo(() => {
+    const cartSlugs = new Set(cart.map((item) => item.productSlug));
+    return DEMO_PRODUCTS.filter((p) => !cartSlugs.has(p.slug)).slice(0, 3);
+  }, [cart]);
 
   const baseSubtotal = paymentMethod === "pix" ? subtotalPix : subtotalCard;
   const freeShippingThreshold = 299;
@@ -580,9 +588,9 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* COLUNA DIREITA: CARD ATRATIVO "CONTINUAR COMPRANDO" + RESUMO DO PEDIDO */}
+            {/* COLUNA DIREITA: CARD "CONTINUAR COMPRANDO" + SUGESTÕES LEVES + RESUMO */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-gradient-to-br from-[#FBF0EC] to-white border-2 border-clay/30 rounded-3xl p-5 shadow-sm space-y-3">
+              <div className="bg-gradient-to-br from-[#FBF0EC] to-white border-2 border-clay/30 rounded-3xl p-5 shadow-sm space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-full bg-clay/15 text-clay flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="w-4 h-4" />
@@ -606,6 +614,57 @@ export default function CheckoutPage() {
                     </p>
                   </div>
                 </div>
+
+                {/* Sugestão leve de produtos complementares */}
+                {suggestedProducts.length > 0 && (
+                  <div className="space-y-2 pt-2 border-t border-taupe-light/70">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-clay">
+                      Combine com o seu pedido
+                    </p>
+                    <div className="space-y-2">
+                      {suggestedProducts.map((product) => (
+                        <div
+                          key={product.slug}
+                          className="flex items-center justify-between gap-2.5 bg-white/90 border border-taupe-light/80 rounded-2xl p-2"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <img
+                              src={product.imageUrl}
+                              alt={product.name}
+                              className="w-11 h-11 rounded-xl object-cover shrink-0 border border-taupe-light/50"
+                            />
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-graphite truncate">
+                                {product.name}
+                              </p>
+                              <p className="text-[11px] font-bold text-sage">
+                                R$ {product.pricePix.toFixed(2).replace(".", ",")} no Pix
+                              </p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              addToCart({
+                                variantId: product.variants[0].id,
+                                productSlug: product.slug,
+                                productName: product.name,
+                                variantName: product.variants[0].name,
+                                pricePix: product.variants[0].pricePix,
+                                priceCard: product.variants[0].priceCard,
+                                imageUrl: product.imageUrl,
+                              })
+                            }
+                            className="shrink-0 inline-flex items-center gap-1 bg-rose-soft hover:bg-sage text-graphite hover:text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full transition cursor-pointer"
+                          >
+                            <Plus className="w-3 h-3" />
+                            <span>Adicionar</span>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <Link
                   href="/categoria/todos"
