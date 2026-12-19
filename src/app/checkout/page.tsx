@@ -1,605 +1,449 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import {
-  Lock,
-  ArrowLeft,
-  QrCode,
-  CreditCard,
-  CheckCircle2,
-  Copy,
-  Check,
+  ShieldCheck,
+  Sparkles,
   ShoppingBag,
-  ExternalLink,
+  Heart,
+  ArrowRight,
+  Truck,
+  Award,
+  Globe,
+  CheckCircle2,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import HeroCampaignCarousel from "@/components/HeroCampaignCarousel";
+import { DEMO_PRODUCTS, Product } from "@/lib/catalog-data";
 import { useStore } from "@/context/StoreContext";
-import { getSavedAffiliateRef } from "@/components/AffiliateTracker";
-import { CheckoutSummary } from "@/components/checkout/CheckoutSummary";
 
-type CouponConfig = {
-  label: string;
-  discountPercent?: number;
-  discountFixed?: number;
-  minOrder?: number;
-};
+function normalizeText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
 
-const VALID_COUPONS: Record<string, CouponConfig> = {
-  BEMVINDO: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
-  ROTINA10: { discountPercent: 10, label: "10% OFF — Diagnóstico de Rotina" },
-  AMEI10: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
-  VIP15: { discountPercent: 15, label: "15% OFF — Cliente VIP" },
-  AMEI30: {
-    discountFixed: 30,
-    minOrder: 299,
-    label: "R$ 30,00 OFF — Cupom Progressivo",
-  },
-  AMEI50: {
-    discountFixed: 50,
-    minOrder: 499,
-    label: "R$ 50,00 OFF — Cupom Progressivo",
-  },
-  AMEI100: {
-    discountFixed: 100,
-    minOrder: 999,
-    label: "R$ 100,00 OFF — Cupom Progressivo",
-  },
-};
+function ProductCard({ product }: { product: Product }) {
+  const { addToCart, toggleWishlist, wishlist } = useStore();
+  const liked = wishlist.includes(product.slug);
+  const secondImage =
+    product.images && product.images.length > 1 ? product.images[1] : null;
 
-export default function CheckoutPage() {
-  const { cart, updateQty, removeFromCart, clearCart } = useStore();
+  return (
+    <div className="group flex flex-col justify-between bg-transparent sm:bg-surface rounded-xl sm:rounded-2xl border-0 sm:border sm:border-taupe-light/80 overflow-hidden sm:hover:shadow-xl sm:hover:border-taupe transition-all duration-300">
+      <div>
+        <div className="relative aspect-square sm:aspect-[4/5] w-full bg-white overflow-hidden rounded-xl sm:rounded-none">
+          <Link href={`/produto/${product.slug}`} className="block w-full h-full">
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              className={`w-full h-full object-cover transition-all duration-700 ${
+                secondImage ? "group-hover:opacity-0" : "group-hover:scale-105"
+              }`}
+            />
+            {secondImage && (
+              <img
+                src={secondImage}
+                alt={`${product.name} - textura`}
+                className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+              />
+            )}
+          </Link>
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [cpf, setCpf] = useState("");
-  const [phone, setPhone] = useState("");
-  const [cep, setCep] = useState("");
-  const [street, setStreet] = useState("");
-  const [number, setNumber] = useState("");
-  const [complement, setComplement] = useState("");
-  const [neighborhood, setNeighborhood] = useState("");
-  const [cityState, setCityState] = useState("");
+          <button
+            onClick={() => toggleWishlist(product.slug)}
+            aria-label="Favoritar"
+            className="absolute top-2 right-2 sm:top-3 sm:right-3 p-1.5 sm:p-2.5 bg-white/90 backdrop-blur-md hover:bg-white rounded-full shadow-xs transition z-10"
+          >
+            <Heart
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
+                liked ? "fill-clay text-clay" : "text-graphite"
+              }`}
+            />
+          </button>
 
-  const [couponInput, setCouponInput] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
-  const [couponError, setCouponError] = useState("");
-  const [affiliateRef, setAffiliateRef] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<"pix" | "card">("pix");
-  const [installments, setInstallments] = useState(3);
+          {product.badge && (
+            <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-graphite/85 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-3 sm:py-1 rounded-full z-10 max-w-[70%] truncate">
+              {product.badge}
+            </span>
+          )}
+        </div>
 
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [orderSubmitted, setOrderSubmitted] = useState(false);
-  const [orderCode, setOrderCode] = useState("");
-  const [pixQrBase64, setPixQrBase64] = useState<string | null>(null);
-  const [pixCopyPasteCode, setPixCopyPasteCode] = useState("");
-  const [cardRedirectUrl, setCardRedirectUrl] = useState<string | null>(null);
-  const [copiedPix, setCopiedPix] = useState(false);
+        <div className="px-1 pt-2.5 pb-1 sm:p-5 sm:pb-3 space-y-1 sm:space-y-1.5 text-center sm:text-left">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-clay truncate">
+            {product.brand}
+          </p>
+          <Link href={`/produto/${product.slug}`}>
+            <h3 className="font-serif font-semibold text-xs sm:text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
+              {product.name}
+            </h3>
+          </Link>
+        </div>
+      </div>
 
-  useEffect(() => {
-    const savedRef = getSavedAffiliateRef();
-    if (savedRef) setAffiliateRef(savedRef);
+      <div className="px-1 pb-1 pt-1 sm:px-5 sm:pb-5 sm:pt-2 space-y-2 sm:space-y-3.5 text-center sm:text-left">
+        <div>
+          <p className="text-sm sm:text-xl font-bold text-sage leading-tight">
+            R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
+            <span className="text-[10px] sm:text-xs font-normal text-graphite-muted">
+              no Pix
+            </span>
+          </p>
+          <p className="text-[10px] sm:text-xs text-graphite-muted">
+            ou 3x de R$ {(product.priceCard / 3).toFixed(2).replace(".", ",")} sem juros
+          </p>
+        </div>
+
+        <button
+          onClick={() =>
+            addToCart({
+              variantId: product.variants[0].id,
+              productSlug: product.slug,
+              productName: product.name,
+              variantName: product.variants[0].name,
+              pricePix: product.variants[0].pricePix,
+              priceCard: product.variants[0].priceCard,
+              imageUrl: product.imageUrl,
+            })
+          }
+          className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm uppercase sm:normal-case tracking-wide sm:tracking-normal flex items-center justify-center gap-1.5 sm:gap-2 transition"
+        >
+          <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> Comprar
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ProductSection({
+  tag,
+  title,
+  href,
+  items,
+}: {
+  tag: string;
+  title: string;
+  href: string;
+  items: Product[];
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-8 sm:py-10 space-y-5 sm:space-y-8">
+      <div className="flex items-end justify-between gap-3 border-b border-taupe-light pb-3 sm:pb-5">
+        <div className="space-y-0.5 sm:space-y-1">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-clay font-bold">
+            {tag}
+          </span>
+          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-graphite leading-tight">
+            {title}
+          </h2>
+        </div>
+        <Link
+          href={href}
+          className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-sage hover:text-sage-hover transition whitespace-nowrap shrink-0"
+        >
+          Ver todos <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+        </Link>
+      </div>
+
+      {/* 2 colunas compactas no celular (igual ao Ver Todos); 4 colunas no computador */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-10">
+        {items.map((product, index) => (
+          <ProductCard key={`${product.slug}-${index}`} product={product} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  const {
+    featuredProducts,
+    skincareProducts,
+    haircareProducts,
+    perfumesProducts,
+    kitsProducts,
+  } = useMemo(() => {
+    const bySlugOrLabel = (p: Product, target: string) => {
+      const cat = normalizeText(p.category || "");
+      const label = normalizeText(p.categoryLabel || "");
+      return cat === target || label === target;
+    };
+
+    return {
+      featuredProducts: DEMO_PRODUCTS.slice(0, 8),
+      skincareProducts: DEMO_PRODUCTS.filter(
+        (p) =>
+          bySlugOrLabel(p, "skincare-coreano") ||
+          bySlugOrLabel(p, "skincare coreano")
+      ).slice(0, 8),
+      haircareProducts: DEMO_PRODUCTS.filter((p) =>
+        bySlugOrLabel(p, "haircare")
+      ).slice(0, 8),
+      perfumesProducts: DEMO_PRODUCTS.filter(
+        (p) =>
+          bySlugOrLabel(p, "perfumes-arabes") ||
+          bySlugOrLabel(p, "perfumes arabes")
+      ).slice(0, 8),
+      kitsProducts: DEMO_PRODUCTS.filter((p) => {
+        const cat = normalizeText(p.category || "");
+        const label = normalizeText(p.categoryLabel || "");
+        const name = normalizeText(p.name || "");
+        return (
+          cat.includes("kit") ||
+          cat.includes("combo") ||
+          label.includes("kit") ||
+          label.includes("combo") ||
+          name.includes("kit") ||
+          name.includes("combo")
+        );
+      }).slice(0, 8),
+    };
   }, []);
-
-  const subtotalPix = useMemo(
-    () => cart.reduce((sum, item) => sum + item.pricePix * item.quantity, 0),
-    [cart]
-  );
-  const subtotalCard = useMemo(
-    () => cart.reduce((sum, item) => sum + item.priceCard * item.quantity, 0),
-    [cart]
-  );
-
-  const baseSubtotal = paymentMethod === "pix" ? subtotalPix : subtotalCard;
-  const freeShippingThreshold = 299;
-
-  const shippingCost = useMemo(() => {
-    if (baseSubtotal === 0 || baseSubtotal >= freeShippingThreshold) return 0;
-    return cep.replace(/\D/g, "").length === 8 ? 18.9 : 22.9;
-  }, [baseSubtotal, cep]);
-
-  const discountAmount = useMemo(() => {
-    if (!appliedCoupon || !VALID_COUPONS[appliedCoupon]) return 0;
-    const config = VALID_COUPONS[appliedCoupon];
-    if (config.minOrder && baseSubtotal < config.minOrder) return 0;
-    if (config.discountFixed) return config.discountFixed;
-    if (config.discountPercent) {
-      return (baseSubtotal * config.discountPercent) / 100;
-    }
-    return 0;
-  }, [appliedCoupon, baseSubtotal]);
-
-  const finalTotal = Math.max(0, baseSubtotal - discountAmount + shippingCost);
-
-  const handleApplyCoupon = () => {
-    const code = couponInput.trim().toUpperCase();
-    if (!code) return;
-    const config = VALID_COUPONS[code];
-
-    if (!config) {
-      setAppliedCoupon(null);
-      setCouponError("Cupom inválido ou expirado. Tente BEMVINDO ou ROTINA10.");
-      return;
-    }
-
-    if (config.minOrder && baseSubtotal < config.minOrder) {
-      setAppliedCoupon(null);
-      setCouponError(
-        `O cupom ${code} é válido para compras acima de R$ ${config.minOrder
-          .toFixed(2)
-          .replace(".", ",")}.`
-      );
-      return;
-    }
-
-    setAppliedCoupon(code);
-    setCouponError("");
-  };
-
-  const handleFinishOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (cart.length === 0 || submitting) return;
-    setSubmitting(true);
-    setSubmitError("");
-
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customer: { fullName, email, cpf, phone },
-          shipping: {
-            cep,
-            street,
-            number,
-            complement,
-            neighborhood,
-            cityState,
-            cost: shippingCost,
-          },
-          items: cart,
-          paymentMethod,
-          coupon: appliedCoupon,
-          affiliateRef,
-          totalAmount: finalTotal,
-          installments,
-        }),
-      });
-
-      const data = await response.json();
-      if (!response.ok || !data.success) {
-        setSubmitError(data.error || "Não foi possível processar o pagamento.");
-        setSubmitting(false);
-        return;
-      }
-
-      setOrderCode(data.orderCode);
-      if (data.pix) {
-        setPixQrBase64(data.pix.qrCodeBase64 || null);
-        setPixCopyPasteCode(data.pix.copyPaste || "");
-      }
-      if (data.checkoutUrl) setCardRedirectUrl(data.checkoutUrl);
-
-      setOrderSubmitted(true);
-      clearCart();
-    } catch {
-      setSubmitError("Erro de conexão ao finalizar pedido.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleCopyPix = () => {
-    if (!pixCopyPasteCode) return;
-    navigator.clipboard.writeText(pixCopyPasteCode);
-    setCopiedPix(true);
-    setTimeout(() => setCopiedPix(false), 3000);
-  };
-
-  if (orderSubmitted) {
-    return (
-      <SiteShell>
-        <section className="max-w-3xl mx-auto px-4 py-14 sm:py-20">
-          <div className="bg-white border border-taupe-light rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm">
-            <div className="w-16 h-16 rounded-full bg-sage/15 text-sage flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-9 h-9" />
-            </div>
-
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
-                Pedido {orderCode} Registrado
-              </span>
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite">
-                Obrigada pela sua confiança, {fullName.split(" ")[0] || "Cliente"}!
-              </h1>
-              <p className="text-sm text-graphite-muted max-w-lg mx-auto leading-relaxed">
-                Enviamos os detalhes da sua compra para{" "}
-                <strong className="text-graphite">{email || "seu e-mail"}</strong>.
-              </p>
-            </div>
-
-            {paymentMethod === "pix" && (
-              <div className="bg-cream border border-taupe-light rounded-2xl p-6 max-w-md mx-auto space-y-4">
-                <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-sage">
-                  <QrCode className="w-4 h-4" /> Pagamento Instantâneo via Pix
-                </div>
-
-                <p className="text-2xl font-bold text-graphite">
-                  R$ {finalTotal.toFixed(2).replace(".", ",")}
-                </p>
-
-                {pixQrBase64 && (
-                  <div className="bg-white p-4 rounded-2xl border border-taupe-light inline-block mx-auto">
-                    <img
-                      src={`data:image/png;base64,${pixQrBase64}`}
-                      alt="QR Code Pix Amei Beauty"
-                      className="w-48 h-48 mx-auto"
-                    />
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  onClick={handleCopyPix}
-                  className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition"
-                >
-                  {copiedPix ? (
-                    <>
-                      <Check className="w-4 h-4" /> Código Pix copiado!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" /> Copiar código Pix Copia e Cola
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
-
-            {paymentMethod === "card" && cardRedirectUrl && (
-              <div className="bg-cream border border-taupe-light rounded-2xl p-6 max-w-md mx-auto space-y-4">
-                <a
-                  href={cardRedirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3.5 px-5 rounded-xl text-sm inline-flex items-center justify-center gap-2 transition"
-                >
-                  Concluir pagamento no Cartão <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
-            )}
-
-            <div className="pt-2">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 bg-graphite text-white font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full hover:opacity-90 transition"
-              >
-                Continuar explorando a Amei Beauty
-              </Link>
-            </div>
-          </div>
-        </section>
-      </SiteShell>
-    );
-  }
 
   return (
     <SiteShell>
-      <section className="w-full bg-cream border-b border-taupe-light">
-        <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-graphite-muted hover:text-sage transition"
-          >
-            <ArrowLeft className="w-4 h-4" /> Voltar e continuar comprando
-          </Link>
+      {/* 1. CARROSSEL FULL-WIDTH DE 4 BANNERS */}
+      <HeroCampaignCarousel />
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-graphite">
-            <Lock className="w-4 h-4 text-sage" />
-            <span>Ambiente 100% Criptografado • Compra Segura Amei Beauty</span>
+      {/* 2. FAIXA INSTITUCIONAL DE AUTORIDADE & SEGURANÇA */}
+      <section className="w-full bg-surface border-b border-taupe-light">
+        <div className="max-w-7xl mx-auto px-4 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-3.5">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-sage" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">
+                100% Originais
+              </p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Lotes importados com procedência
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-3.5">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-clay" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">
+                Curadoria Global
+              </p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Coreia, Japão & Alta Perfumaria Árabe
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-3.5">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-sage" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">
+                Envio Seguro & Rastreado
+              </p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Embalagem protegida para todo o Brasil
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-3.5">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+              <Award className="w-4 h-4 sm:w-5 sm:h-5 text-clay" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-graphite">
+                Consultoria Especializada
+              </p>
+              <p className="text-[11px] sm:text-xs text-graphite-muted">
+                Protocolos sob medida para você
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-10">
-        {cart.length === 0 ? (
-          <div className="max-w-xl mx-auto bg-white border border-taupe-light rounded-3xl p-12 text-center space-y-5">
-            <ShoppingBag className="w-10 h-10 text-clay mx-auto" />
-            <h1 className="font-serif text-3xl font-semibold text-graphite">
-              Sua sacola está vazia
-            </h1>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Link
-                href="/categoria/todos"
-                className="bg-sage text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full"
-              >
-                Explorar catálogo
-              </Link>
+      {/* 3. UNIVERSOS DA AMEI BEAUTY */}
+      <section className="max-w-7xl mx-auto px-4 pt-8 sm:pt-12 pb-4 sm:pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          {[
+            {
+              tag: "K-BEAUTY",
+              title: "Skincare Coreano",
+              sub: "Fórmulas virais & alta tecnologia",
+              href: "/categoria/skincare-coreano",
+            },
+            {
+              tag: "J-BEAUTY & K-HAIR",
+              title: "Haircare",
+              sub: "Tratamentos capilares intensivos",
+              href: "/categoria/haircare",
+            },
+            {
+              tag: "ORIENTE MÉDIO",
+              title: "Perfumes Árabes",
+              sub: "Frascos originais & Decants 5/10ml",
+              href: "/categoria/perfumes-arabes",
+            },
+            {
+              tag: "DIAGNÓSTICO",
+              title: "Monte sua Rotina",
+              sub: "Quiz personalizado em 1 minuto",
+              href: "/quiz",
+            },
+          ].map((box) => (
+            <Link
+              key={box.title}
+              href={box.href}
+              className="group bg-surface hover:bg-rose-soft/40 border border-taupe-light hover:border-clay/40 rounded-2xl p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-md"
+            >
+              <div className="space-y-1.5 sm:space-y-2">
+                <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-clay">
+                  {box.tag}
+                </span>
+                <h2 className="font-serif text-lg sm:text-2xl font-semibold text-graphite group-hover:text-sage transition leading-snug">
+                  {box.title}
+                </h2>
+                <p className="text-[11px] sm:text-xs text-graphite-muted">
+                  {box.sub}
+                </p>
+              </div>
+              <div className="pt-3 sm:pt-4 flex items-center gap-1.5 text-xs font-semibold text-sage">
+                <span>Explorar</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. VITRINES DE PRODUTOS (2 COLUNAS NO CELULAR, 4 NO DESKTOP) */}
+      <ProductSection
+        tag="Seleção Oficial"
+        title="Novidades & Mais Desejados"
+        href="/categoria/todos"
+        items={featuredProducts}
+      />
+
+      <ProductSection
+        tag="K-Beauty Oficial"
+        title="Skincare Coreano"
+        href="/categoria/skincare-coreano"
+        items={skincareProducts}
+      />
+
+      <ProductSection
+        tag="K-Hair & J-Beauty"
+        title="Haircare"
+        href="/categoria/haircare"
+        items={haircareProducts}
+      />
+
+      <ProductSection
+        tag="Alta Perfumaria Oriental"
+        title="Perfumes Árabes"
+        href="/categoria/perfumes-arabes"
+        items={perfumesProducts}
+      />
+
+      <ProductSection
+        tag="Rotinas Completas"
+        title="Kits e Combos"
+        href="/categoria/kits-e-combos"
+        items={kitsProducts}
+      />
+
+      {/* Botão final para ver o catálogo inteiro */}
+      <div className="max-w-7xl mx-auto px-4 pt-2 pb-6 text-center">
+        <Link
+          href="/categoria/todos"
+          className="inline-flex items-center gap-2 bg-rose-soft hover:bg-taupe-light border border-taupe text-graphite font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full transition"
+        >
+          Ver catálogo completo ({DEMO_PRODUCTS.length} produtos)
+          <ArrowRight className="w-4 h-4 text-sage" />
+        </Link>
+      </div>
+
+      {/* 5. MANIFESTO DE CONFIANÇA & EXPERIÊNCIA */}
+      <section className="w-full bg-surface border-y border-taupe-light my-8">
+        <div className="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-clay">
+              Padrão Amei Beauty
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-graphite leading-tight">
+              Beleza internacional com rigor de procedência e curadoria clínica.
+            </h2>
+            <p className="text-sm sm:text-base text-graphite-muted leading-relaxed">
+              Cada fórmula disponível na Amei Beauty passa por seleção criteriosa junto a
+              fornecedores oficiais da Coreia do Sul, Japão e Oriente Médio. Garantimos
+              autenticidade integral, armazenamento controlado e envio imediato para sua
+              rotina de autocuidado.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {[
+                "Produtos lacrados e rastreáveis",
+                "Ativos de alta performance comprovada",
+                "Decants fracionados com higiene rigorosa",
+                "Suporte pós-compra especializado",
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2 text-xs sm:text-sm font-medium text-graphite"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div className="bg-rose-soft/70 border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-clay">
+                Consultoria Gratuita
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Monte sua rotina em 1 minuto
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Descubra os ativos ideais para sua pele, cabelo ou assinatura olfativa.
+              </p>
               <Link
                 href="/quiz"
-                className="bg-rose-soft text-graphite font-semibold text-xs sm:text-sm px-6 py-3 rounded-full"
+                className="inline-flex items-center gap-2 bg-sage hover:bg-sage-hover text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
               >
-                Fazer diagnóstico de rotina
+                <Sparkles className="w-4 h-4" /> Iniciar Diagnóstico
+              </Link>
+            </div>
+
+            <div className="bg-cream border border-taupe-light rounded-3xl p-7 space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+                Parceria Oficial
+              </span>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Programa de Afiliados Amei
+              </h3>
+              <p className="text-xs sm:text-sm text-graphite-muted">
+                Comissões recorrentes por 180 dias, bônus em 2 níveis e saque instantâneo via Pix.
+              </p>
+              <Link
+                href="/painel"
+                className="inline-flex items-center gap-2 bg-clay text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full transition"
+              >
+                Acessar Painel de Afiliada <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-        ) : (
-          <form
-            onSubmit={handleFinishOrder}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-          >
-            <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
-                    1
-                  </span>
-                  <h2 className="font-serif text-2xl font-semibold text-graphite">
-                    Dados Pessoais
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Nome Completo *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Como está no seu documento"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      E-mail para rastreamento *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="voce@exemplo.com"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      WhatsApp *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="(11) 99999-9999"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      CPF (obrigatório para Pix e Nota Fiscal) *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={cpf}
-                      onChange={(e) => setCpf(e.target.value)}
-                      placeholder="000.000.000-00"
-                      className="w-full sm:w-64 bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
-                    2
-                  </span>
-                  <h2 className="font-serif text-2xl font-semibold text-graphite">
-                    Endereço de Entrega
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-6 gap-4">
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      CEP *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={cep}
-                      onChange={(e) => setCep(e.target.value)}
-                      placeholder="00000-000"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-4 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Rua / Avenida *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={street}
-                      onChange={(e) => setStreet(e.target.value)}
-                      placeholder="Nome da rua"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Número *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={number}
-                      onChange={(e) => setNumber(e.target.value)}
-                      placeholder="123"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-4 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Complemento
-                    </label>
-                    <input
-                      type="text"
-                      value={complement}
-                      onChange={(e) => setComplement(e.target.value)}
-                      placeholder="Apto, bloco, casa..."
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-3 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Bairro *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={neighborhood}
-                      onChange={(e) => setNeighborhood(e.target.value)}
-                      placeholder="Seu bairro"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-3 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Cidade / UF *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={cityState}
-                      onChange={(e) => setCityState(e.target.value)}
-                      placeholder="Belo Horizonte / MG"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
-                    3
-                  </span>
-                  <h2 className="font-serif text-2xl font-semibold text-graphite">
-                    Pagamento
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("pix")}
-                    className={`p-4 rounded-2xl border-2 text-left transition flex items-center gap-3.5 ${
-                      paymentMethod === "pix"
-                        ? "border-sage bg-rose-soft/30"
-                        : "border-taupe-light hover:border-sage"
-                    }`}
-                  >
-                    <QrCode className="w-6 h-6 text-sage shrink-0" />
-                    <div>
-                      <p className="text-sm font-bold text-graphite">
-                        Pix Instantâneo
-                      </p>
-                      <p className="text-xs text-sage font-semibold">
-                        QR Code na hora + desconto à vista
-                      </p>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("card")}
-                    className={`p-4 rounded-2xl border-2 text-left transition flex items-center gap-3.5 ${
-                      paymentMethod === "card"
-                        ? "border-sage bg-rose-soft/30"
-                        : "border-taupe-light hover:border-sage"
-                    }`}
-                  >
-                    <CreditCard className="w-6 h-6 text-clay shrink-0" />
-                    <div>
-                      <p className="text-sm font-bold text-graphite">
-                        Cartão de Crédito
-                      </p>
-                      <p className="text-xs text-graphite-muted">
-                        Em até 3x sem juros
-                      </p>
-                    </div>
-                  </button>
-                </div>
-
-                {paymentMethod === "card" && (
-                  <div className="bg-cream border border-taupe-light rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-graphite">
-                      Parcelamento desejado:
-                    </span>
-                    <select
-                      value={installments}
-                      onChange={(e) => setInstallments(Number(e.target.value))}
-                      className="bg-white border border-taupe-light rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-graphite focus:outline-none focus:border-sage"
-                    >
-                      <option value={1}>
-                        1x de R$ {finalTotal.toFixed(2).replace(".", ",")} sem juros
-                      </option>
-                      <option value={2}>
-                        2x de R$ {(finalTotal / 2).toFixed(2).replace(".", ",")}{" "}
-                        sem juros
-                      </option>
-                      <option value={3}>
-                        3x de R$ {(finalTotal / 3).toFixed(2).replace(".", ",")}{" "}
-                        sem juros
-                      </option>
-                    </select>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <CheckoutSummary
-              cart={cart}
-              paymentMethod={paymentMethod}
-              installments={installments}
-              baseSubtotal={baseSubtotal}
-              freeShippingThreshold={freeShippingThreshold}
-              shippingCost={shippingCost}
-              discountAmount={discountAmount}
-              finalTotal={finalTotal}
-              couponInput={couponInput}
-              setCouponInput={setCouponInput}
-              onApplyCoupon={handleApplyCoupon}
-              appliedCoupon={appliedCoupon}
-              couponLabel={
-                appliedCoupon ? VALID_COUPONS[appliedCoupon]?.label : undefined
-              }
-              couponError={couponError}
-              affiliateRef={affiliateRef}
-              setAffiliateRef={setAffiliateRef}
-              updateQty={updateQty}
-              removeFromCart={removeFromCart}
-              submitting={submitting}
-              submitError={submitError}
-            />
-          </form>
-        )}
+        </div>
       </section>
     </SiteShell>
   );
