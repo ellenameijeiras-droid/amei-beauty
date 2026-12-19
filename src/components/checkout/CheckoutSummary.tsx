@@ -67,7 +67,7 @@ export function CheckoutSummary({
   submitError,
 }: CheckoutSummaryProps) {
   return (
-    <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
+    <div className="w-full space-y-6">
       <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
         <h2 className="font-serif text-2xl font-semibold text-graphite">
           Resumo do Pedido ({cart.length})
