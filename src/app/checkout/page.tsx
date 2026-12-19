@@ -27,13 +27,39 @@ type CouponConfig = {
   discountPercent?: number;
   discountFixed?: number;
   minOrder?: number;
+  maxDiscount?: number; // Teto máximo de desconto em R$
+  onlyFullPrice?: boolean; // Bloqueia se houver item em promoção
 };
 
 const VALID_COUPONS: Record<string, CouponConfig> = {
-  BEMVINDO: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
-  ROTINA10: { discountPercent: 10, label: "10% OFF — Diagnóstico de Rotina" },
-  AMEI10: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
-  VIP15: { discountPercent: 15, label: "15% OFF — Cliente VIP" },
+  BEMVINDO: {
+    discountPercent: 10,
+    minOrder: 199,
+    maxDiscount: 60,
+    onlyFullPrice: true,
+    label: "10% OFF — Primeira Compra (mín. R$ 199)",
+  },
+  ROTINA10: {
+    discountPercent: 10,
+    minOrder: 199,
+    maxDiscount: 60,
+    onlyFullPrice: true,
+    label: "10% OFF — Diagnóstico de Rotina (mín. R$ 199)",
+  },
+  AMEI10: {
+    discountPercent: 10,
+    minOrder: 199,
+    maxDiscount: 60,
+    onlyFullPrice: true,
+    label: "10% OFF — Primeira Compra (mín. R$ 199)",
+  },
+  VIP15: {
+    discountPercent: 15,
+    minOrder: 399,
+    maxDiscount: 90,
+    onlyFullPrice: true,
+    label: "15% OFF — Cliente VIP (mín. R$ 399)",
+  },
   AMEI30: {
     discountFixed: 30,
     minOrder: 299,
@@ -116,11 +142,18 @@ export default function CheckoutPage() {
     if (!appliedCoupon || !VALID_COUPONS[appliedCoupon]) return 0;
     const config = VALID_COUPONS[appliedCoupon];
     if (config.minOrder && baseSubtotal < config.minOrder) return 0;
-    if (config.discountFixed) return config.discountFixed;
-    if (config.discountPercent) {
-      return (baseSubtotal * config.discountPercent) / 100;
+
+    let rawDiscount = 0;
+    if (config.discountFixed) {
+      rawDiscount = config.discountFixed;
+    } else if (config.discountPercent) {
+      rawDiscount = (baseSubtotal * config.discountPercent) / 100;
     }
-    return 0;
+
+    if (config.maxDiscount) {
+      return Math.min(rawDiscount, config.maxDiscount);
+    }
+    return rawDiscount;
   }, [appliedCoupon, baseSubtotal]);
 
   const finalTotal = Math.max(0, baseSubtotal - discountAmount + shippingCost);
@@ -488,221 +521,4 @@ export default function CheckoutPage() {
                       required
                       value={neighborhood}
                       onChange={(e) => setNeighborhood(e.target.value)}
-                      placeholder="Seu bairro"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-
-                  <div className="sm:col-span-3 space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-graphite">
-                      Cidade / UF *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={cityState}
-                      onChange={(e) => setCityState(e.target.value)}
-                      placeholder="Belo Horizonte / MG"
-                      className="w-full bg-cream border border-taupe-light rounded-xl px-4 py-3 text-sm text-graphite focus:outline-none focus:border-sage"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center">
-                    3
-                  </span>
-                  <h2 className="font-serif text-2xl font-semibold text-graphite">
-                    Pagamento
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("pix")}
-                    className={`p-4 rounded-2xl border-2 text-left transition flex items-center gap-3.5 ${
-                      paymentMethod === "pix"
-                        ? "border-sage bg-rose-soft/30"
-                        : "border-taupe-light hover:border-sage"
-                    }`}
-                  >
-                    <QrCode className="w-6 h-6 text-sage shrink-0" />
-                    <div>
-                      <p className="text-sm font-bold text-graphite">
-                        Pix Instantâneo
-                      </p>
-                      <p className="text-xs text-sage font-semibold">
-                        QR Code na hora + desconto à vista
-                      </p>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("card")}
-                    className={`p-4 rounded-2xl border-2 text-left transition flex items-center gap-3.5 ${
-                      paymentMethod === "card"
-                        ? "border-sage bg-rose-soft/30"
-                        : "border-taupe-light hover:border-sage"
-                    }`}
-                  >
-                    <CreditCard className="w-6 h-6 text-clay shrink-0" />
-                    <div>
-                      <p className="text-sm font-bold text-graphite">
-                        Cartão de Crédito
-                      </p>
-                      <p className="text-xs text-graphite-muted">
-                        Em até 3x sem juros
-                      </p>
-                    </div>
-                  </button>
-                </div>
-
-                {paymentMethod === "card" && (
-                  <div className="bg-cream border border-taupe-light rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-graphite">
-                      Parcelamento desejado:
-                    </span>
-                    <select
-                      value={installments}
-                      onChange={(e) => setInstallments(Number(e.target.value))}
-                      className="bg-white border border-taupe-light rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-graphite focus:outline-none focus:border-sage"
-                    >
-                      <option value={1}>
-                        1x de R$ {finalTotal.toFixed(2).replace(".", ",")} sem juros
-                      </option>
-                      <option value={2}>
-                        2x de R$ {(finalTotal / 2).toFixed(2).replace(".", ",")}{" "}
-                        sem juros
-                      </option>
-                      <option value={3}>
-                        3x de R$ {(finalTotal / 3).toFixed(2).replace(".", ",")}{" "}
-                        sem juros
-                      </option>
-                    </select>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* COLUNA DIREITA: RESUMO DO PEDIDO PRIMEIRO + SUGESTÕES E CONTINUAR COMPRANDO LOGO ABAIXO */}
-            <div className="lg:col-span-5 space-y-4">
-              <CheckoutSummary
-                cart={cart}
-                paymentMethod={paymentMethod}
-                installments={installments}
-                baseSubtotal={baseSubtotal}
-                freeShippingThreshold={freeShippingThreshold}
-                shippingCost={shippingCost}
-                discountAmount={discountAmount}
-                finalTotal={finalTotal}
-                couponInput={couponInput}
-                setCouponInput={setCouponInput}
-                onApplyCoupon={handleApplyCoupon}
-                appliedCoupon={appliedCoupon}
-                couponLabel={
-                  appliedCoupon ? VALID_COUPONS[appliedCoupon]?.label : undefined
-                }
-                couponError={couponError}
-                affiliateRef={affiliateRef}
-                setAffiliateRef={setAffiliateRef}
-                updateQty={updateQty}
-                removeFromCart={removeFromCart}
-                submitting={submitting}
-                submitError={submitError}
-              />
-
-              <div className="bg-gradient-to-br from-[#FBF0EC] to-white border-2 border-clay/30 rounded-3xl p-5 shadow-sm space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-clay/15 text-clay flex items-center justify-center shrink-0 mt-0.5">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="text-sm font-bold text-graphite">
-                      {missingForFreeShipping > 0
-                        ? `Faltam R$ ${missingForFreeShipping
-                            .toFixed(2)
-                            .replace(".", ",")} para Frete Grátis!`
-                        : missingForAmei50 > 0
-                        ? `Faltam R$ ${missingForAmei50
-                            .toFixed(2)
-                            .replace(".", ",")} para R$ 50 OFF (AMEI50)`
-                        : "Aproveite para completar sua rotina"}
-                    </p>
-                    <p className="text-xs text-graphite-muted leading-snug">
-                      {missingForFreeShipping > 0
-                        ? "Adicione mais um item e libere entrega grátis + cupom AMEI30."
-                        : "Descubra mais skincare, haircare ou decants árabes antes de finalizar."}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Sugestão leve de produtos complementares */}
-                {suggestedProducts.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-taupe-light/70">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-clay">
-                      Combine com o seu pedido
-                    </p>
-                    <div className="space-y-2">
-                      {suggestedProducts.map((product) => (
-                        <div
-                          key={product.slug}
-                          className="flex items-center justify-between gap-2.5 bg-white/90 border border-taupe-light/80 rounded-2xl p-2"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <img
-                              src={product.imageUrl}
-                              alt={product.name}
-                              className="w-11 h-11 rounded-xl object-cover shrink-0 border border-taupe-light/50"
-                            />
-                            <div className="min-w-0">
-                              <p className="text-xs font-semibold text-graphite truncate">
-                                {product.name}
-                              </p>
-                              <p className="text-[11px] font-bold text-sage">
-                                R$ {product.pricePix.toFixed(2).replace(".", ",")} no Pix
-                              </p>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              addToCart({
-                                variantId: product.variants[0].id,
-                                productSlug: product.slug,
-                                productName: product.name,
-                                variantName: product.variants[0].name,
-                                pricePix: product.variants[0].pricePix,
-                                priceCard: product.variants[0].priceCard,
-                                imageUrl: product.imageUrl,
-                              })
-                            }
-                            className="shrink-0 inline-flex items-center gap-1 bg-rose-soft hover:bg-sage text-graphite hover:text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full transition cursor-pointer"
-                          >
-                            <Plus className="w-3 h-3" />
-                            <span>Adicionar</span>
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <Link
-                  href="/categoria/todos"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-sage text-sage hover:text-white border-2 border-sage font-bold text-xs sm:text-sm py-3 px-4 rounded-full shadow-xs transition-all duration-200"
-                >
-                  <PlusCircle className="w-4 h-4 shrink-0" />
-                  <span>Continuar comprando • Ver mais produtos</span>
-                </Link>
-              </div>
-            </div>
-          </form>
-        )}
-      </section>
-    </SiteShell>
-  );
-}
+                      placeholder
