@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, use, useMemo } from "react";
+import { useState, useEffect, use, useMemo, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   ShoppingBag,
   Heart,
@@ -9,6 +10,7 @@ import {
   SlidersHorizontal,
   ShieldCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { DEMO_PRODUCTS, Product } from "@/lib/catalog-data";
@@ -65,12 +67,80 @@ const CATEGORY_META: Record<
   },
 };
 
-export default function CategoryPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = use(params);
+// Remove acentos e deixa tudo minúsculo para comparar melhor
+function normalizeText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+// Mede a diferença entre duas palavras (aceita pequenos erros de digitação)
+function editDistance(a: string, b: string): number {
+  const matrix: number[][] = Array.from({ length: b.length + 1 }, (_, i) => [
+    i,
+  ]);
+  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      const cost = b[i - 1] === a[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,
+        matrix[i][j - 1] + 1,
+        matrix[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+// Verifica se um produto combina com o texto digitado (mesmo parcial ou com erro)
+function matchesSearch(product: Product, rawQuery: string): boolean {
+  const normalizedQuery = normalizeText(rawQuery);
+  if (!normalizedQuery) return true;
+
+  const extraText = [
+    product.name,
+    product.brand,
+    product.category,
+    product.badge || "",
+    // Campos opcionais caso existam no seu catalog-data.ts
+    (product as unknown as { description?: string }).description || "",
+    (product as unknown as { subtitle?: string }).subtitle || "",
+  ].join(" ");
+
+  const haystack = normalizeText(extraText);
+
+  // 1. Se a frase inteira estiver dentro do texto do produto
+  if (haystack.includes(normalizedQuery)) return true;
+
+  // 2. Separa o que a pessoa digitou em palavras
+  const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  const productWords = haystack.split(/[^a-z0-9]+/).filter(Boolean);
+
+  // Cada palavra digitada precisa bater (exata, parcial ou parecida)
+  return queryTokens.every((token) => {
+    if (haystack.includes(token)) return true;
+
+    // Para palavras muito curtas (até 3 letras), exige correspondência parcial
+    if (token.length <= 3) return false;
+
+    // Tolera até 1 erro em palavras de 4–5 letras e até 2 erros em palavras maiores
+    const maxDistance = token.length <= 5 ? 1 : 2;
+    return productWords.some((word) => {
+      if (Math.abs(word.length - token.length) > maxDistance) return false;
+      return editDistance(word, token) <= maxDistance;
+    });
+  });
+}
+
+function CategoryPageContent({ slug }: { slug: string }) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const searchQuery = (searchParams.get("q") || "").trim();
+
   const { addToCart, toggleWishlist, wishlist } = useStore();
 
   const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS);
@@ -90,10 +160,10 @@ export default function CategoryPage({
       .catch(console.error);
   }, []);
 
-  // Reseta o filtro de marca ao trocar de categoria
+  // Reseta o filtro de marca ao trocar de categoria ou de busca
   useEffect(() => {
     setSelectedBrand("TODAS");
-  }, [slug]);
+  }, [slug, searchQuery]);
 
   const meta = CATEGORY_META[slug] || {
     title: slug
@@ -105,13 +175,17 @@ export default function CategoryPage({
       "Curadoria internacional de beleza com autenticidade integral e envio rápido para todo o Brasil.",
   };
 
-  // Filtra produtos da categoria atual
+  // Filtra produtos pela categoria atual e pela busca (se houver)
   const categoryProducts = useMemo(() => {
-    if (!meta.filterCategory) return products;
-    return products.filter((p) => p.category === meta.filterCategory);
-  }, [products, meta.filterCategory]);
+    const byCategory = meta.filterCategory
+      ? products.filter((p) => p.category === meta.filterCategory)
+      : products;
 
-  // Lista única de marcas disponíveis nesta categoria
+    if (!searchQuery) return byCategory;
+    return byCategory.filter((p) => matchesSearch(p, searchQuery));
+  }, [products, meta.filterCategory, searchQuery]);
+
+  // Lista única de marcas disponíveis
   const availableBrands = useMemo(() => {
     const brands = Array.from(
       new Set(categoryProducts.map((p) => p.brand.toUpperCase()))
@@ -147,14 +221,26 @@ export default function CategoryPage({
 
           <div className="max-w-3xl space-y-2.5">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-clay">
-              <ShieldCheck className="w-3.5 h-3.5 text-sage" /> {meta.tag}
+              <ShieldCheck className="w-3.5 h-3.5 text-sage" />{" "}
+              {searchQuery ? "RESULTADOS DA BUSCA" : meta.tag}
             </span>
             <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-graphite leading-tight">
-              {meta.title}
+              {searchQuery ? `Busca por "${searchQuery}"` : meta.title}
             </h1>
             <p className="text-sm sm:text-base text-graphite-muted leading-relaxed">
-              {meta.description}
+              {searchQuery
+                ? "Mostrando produtos semelhantes por nome, marca ou categoria."
+                : meta.description}
             </p>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => router.push("/categoria/todos")}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-clay hover:text-graphite bg-rose-soft/70 px-3.5 py-1.5 rounded-full transition"
+              >
+                <X className="w-3.5 h-3.5" /> Limpar busca
+              </button>
+            )}
           </div>
 
           {/* Navegação Rápida entre Categorias */}
@@ -178,7 +264,7 @@ export default function CategoryPage({
                 key: "kits-e-combos",
               },
             ].map((tab) => {
-              const active = slug === tab.key;
+              const active = slug === tab.key && !searchQuery;
               return (
                 <Link
                   key={tab.key}
@@ -224,7 +310,9 @@ export default function CategoryPage({
           {/* Contador + Ordenação */}
           <div className="flex items-center justify-between md:justify-end gap-4">
             <span className="text-xs text-graphite-muted">
-              <strong className="text-graphite">{displayedProducts.length}</strong>{" "}
+              <strong className="text-graphite">
+                {displayedProducts.length}
+              </strong>{" "}
               {displayedProducts.length === 1 ? "produto" : "produtos"}
             </span>
 
@@ -250,11 +338,14 @@ export default function CategoryPage({
           <div className="bg-surface border border-taupe-light rounded-3xl p-12 text-center space-y-4">
             <Sparkles className="w-8 h-8 text-clay mx-auto" />
             <h2 className="font-serif text-2xl font-semibold text-graphite">
-              Novos itens chegando em breve nesta curadoria
+              {searchQuery
+                ? `Não encontramos nada parecido com "${searchQuery}"`
+                : "Novos itens chegando em breve nesta curadoria"}
             </h2>
             <p className="text-sm text-graphite-muted max-w-md mx-auto">
-              Ainda não há produtos cadastrados com este filtro específico.
-              Explore todo o catálogo ou faça o diagnóstico de rotina.
+              {searchQuery
+                ? "Tente buscar por uma palavra mais curta, pela marca ou explore o catálogo completo."
+                : "Ainda não há produtos cadastrados com este filtro específico. Explore todo o catálogo ou faça o diagnóstico de rotina."}
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
@@ -377,5 +468,27 @@ export default function CategoryPage({
         )}
       </section>
     </SiteShell>
+  );
+}
+
+export default function CategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = use(params);
+
+  return (
+    <Suspense
+      fallback={
+        <SiteShell>
+          <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-graphite-muted">
+            Carregando produtos...
+          </div>
+        </SiteShell>
+      }
+    >
+      <CategoryPageContent slug={slug} />
+    </Suspense>
   );
 }
