@@ -18,10 +18,33 @@ import { useStore } from "@/context/StoreContext";
 import { getSavedAffiliateRef } from "@/components/AffiliateTracker";
 import { CheckoutSummary } from "@/components/checkout/CheckoutSummary";
 
-const VALID_COUPONS: Record<string, { discountPercent: number; label: string }> = {
+type CouponConfig = {
+  label: string;
+  discountPercent?: number;
+  discountFixed?: number;
+  minOrder?: number;
+};
+
+const VALID_COUPONS: Record<string, CouponConfig> = {
+  BEMVINDO: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
   ROTINA10: { discountPercent: 10, label: "10% OFF — Diagnóstico de Rotina" },
   AMEI10: { discountPercent: 10, label: "10% OFF — Primeira Compra" },
   VIP15: { discountPercent: 15, label: "15% OFF — Cliente VIP" },
+  AMEI30: {
+    discountFixed: 30,
+    minOrder: 299,
+    label: "R$ 30,00 OFF — Cupom Progressivo",
+  },
+  AMEI50: {
+    discountFixed: 50,
+    minOrder: 499,
+    label: "R$ 50,00 OFF — Cupom Progressivo",
+  },
+  AMEI100: {
+    discountFixed: 100,
+    minOrder: 999,
+    label: "R$ 100,00 OFF — Cupom Progressivo",
+  },
 };
 
 export default function CheckoutPage() {
@@ -78,7 +101,13 @@ export default function CheckoutPage() {
 
   const discountAmount = useMemo(() => {
     if (!appliedCoupon || !VALID_COUPONS[appliedCoupon]) return 0;
-    return (baseSubtotal * VALID_COUPONS[appliedCoupon].discountPercent) / 100;
+    const config = VALID_COUPONS[appliedCoupon];
+    if (config.minOrder && baseSubtotal < config.minOrder) return 0;
+    if (config.discountFixed) return config.discountFixed;
+    if (config.discountPercent) {
+      return (baseSubtotal * config.discountPercent) / 100;
+    }
+    return 0;
   }, [appliedCoupon, baseSubtotal]);
 
   const finalTotal = Math.max(0, baseSubtotal - discountAmount + shippingCost);
@@ -86,12 +115,26 @@ export default function CheckoutPage() {
   const handleApplyCoupon = () => {
     const code = couponInput.trim().toUpperCase();
     if (!code) return;
-    if (VALID_COUPONS[code]) {
-      setAppliedCoupon(code);
-      setCouponError("");
-    } else {
-      setCouponError("Cupom inválido ou expirado. Tente ROTINA10.");
+    const config = VALID_COUPONS[code];
+
+    if (!config) {
+      setAppliedCoupon(null);
+      setCouponError("Cupom inválido ou expirado. Tente BEMVINDO ou ROTINA10.");
+      return;
     }
+
+    if (config.minOrder && baseSubtotal < config.minOrder) {
+      setAppliedCoupon(null);
+      setCouponError(
+        `O cupom ${code} é válido para compras acima de R$ ${config.minOrder
+          .toFixed(2)
+          .replace(".", ",")}.`
+      );
+      return;
+    }
+
+    setAppliedCoupon(code);
+    setCouponError("");
   };
 
   const handleFinishOrder = async (e: React.FormEvent) => {
