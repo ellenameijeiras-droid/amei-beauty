@@ -1,67 +1,62 @@
-14:58:46.271 Running build in Washington, D.C., USA (East) – iad1
-14:58:46.272 Build machine configuration: 2 cores, 8 GB
-14:58:46.312 Cloning github.com/ellenameijeiras-droid/amei-beauty (Branch: main, Commit: 9b13b27)
-14:58:47.194 Cloning completed: 882.000ms
-14:58:47.277 Restored build cache from previous deployment (ErtZpMQNhjRex6ei7jfdv2AE7LxD)
-14:58:48.036 Running "vercel build"
-14:58:48.046 Vercel CLI 69.4.0
-14:58:48.420 Installing dependencies...
-14:58:49.027 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-14:58:53.840 
-14:58:53.840 up to date in 5s
-14:58:53.841 
-14:58:53.841 46 packages are looking for funding
-14:58:53.841   run `npm fund` for details
-14:58:53.842 npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:
-14:58:53.842 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
-14:58:53.842 npm warn install-scripts   prisma@6.19.3 (preinstall: node scripts/preinstall-entry.js)
-14:58:53.842 npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
-14:58:53.842 npm warn install-scripts   @prisma/client@6.19.3 (postinstall: node scripts/postinstall.js)
-14:58:53.843 npm warn install-scripts   @prisma/engines@6.19.3 (postinstall: node scripts/postinstall.js)
-14:58:53.843 npm warn install-scripts
-14:58:53.843 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
-14:58:53.881 Detected Next.js version: 15.5.29
-14:58:53.888 Running "npm run build"
-14:58:53.996 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-14:58:54.012 
-14:58:54.012 > amei-beauty@1.0.5 build
-14:58:54.012 > prisma generate && next build
-14:58:54.012 
-14:58:55.185 Prisma schema loaded from prisma/schema.prisma
-14:58:55.653 
-14:58:55.654 ✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 293ms
-14:58:55.654 
-14:58:55.654 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
-14:58:55.654 
-14:58:55.654 Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
-14:58:55.654 
-14:58:57.012    ▲ Next.js 15.5.29
-14:58:57.012 
-14:58:57.043    Creating an optimized production build ...
-14:58:59.383 Failed to compile.
-14:58:59.383 
-14:58:59.383 ./src/app/checkout/page.tsx
-14:58:59.383 Error:   x Unterminated string constant
-14:58:59.383      ,-[/vercel/build/src/app/checkout/page.tsx:683:1]
-14:58:59.383  680 |                                 imageUrl: product.imageUrl,
-14:58:59.383  681 |                               })
-14:58:59.383  682 |                             }
-14:58:59.383  683 |                             className="shrink-0 inline-flex items-center gap-1 bg-rose-soft hover:bg-sage text-graphite hover:text-white text-[11px] font-bold
-14:58:59.383      :                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-14:58:59.384      `----
-14:58:59.384   x Unexpected eof
-14:58:59.384      ,-[/vercel/build/src/app/checkout/page.tsx:683:160]
-14:58:59.384  681 |                               })
-14:58:59.384  682 |                             }
-14:58:59.384  683 |                             className="shrink-0 inline-flex items-center gap-1 bg-rose-soft hover:bg-sage text-graphite hover:text-white text-[11px] font-bold
-14:58:59.384      `----
-14:58:59.384 
-14:58:59.384 Caused by:
-14:58:59.384     Syntax Error
-14:58:59.384 
-14:58:59.384 Import trace for requested module:
-14:58:59.384 ./src/app/checkout/page.tsx
-14:58:59.384 
-14:58:59.393 
-14:58:59.395 > Build failed because of webpack errors
-14:58:59.423 Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
+15:02:52.631 Running build in Las Vegas, USA (West) – las1
+15:02:52.632 Build machine configuration: 2 cores, 8 GB
+15:02:52.684 Cloning github.com/ellenameijeiras-droid/amei-beauty (Branch: main, Commit: 40cfb60)
+15:02:54.115 Cloning completed: 1.430s
+15:02:54.448 Restored build cache from previous deployment (FYe4r8ZG3YppmwUeqr2XuvEBnSJx)
+15:02:55.032 Running "vercel build"
+15:02:55.039 Vercel CLI 69.4.0
+15:02:55.318 Installing dependencies...
+15:02:55.874 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+15:03:01.267 
+15:03:01.268 up to date in 6s
+15:03:01.268 
+15:03:01.268 46 packages are looking for funding
+15:03:01.268   run `npm fund` for details
+15:03:01.269 npm warn install-scripts 5 packages have install scripts not yet covered by allowScripts:
+15:03:01.269 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+15:03:01.269 npm warn install-scripts   prisma@6.19.3 (preinstall: node scripts/preinstall-entry.js)
+15:03:01.269 npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
+15:03:01.269 npm warn install-scripts   @prisma/client@6.19.3 (postinstall: node scripts/postinstall.js)
+15:03:01.270 npm warn install-scripts   @prisma/engines@6.19.3 (postinstall: node scripts/postinstall.js)
+15:03:01.270 npm warn install-scripts
+15:03:01.270 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+15:03:01.299 Detected Next.js version: 15.5.29
+15:03:01.305 Running "npm run build"
+15:03:01.394 npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+15:03:01.412 
+15:03:01.413 > amei-beauty@1.0.5 build
+15:03:01.413 > prisma generate && next build
+15:03:01.413 
+15:03:02.361 Prisma schema loaded from prisma/schema.prisma
+15:03:02.749 
+15:03:02.749 ✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 194ms
+15:03:02.749 
+15:03:02.749 Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+15:03:02.749 
+15:03:02.750 Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+15:03:02.750 
+15:03:03.978    ▲ Next.js 15.5.29
+15:03:03.978 
+15:03:04.013    Creating an optimized production build ...
+15:03:06.334 Failed to compile.
+15:03:06.334 
+15:03:06.334 ./src/app/checkout/page.tsx
+15:03:06.334 Error:   x Expected ';', '}' or <eof>
+15:03:06.334    ,-[/vercel/build/src/app/checkout/page.tsx:1:1]
+15:03:06.334  1 | 14:58:46.271 Running build in Washington, D.C., USA (East) – iad1
+15:03:06.334    : ^|^
+15:03:06.334    :  `-- This is the expression part of an expression statement
+15:03:06.334  2 | 14:58:46.272 Build machine configuration: 2 cores, 8 GB
+15:03:06.334  3 | 14:58:46.312 Cloning github.com/ellenameijeiras-droid/amei-beauty (Branch: main, Commit: 9b13b27)
+15:03:06.334  4 | 14:58:47.194 Cloning completed: 882.000ms
+15:03:06.334    `----
+15:03:06.334 
+15:03:06.335 Caused by:
+15:03:06.336     Syntax Error
+15:03:06.336 
+15:03:06.336 Import trace for requested module:
+15:03:06.336 ./src/app/checkout/page.tsx
+15:03:06.336 
+15:03:06.338 
+15:03:06.338 > Build failed because of webpack errors
+15:03:06.368 Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
