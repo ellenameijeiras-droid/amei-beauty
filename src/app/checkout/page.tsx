@@ -12,6 +12,8 @@ import {
   Check,
   ShoppingBag,
   ExternalLink,
+  Sparkles,
+  PlusCircle,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { useStore } from "@/context/StoreContext";
@@ -93,6 +95,9 @@ export default function CheckoutPage() {
 
   const baseSubtotal = paymentMethod === "pix" ? subtotalPix : subtotalCard;
   const freeShippingThreshold = 299;
+
+  const missingForFreeShipping = Math.max(0, freeShippingThreshold - baseSubtotal);
+  const missingForAmei50 = Math.max(0, 499 - baseSubtotal);
 
   const shippingCost = useMemo(() => {
     if (baseSubtotal === 0 || baseSubtotal >= freeShippingThreshold) return 0;
@@ -286,23 +291,24 @@ export default function CheckoutPage() {
 
   return (
     <SiteShell>
+      {/* Topo limpo com selo de segurança */}
       <section className="w-full bg-cream border-b border-taupe-light">
-        <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-graphite-muted hover:text-sage transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-graphite hover:text-sage transition"
           >
-            <ArrowLeft className="w-4 h-4" /> Voltar e continuar comprando
+            <ArrowLeft className="w-4 h-4" /> Voltar para a loja
           </Link>
 
           <div className="flex items-center gap-2 text-xs font-semibold text-graphite">
-            <Lock className="w-4 h-4 text-sage" />
+            <Lock className="w-4 h-4 text-sage shrink-0" />
             <span>Ambiente 100% Criptografado • Compra Segura Amei Beauty</span>
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-10">
+      <section className="max-w-7xl mx-auto px-4 py-8 sm:py-10">
         {cart.length === 0 ? (
           <div className="max-w-xl mx-auto bg-white border border-taupe-light rounded-3xl p-12 text-center space-y-5">
             <ShoppingBag className="w-10 h-10 text-clay mx-auto" />
@@ -574,30 +580,67 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <CheckoutSummary
-              cart={cart}
-              paymentMethod={paymentMethod}
-              installments={installments}
-              baseSubtotal={baseSubtotal}
-              freeShippingThreshold={freeShippingThreshold}
-              shippingCost={shippingCost}
-              discountAmount={discountAmount}
-              finalTotal={finalTotal}
-              couponInput={couponInput}
-              setCouponInput={setCouponInput}
-              onApplyCoupon={handleApplyCoupon}
-              appliedCoupon={appliedCoupon}
-              couponLabel={
-                appliedCoupon ? VALID_COUPONS[appliedCoupon]?.label : undefined
-              }
-              couponError={couponError}
-              affiliateRef={affiliateRef}
-              setAffiliateRef={setAffiliateRef}
-              updateQty={updateQty}
-              removeFromCart={removeFromCart}
-              submitting={submitting}
-              submitError={submitError}
-            />
+            {/* COLUNA DIREITA: CARD ATRATIVO "CONTINUAR COMPRANDO" + RESUMO DO PEDIDO */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="bg-gradient-to-br from-[#FBF0EC] to-white border-2 border-clay/30 rounded-3xl p-5 shadow-sm space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-clay/15 text-clay flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-sm font-bold text-graphite">
+                      {missingForFreeShipping > 0
+                        ? `Faltam R$ ${missingForFreeShipping
+                            .toFixed(2)
+                            .replace(".", ",")} para Frete Grátis!`
+                        : missingForAmei50 > 0
+                        ? `Faltam R$ ${missingForAmei50
+                            .toFixed(2)
+                            .replace(".", ",")} para R$ 50 OFF (AMEI50)`
+                        : "Aproveite para completar sua rotina"}
+                    </p>
+                    <p className="text-xs text-graphite-muted leading-snug">
+                      {missingForFreeShipping > 0
+                        ? "Adicione mais um item e libere entrega grátis + cupom AMEI30."
+                        : "Descubra mais skincare, haircare ou decants árabes antes de finalizar."}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  href="/categoria/todos"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-sage text-sage hover:text-white border-2 border-sage font-bold text-xs sm:text-sm py-3 px-4 rounded-full shadow-xs transition-all duration-200"
+                >
+                  <PlusCircle className="w-4 h-4 shrink-0" />
+                  <span>Continuar comprando • Ver mais produtos</span>
+                </Link>
+              </div>
+
+              <CheckoutSummary
+                cart={cart}
+                paymentMethod={paymentMethod}
+                installments={installments}
+                baseSubtotal={baseSubtotal}
+                freeShippingThreshold={freeShippingThreshold}
+                shippingCost={shippingCost}
+                discountAmount={discountAmount}
+                finalTotal={finalTotal}
+                couponInput={couponInput}
+                setCouponInput={setCouponInput}
+                onApplyCoupon={handleApplyCoupon}
+                appliedCoupon={appliedCoupon}
+                couponLabel={
+                  appliedCoupon ? VALID_COUPONS[appliedCoupon]?.label : undefined
+                }
+                couponError={couponError}
+                affiliateRef={affiliateRef}
+                setAffiliateRef={setAffiliateRef}
+                updateQty={updateQty}
+                removeFromCart={removeFromCart}
+                submitting={submitting}
+                submitError={submitError}
+              />
+            </div>
           </form>
         )}
       </section>
