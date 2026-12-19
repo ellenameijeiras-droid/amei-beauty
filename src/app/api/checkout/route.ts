@@ -30,9 +30,28 @@ interface CheckoutPayload {
   paymentMethod: "pix" | "card";
   coupon?: string | null;
   affiliateRef?: string;
-  totalAmount: number;
+  totalAmount?: number;
   installments?: number;
 }
+
+type CouponConfig = {
+  discountPercent?: number;
+  discountFixed?: number;
+  minOrder?: number;
+  maxDiscount?: number;
+};
+
+const VALID_COUPONS: Record<string, CouponConfig> = {
+  BEMVINDO: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
+  ROTINA10: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
+  AMEI10: { discountPercent: 10, minOrder: 199, maxDiscount: 60 },
+  VIP15: { discountPercent: 15, minOrder: 399, maxDiscount: 90 },
+  AMEI30: { discountFixed: 30, minOrder: 299 },
+  AMEI50: { discountFixed: 50, minOrder: 499 },
+  AMEI100: { discountFixed: 100, minOrder: 999 },
+};
+
+const FREE_SHIPPING_THRESHOLD = 299;
 
 export async function POST(req: Request) {
   try {
@@ -46,14 +65,88 @@ export async function POST(req: Request) {
       );
     }
 
+    // 1. Recalcula subtotal no servidor e valida quantidades/valores básicos
+    let serverSubtotal = 0;
+    for (const item of body.items) {
+      const qty = Math.max(0, Math.floor(Number(item.quantity) || 0));
+      const unitPrice = Number(
+        body.paymentMethod === "pix" ? item.pricePix : item.priceCard
+      );
+
+      if (qty <= 0 || !Number.isFinite(unitPrice) || unitPrice <= 0) {
+        return NextResponse.json(
+          { error: "Item inválido no carrinho." },
+          { status: 400 }
+        );
+      }
+
+      serverSubtotal += unitPrice * qty;
+    }
+
+    // 2. Valida cupom no servidor (valor mínimo + teto máximo)
+    let appliedCoupon: string | null = null;
+    let serverDiscount = 0;
+
+    if (body.coupon) {
+      const code = body.coupon.trim().toUpperCase();
+      const config = VALID_COUPONS[code];
+
+      if (!config) {
+        return NextResponse.json(
+          { error: "Cupom inválido ou expirado." },
+          { status: 400 }
+        );
+      }
+
+      if (config.minOrder && serverSubtotal < config.minOrder) {
+        return NextResponse.json(
+          {
+            error: `O cupom ${code} exige pedido mínimo de R$ ${config.minOrder
+              .toFixed(2)
+              .replace(".", ",")}.`,
+          },
+          { status: 400 }
+        );
+      }
+
+      appliedCoupon = code;
+      if (config.discountFixed) {
+        serverDiscount = config.discountFixed;
+      } else if (config.discountPercent) {
+        serverDiscount = (serverSubtotal * config.discountPercent) / 100;
+      }
+
+      if (config.maxDiscount) {
+        serverDiscount = Math.min(serverDiscount, config.maxDiscount);
+      }
+    }
+
+    // 3. Recalcula frete e total final no servidor (ignora totalAmount do cliente)
+    const cleanCep = (body.shipping?.cep || "").replace(/\D/g, "");
+    const serverShippingCost =
+      serverSubtotal >= FREE_SHIPPING_THRESHOLD
+        ? 0
+        : cleanCep.length === 8
+        ? 18.9
+        : 22.9;
+
+    const serverTotal = Math.max(
+      0,
+      Number((serverSubtotal - serverDiscount + serverShippingCost).toFixed(2))
+    );
+
+    const safeInstallments = Math.min(
+      3,
+      Math.max(1, Number(body.installments) || 3)
+    );
+
     const orderNumber = `AB-${Date.now().toString().slice(-6)}`;
-    const cleanCpf = body.customer.cpf.replace(/\D/g, "");
-    const nameParts = body.customer.fullName.trim().split(" ");
+    const cleanCpf = (body.customer?.cpf || "").replace(/\D/g, "");
+    const nameParts = (body.customer?.fullName || "").trim().split(" ");
     const firstName = nameParts[0] || "Cliente";
     const lastName = nameParts.slice(1).join(" ") || "Amei Beauty";
 
-    // Se a chave do Mercado Pago ainda não estiver configurada na Vercel,
-    // retorna um retorno estruturado de homologação para não travar os testes.
+    // Fallback de homologação caso MERCADOPAGO_ACCESS_TOKEN não esteja na Vercel
     if (!accessToken) {
       return NextResponse.json({
         success: true,
@@ -61,6 +154,9 @@ export async function POST(req: Request) {
         orderCode: `#${orderNumber}`,
         status: "pending",
         affiliateRef: body.affiliateRef || null,
+        totalAmount: serverTotal,
+        discountAmount: Number(serverDiscount.toFixed(2)),
+        shippingCost: serverShippingCost,
         pix:
           body.paymentMethod === "pix"
             ? {
@@ -84,14 +180,16 @@ export async function POST(req: Request) {
           "X-Idempotency-Key": `${orderNumber}-${Date.now()}`,
         },
         body: JSON.stringify({
-          transaction_amount: Number(body.totalAmount.toFixed(2)),
+          transaction_amount: serverTotal,
           description: `Pedido #${orderNumber} - Amei Beauty`,
           payment_method_id: "pix",
           external_reference: orderNumber,
           metadata: {
             affiliate_ref: body.affiliateRef || "",
-            coupon: body.coupon || "",
-            shipping_cep: body.shipping.cep,
+            coupon: appliedCoupon || "",
+            discount_amount: Number(serverDiscount.toFixed(2)),
+            shipping_cost: serverShippingCost,
+            shipping_cep: cleanCep,
           },
           payer: {
             email: body.customer.email,
@@ -137,7 +235,7 @@ export async function POST(req: Request) {
       });
     }
 
-    // Fluxo Cartão de Crédito (gera preferência segura de checkout pro/transparente)
+    // Fluxo Cartão de Crédito
     const prefResponse = await fetch(
       "https://api.mercadopago.com/checkout/preferences",
       {
@@ -153,7 +251,7 @@ export async function POST(req: Request) {
               title: `Pedido #${orderNumber} - Amei Beauty`,
               quantity: 1,
               currency_id: "BRL",
-              unit_price: Number(body.totalAmount.toFixed(2)),
+              unit_price: serverTotal,
             },
           ],
           payer: {
@@ -162,11 +260,13 @@ export async function POST(req: Request) {
             email: body.customer.email,
           },
           payment_methods: {
-            installments: body.installments || 3,
+            installments: safeInstallments,
           },
           metadata: {
             affiliate_ref: body.affiliateRef || "",
-            coupon: body.coupon || "",
+            coupon: appliedCoupon || "",
+            discount_amount: Number(serverDiscount.toFixed(2)),
+            shipping_cost: serverShippingCost,
           },
         }),
       }
