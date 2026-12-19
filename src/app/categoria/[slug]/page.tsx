@@ -543,7 +543,7 @@ function CategoryPageContent({ slug }: { slug: string }) {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-10">
                 {displayedProducts.map((product, index) => {
                   const liked = wishlist.includes(product.slug);
                   const secondImage =
@@ -553,7 +553,7 @@ function CategoryPageContent({ slug }: { slug: string }) {
                   return (
                     <div
                       key={`${product.slug}-${index}`}
-                      className="group flex flex-col justify-between bg-surface rounded-2xl border border-taupe-light/80 overflow-hidden hover:shadow-xl hover:border-taupe transition-all duration-300"
+                      className="group flex flex-col justify-between bg-surface rounded-xl sm:rounded-2xl border border-taupe-light/80 overflow-hidden hover:shadow-xl hover:border-taupe transition-all duration-300"
                     >
                       <div>
                         <div className="relative aspect-[4/5] w-full bg-white overflow-hidden">
@@ -582,43 +582,43 @@ function CategoryPageContent({ slug }: { slug: string }) {
                           <button
                             onClick={() => toggleWishlist(product.slug)}
                             aria-label="Favoritar"
-                            className="absolute top-3 right-3 p-2.5 bg-white/90 backdrop-blur-md hover:bg-white rounded-full shadow-xs transition z-10"
+                            className="absolute top-2 right-2 sm:top-3 sm:right-3 p-1.5 sm:p-2.5 bg-white/90 backdrop-blur-md hover:bg-white rounded-full shadow-xs transition z-10"
                           >
                             <Heart
-                              className={`w-4 h-4 ${
+                              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
                                 liked ? "fill-clay text-clay" : "text-graphite"
                               }`}
                             />
                           </button>
 
                           {product.badge && (
-                            <span className="absolute top-3 left-3 bg-graphite/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full z-10">
+                            <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-graphite/85 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-3 sm:py-1 rounded-full z-10 max-w-[70%] truncate">
                               {product.badge}
                             </span>
                           )}
                         </div>
 
-                        <div className="p-5 pb-3 space-y-1.5">
-                          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-clay">
+                        <div className="p-3 pb-2 sm:p-5 sm:pb-3 space-y-1 sm:space-y-1.5">
+                          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-clay truncate">
                             {product.brand}
                           </p>
                           <Link href={`/produto/${product.slug}`}>
-                            <h3 className="font-serif font-semibold text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
+                            <h3 className="font-serif font-semibold text-sm sm:text-lg text-graphite group-hover:text-sage transition line-clamp-2 leading-snug">
                               {product.name}
                             </h3>
                           </Link>
                         </div>
                       </div>
 
-                      <div className="px-5 pb-5 pt-2 space-y-3.5">
+                      <div className="px-3 pb-3 pt-1 sm:px-5 sm:pb-5 sm:pt-2 space-y-2.5 sm:space-y-3.5">
                         <div>
-                          <p className="text-xl font-bold text-sage">
+                          <p className="text-base sm:text-xl font-bold text-sage leading-tight">
                             R$ {product.pricePix.toFixed(2).replace(".", ",")}{" "}
-                            <span className="text-xs font-normal text-graphite-muted">
+                            <span className="text-[10px] sm:text-xs font-normal text-graphite-muted">
                               no Pix
                             </span>
                           </p>
-                          <p className="text-xs text-graphite-muted">
+                          <p className="text-[10px] sm:text-xs text-graphite-muted">
                             ou R$ {product.priceCard.toFixed(2).replace(".", ",")} no
                             cartão
                           </p>
@@ -636,9 +636,11 @@ function CategoryPageContent({ slug }: { slug: string }) {
                               imageUrl: product.imageUrl,
                             })
                           }
-                          className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-3 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+                          className="w-full bg-sage hover:bg-sage-hover text-white font-semibold py-2 sm:py-3 rounded-full text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition"
                         >
-                          <ShoppingBag className="w-4 h-4" /> Adicionar à sacola
+                          <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                          <span className="sm:hidden">Adicionar</span>
+                          <span className="hidden sm:inline">Adicionar à sacola</span>
                         </button>
                       </div>
                     </div>
