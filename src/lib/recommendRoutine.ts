@@ -239,9 +239,10 @@ const STEP_LABELS: Record<string, string> = {
 };
 
 // ---------------------------------------------------------------------------
-// 3. Base científica para o "Por que indicamos"
+// 3. Base científica ampliada para o "Por que indicamos"
 // ---------------------------------------------------------------------------
 const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
+  // Clareamento / Manchas / Antioxidantes
   niacinamida: {
     label: "Niacinamida (Vitamina B3)",
     mechanism:
@@ -267,6 +268,18 @@ const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
     mechanism:
       "possui ação anti-inflamatória, normaliza a queratinização dos poros e reduz a hiperatividade dos melanócitos — ótimo para peles com acne e vermelhidão",
   },
+  glutationa: {
+    label: "Glutationa",
+    mechanism:
+      "tripeptídeo antioxidante que atua na via da melanogênese favorecendo a síntese de feomelanina (mais clara) e combatendo o estresse oxidativo",
+  },
+  acido_kojico: {
+    label: "Ácido Kójico",
+    mechanism:
+      "quela o cobre necessário para a ação da enzima tirosinase, auxiliando na redução da produção de melanina em áreas escurecidas",
+  },
+
+  // Anti-idade / Firmeza / Renovação
   retinal: {
     label: "Retinaldeído (Retinal)",
     mechanism:
@@ -276,6 +289,16 @@ const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
     label: "Retinol",
     mechanism:
       "acelera a renovação epidérmica e estimula a síntese de colágeno dérmico, suavizando linhas finas e textura irregular com uso contínuo",
+  },
+  bakuchiol: {
+    label: "Bakuchiol",
+    mechanism:
+      "ativo vegetal com sinalização semelhante ao retinoide para firmeza e renovação, porém com alta tolerabilidade para peles sensíveis",
+  },
+  nad: {
+    label: "NAD+",
+    mechanism:
+      "coenzima envolvida no metabolismo energético celular e nos mecanismos de reparo e proteção contra o estresse oxidativo",
   },
   peptideos: {
     label: "Peptídeos",
@@ -292,6 +315,18 @@ const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
     mechanism:
       "fração de DNA purificado usada para apoiar a reparação tecidual, elasticidade e recuperação da barreira em peles sensibilizadas ou maduras",
   },
+  exossoma: {
+    label: "Exossomas / Microespículas",
+    mechanism:
+      "vesículas/estruturas de alta tecnologia que auxiliam na sinalização de reparo cutâneo e otimizam a permeação dos ativos da fórmula",
+  },
+  ginseng: {
+    label: "Ginseng",
+    mechanism:
+      "rico em ginsenosídeos antioxidantes que ajudam a estimular a microcirculação cutânea e apoiar a elasticidade e vitalidade da pele",
+  },
+
+  // Esfoliação / Poros / Acne
   bha: {
     label: "Ácido Salicílico (BHA)",
     mechanism:
@@ -307,6 +342,18 @@ const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
     mechanism:
       "derivado lipossolúvel de esfoliação mais lenta e superficial que o BHA, ideal para desobstruir poros com menor risco de irritação",
   },
+  pha: {
+    label: "PHA (Gluconolactona)",
+    mechanism:
+      "esfoliante químico de molécula maior e ação gradual, que suaviza a textura retendo água e respeitando a barreira sensível",
+  },
+  tea_tree: {
+    label: "Tea Tree (Melaleuca)",
+    mechanism:
+      "possui ação antimicrobiana e seborreguladora natural, ajudando a controlar lesões de acne e oleosidade excessiva",
+  },
+
+  // Barreira / Calmantes / Hidratação
   ceramidas: {
     label: "Ceramidas",
     mechanism:
@@ -322,37 +369,125 @@ const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
     mechanism:
       "concentram compostos calmantes e antioxidantes que ajudam a reduzir mediadores inflamatórios, vermelhidão e sensibilidade",
   },
+  cha_verde: {
+    label: "Chá Verde (Camellia Sinensis)",
+    mechanism:
+      "rico em polifenóis (EGCG) com ação antioxidante, calmante e coadjuvante no controle do sebo e da vermelhidão",
+  },
+  mugwort: {
+    label: "Artemísia (Mugwort)",
+    mechanism:
+      "extrato botânico com ação anti-inflamatória e calmante, indicado para aliviar reatividade e desequilíbrio da barreira",
+  },
+  propolis: {
+    label: "Própolis",
+    mechanism:
+      "rico em flavonoides com ação antioxidante, calmante e protetora, auxiliando na recuperação de peles sensibilizadas ou com acne",
+  },
+  mucina_caracol: {
+    label: "Mucina de Caracol",
+    mechanism:
+      "contém alantoína, ácido glicólico natural e peptídeos que auxiliam na regeneração da barreira e na hidratação profunda",
+  },
   acido_hialuronico: {
     label: "Ácido Hialurônico",
     mechanism:
       "molécula higroscópica que retém grande volume de água na epiderme, restaurando turgor e hidratação sem ocluir os poros",
+  },
+  beta_glucana: {
+    label: "Beta-Glucana",
+    mechanism:
+      "polissacarídeo umectante e calmante que ajuda a reter hidratação e reforçar a resistência da barreira cutânea",
+  },
+  esqualano: {
+    label: "Esqualano",
+    mechanism:
+      "emoliente biomimético leve que imita os lipídios naturais da pele, selando a hidratação sem obstruir os poros",
+  },
+  fermentados: {
+    label: "Fermentados (Bifida / Galactomyces)",
+    mechanism:
+      "filtrados probióticos que equilibram o microbioma cutâneo, reforçam a barreira e melhoram luminosidade e textura",
+  },
+  seiva_betula: {
+    label: "Seiva de Bétula (Birch Juice)",
+    mechanism:
+      "rica em aminoácidos e minerais que promovem hidratação imediata e conforto térmico em peles desidratadas",
   },
   extrato_arroz: {
     label: "Extrato de Arroz (Black Rice)",
     mechanism:
       "rico em polifenóis e aminoácidos antioxidantes, ajuda a proteger contra estresse oxidativo, hidratar e uniformizar o viço",
   },
+  ectoin: {
+    label: "Ectoína",
+    mechanism:
+      "molécula extremólita que estabiliza as membranas celulares e protege a barreira contra desidratação e agressões externas",
+  },
+  bambu: {
+    label: "Extrato de Bambu",
+    mechanism:
+      "auxilia na hidratação leve e na recuperação da elasticidade e integridade da barreira cutânea",
+  },
+
+  // Haircare
+  biotina: {
+    label: "Biotina",
+    mechanism:
+      "vitamina do complexo B essencial na síntese de queratina, apoiando a resistência e a densidade dos fios",
+  },
+  cafeina: {
+    label: "Cafeína",
+    mechanism:
+      "atua na microcirculação do couro cabeludo e auxilia no suporte ao ciclo de crescimento capilar",
+  },
+  queratina_aminoacidos: {
+    label: "Queratina / Aminoácidos",
+    mechanism:
+      "repõem a massa proteica da haste capilar danificada, melhorando elasticidade, alinhamento e resistência à quebra",
+  },
 };
 
 const ACTIVE_DETECTORS: { key: string; pattern: RegExp }[] = [
   { key: "niacinamida", pattern: /\b(niacinamid[ae]a?|niacin)\b/i },
   { key: "acido_tranexamico", pattern: /\b(acido tranexamico|tranexamic|txa)\b/i },
-  { key: "vitamina_c", pattern: /\b(vitamina?\s*c|ascorbic|deep vita c)\b/i },
+  { key: "vitamina_c", pattern: /\b(vitamina?\s*c|ascorbic|deep vita c|vita c)\b/i },
   { key: "alpha_arbutin", pattern: /\b(alpha[- ]?arbutin|alfa[- ]?arbutin|arbutin)\b/i },
   { key: "acido_azelaico", pattern: /\b(acido azelaico|azelaic)\b/i },
+  { key: "glutationa", pattern: /\b(glutathion[ae]|glutationa)\b/i },
+  { key: "acido_kojico", pattern: /\b(kojic|acido kojico)\b/i },
   { key: "retinal", pattern: /\b(retinal|vita[- ]?a)\b/i },
   { key: "retinol", pattern: /\bretinol\b/i },
-  { key: "peptideos", pattern: /\b(peptideos?|peptides?)\b/i },
+  { key: "bakuchiol", pattern: /\bbakuchiol\b/i },
+  { key: "nad", pattern: /\bnad\+?\b/i },
+  { key: "peptideos", pattern: /\b(peptideos?|peptides?|matrixyl|argireline)\b/i },
   { key: "colageno", pattern: /\b(colageno|collagen)\b/i },
   { key: "pdrn", pattern: /\bpdrn\b/i },
+  { key: "exossoma", pattern: /\b(exosome|exossoma|spicule|reedle|microespicula)\b/i },
+  { key: "ginseng", pattern: /\bginseng\b/i },
   { key: "bha", pattern: /\b(bha|salicylic|acido salicilico|zero pore pad)\b/i },
-  { key: "aha", pattern: /\b(aha|glicolico|glycolic|lactic)\b/i },
+  { key: "aha", pattern: /\b(aha|glicolico|glycolic|lactic|latico)\b/i },
   { key: "lha", pattern: /\blha\b/i },
+  { key: "pha", pattern: /\b(pha|gluconolactona|gluconolactone)\b/i },
+  { key: "tea_tree", pattern: /\b(tea tree|melaleuca)\b/i },
   { key: "ceramidas", pattern: /\b(ceramid[ae]s?)\b/i },
-  { key: "pantenol", pattern: /\b(pantenol|panthenol)\b/i },
-  { key: "centella_asiatica", pattern: /\b(centella|cica|heartleaf|madecassoside)\b/i },
+  { key: "pantenol", pattern: /\b(pantenol|panthenol|b5)\b/i },
+  { key: "centella_asiatica", pattern: /\b(centella|cica|heartleaf|madecassoside|asiaticoside)\b/i },
+  { key: "cha_verde", pattern: /\b(green tea|cha verde|matcha|camellia)\b/i },
+  { key: "mugwort", pattern: /\b(mugwort|artemisia)\b/i },
+  { key: "propolis", pattern: /\bpropolis\b/i },
+  { key: "mucina_caracol", pattern: /\b(snail|caracol|mucin|mucina)\b/i },
   { key: "acido_hialuronico", pattern: /\b(hyaluron(?:ic)?|hialuronico)\b/i },
+  { key: "beta_glucana", pattern: /\b(beta[- ]?glucan[a]?)\b/i },
+  { key: "esqualano", pattern: /\b(squalane|esqualano)\b/i },
+  { key: "fermentados", pattern: /\b(bifida|galactomyces|ferment)\b/i },
+  { key: "seiva_betula", pattern: /\b(birch|betula)\b/i },
   { key: "extrato_arroz", pattern: /\b(black rice|rice|arroz)\b/i },
+  { key: "ectoin", pattern: /\bectoin[a]?\b/i },
+  { key: "bambu", pattern: /\b(bamboo|bambu)\b/i },
+  { key: "biotina", pattern: /\b(biotin|biotina)\b/i },
+  { key: "cafeina", pattern: /\b(caffeine|cafeina)\b/i },
+  { key: "queratina_aminoacidos", pattern: /\b(keratin|queratina|amino acid|aminoacido)\b/i },
 ];
 
 function isSensitiveSkin(answers: QuizAnswers): boolean {
@@ -529,8 +664,17 @@ function extractActives(product: Product): string[] {
   if (product.routineMeta?.actives?.length) {
     return product.routineMeta.actives;
   }
-  const name = normalize(product.name);
-  return ACTIVE_DETECTORS.filter((d) => d.pattern.test(name)).map((d) => d.key);
+  // Analisa nome + descrição + tags + benefícios
+  const text = normalize(
+    [
+      product.name,
+      product.shortDescription ?? "",
+      product.description ?? "",
+      ...(product.tags ?? []),
+      ...(product.benefits ?? []),
+    ].join(" ")
+  );
+  return ACTIVE_DETECTORS.filter((d) => d.pattern.test(text)).map((d) => d.key);
 }
 
 function buildReason(product: Product, slot: string, answers: QuizAnswers): string {
