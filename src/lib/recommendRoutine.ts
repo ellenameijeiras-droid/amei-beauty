@@ -106,10 +106,10 @@ function scoreProduct(product: Product, answers: QuizAnswers): number {
   return score;
 }
 
-export function getPrescribedRoutine(
-  products: Product[],
+export function getPrescribedRoutine<T extends Product>(
+  products: T[],
   answers: QuizAnswers
-): Product[] {
+): T[] {
   const targetSlug = toSlug(answers.niche);
   const targetLabel = normalize(answers.niche);
 
@@ -145,8 +145,7 @@ export function getPrescribedRoutine(
 
   // 4. Evita duplicatas (mesmo nome ou mesmo id)
   const seen = new Set<string>();
-  const result: Product[] = [];
-
+  const result: T[] = [];
   for (const { product } of ranked) {
     const dedupeKey = `${product.id}::${normalize(product.name)}`;
     if (seen.has(dedupeKey)) continue;
