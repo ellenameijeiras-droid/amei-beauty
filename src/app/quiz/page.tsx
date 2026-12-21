@@ -14,11 +14,14 @@ import {
   Copy,
   Check,
   User,
+  AlertTriangle,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { DEMO_PRODUCTS, Product } from "@/lib/catalog-data";
-import { getPrescribedRoutine } from "@/lib/recommendRoutine";
+import { getCuratedRoutine } from "@/lib/recommendRoutine";
 import { useStore } from "@/context/StoreContext";
+
+const DISCLAIMER_STORAGE_KEY = "amei_dermato_disclaimer_seen_v1";
 
 type Niche = "Skincare Coreano" | "Haircare" | "Perfumes Árabes";
 
@@ -49,6 +52,7 @@ export default function QuizPage() {
   const [contactInput, setContactInput] = useState("");
   const [couponUnlocked, setCouponUnlocked] = useState(false);
   const [copiedCoupon, setCopiedCoupon] = useState(false);
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [addedAll, setAddedAll] = useState(false);
 
@@ -63,7 +67,7 @@ export default function QuizPage() {
       .catch(console.error);
   }, []);
 
-  // Perguntas dinâmicas que mudam conforme o universo escolhido (igual às grandes marcas)
+  // Perguntas dinâmicas que mudam conforme o universo escolhido
   const dynamicSteps: QuestionStep[] = useMemo(() => {
     const firstStep: QuestionStep = {
       id: "niche",
@@ -218,7 +222,7 @@ export default function QuizPage() {
       ];
     }
 
-    // Padrão: Skincare Coreano (inspirado em Sallve + Sephora)
+    // Padrão: Skincare Coreano
     return [
       firstStep,
       {
@@ -313,7 +317,6 @@ export default function QuizPage() {
     ];
   }, [answers.niche]);
 
-  // Total de passos inclui a etapa final de captura opcional de nome/cupom
   const totalSteps = dynamicSteps.length + 1;
   const isCaptureStep = stepIndex === dynamicSteps.length;
   const progress = completed
@@ -335,6 +338,24 @@ export default function QuizPage() {
       userName: nameInput.trim() || "Você",
       userContact: contactInput.trim(),
     }));
+
+    const alreadySeenDisclaimer =
+      typeof window !== "undefined" &&
+      localStorage.getItem(DISCLAIMER_STORAGE_KEY) === "true";
+
+    if (alreadySeenDisclaimer) {
+      setCompleted(true);
+      return;
+    }
+
+    setShowDisclaimer(true);
+  };
+
+  const handleConfirmDisclaimer = () => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem(DISCLAIMER_STORAGE_KEY, "true");
+    }
+    setShowDisclaimer(false);
     setCompleted(true);
   };
 
@@ -351,43 +372,19 @@ export default function QuizPage() {
     setTimeout(() => setCopiedCoupon(false), 2500);
   };
 
-  // Produtos recomendados em etapas da rotina
-  const prescribedRoutine = useMemo(() => {
-    if (!answers.niche) return [];
+  // Curadoria real usando as justificativas técnicas do recommendRoutine.ts
+  const curatedResult = useMemo(() => {
+    if (!answers.niche) {
+      return { items: [], warnings: [], disclaimer: "", hasStrongActive: false };
+    }
 
-    const selected = getPrescribedRoutine(products, {
+    return getCuratedRoutine(products, {
       niche: answers.niche,
       profile: answers.profile,
       sensitivity: answers.sensitivity,
       mainGoal: answers.mainGoal,
       routineStyle: answers.routineStyle,
     });
-
-    const stepLabels = [
-      {
-        step: "Passo 1 • Preparar & Tratar",
-        reason:
-          "Atua diretamente na necessidade principal identificada no seu diagnóstico, preparando a absorção dos ativos.",
-      },
-      {
-        step: "Passo 2 • Potencializar Resultados",
-        reason:
-          "Fórmula concentrada de alta performance para acelerar a resposta visível desde as primeiras aplicações.",
-      },
-      {
-        step: "Passo 3 • Selar & Proteger",
-        reason:
-          "Mantém os ativos agindo por horas e garante acabamento luminoso e confortável.",
-      },
-    ];
-
-    return selected.map((product, idx) => ({
-      product,
-      stepLabel: stepLabels[idx]?.step || `Passo ${idx + 1} • Cuidado Diário`,
-      reason:
-        stepLabels[idx]?.reason ||
-        "Selecionado pela curadoria Amei Beauty para complementar sua rotina.",
-    }));
   }, [
     products,
     answers.niche,
@@ -396,6 +393,8 @@ export default function QuizPage() {
     answers.mainGoal,
     answers.routineStyle,
   ]);
+
+  const prescribedRoutine = curatedResult.items;
 
   const totalPixBundle = prescribedRoutine.reduce(
     (sum, item) => sum + item.product.pricePix,
@@ -419,6 +418,43 @@ export default function QuizPage() {
 
   return (
     <SiteShell>
+      {/* MODAL DE AVISO OBRIGATÓRIO (EXIBIDO APENAS 1 VEZ POR NAVEGADOR) */}
+      {showDisclaimer && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-3xl bg-white border border-taupe-light p-6 sm:p-8 shadow-2xl space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-rose-soft flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-clay" />
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-graphite">
+                Aviso importante
+              </h3>
+            </div>
+
+            <p className="text-sm leading-relaxed text-graphite-muted">
+              Esta rotina é apenas uma{" "}
+              <strong className="text-graphite">sugestão</strong> baseada nas
+              suas respostas e{" "}
+              <strong className="text-graphite">
+                não exclui nem substitui uma consulta com dermatologista
+              </strong>
+              . É necessário consultar um profissional para diagnóstico e
+              tratamento adequados à sua pele.
+            </p>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={handleConfirmDisclaimer}
+                className="w-full sm:w-auto rounded-full bg-sage hover:bg-sage-hover px-8 py-3 text-sm font-semibold text-white transition"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <section className="min-h-[82vh] bg-gradient-to-b from-cream via-surface to-surface py-10 sm:py-16 px-4">
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Cabeçalho */}
@@ -508,7 +544,7 @@ export default function QuizPage() {
             </div>
           )}
 
-          {/* ETAPA FINAL: PERSONALIZAÇÃO COM NOME + CUPOM DE MIMO (ESTILO SALLVE) */}
+          {/* ETAPA FINAL: PERSONALIZAÇÃO COM NOME + CUPOM */}
           {!completed && isCaptureStep && (
             <div className="max-w-2xl mx-auto bg-white border border-taupe-light rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
               <div className="space-y-2">
@@ -519,7 +555,7 @@ export default function QuizPage() {
                   Como podemos te chamar?
                 </h2>
                 <p className="text-sm text-graphite-muted">
-                Personalizamos o seu protocolo e liberamos um{" "}
+                  Personalizamos o seu protocolo e liberamos um{" "}
                   <strong className="text-graphite">cupom de 10% OFF</strong>{" "}
                   para sua primeira rotina completa.
                 </p>
@@ -585,10 +621,9 @@ export default function QuizPage() {
             </div>
           )}
 
-          {/* TELA DE RESULTADO ESTILO RECEITA DE ESPECIALISTA */}
+          {/* TELA DE RESULTADO */}
           {completed && (
             <div className="space-y-8">
-              {/* Banner de Diagnóstico + Cupom */}
               <div className="bg-white border border-taupe-light rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 bg-sage/10 text-sage text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
@@ -613,6 +648,20 @@ export default function QuizPage() {
                     sobrecarregar sua rotina.
                   </p>
                 </div>
+
+                {curatedResult.warnings.length > 0 && (
+                  <div className="space-y-2">
+                    {curatedResult.warnings.map((warning, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-4 text-xs sm:text-sm leading-relaxed"
+                      >
+                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                        <span>{warning}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {couponUnlocked && (
                   <div className="bg-rose-soft/70 border border-clay/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -674,7 +723,7 @@ export default function QuizPage() {
 
               {/* Cards das Etapas da Rotina */}
               <div className="space-y-5">
-                {prescribedRoutine.map(({ product, stepLabel, reason }) => (
+                {prescribedRoutine.map(({ product, stepLabel, order, reason }) => (
                   <div
                     key={`${product.id}-${product.slug}`}
                     className="bg-white border border-taupe-light rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center shadow-xs"
@@ -692,7 +741,7 @@ export default function QuizPage() {
 
                     <div className="md:col-span-8 p-6 sm:p-8 space-y-4">
                       <span className="inline-block bg-rose-soft text-clay text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                        {stepLabel}
+                        Passo {order} • {stepLabel}
                       </span>
 
                       <div className="space-y-1">
@@ -748,11 +797,11 @@ export default function QuizPage() {
                 ))}
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-graphite-muted pt-2">
-                <ShieldCheck className="w-4 h-4 text-sage" />
+              <div className="flex items-center justify-center gap-2 text-xs text-graphite-muted pt-2 text-center">
+                <ShieldCheck className="w-4 h-4 text-sage shrink-0" />
                 <span>
-                  Diagnóstico informativo de curadoria cosmética. Todos os
-                  produtos são 100% originais e importados.
+                  {curatedResult.disclaimer ||
+                    "Diagnóstico informativo de curadoria cosmética. Todos os produtos são 100% originais e importados."}
                 </span>
               </div>
             </div>
