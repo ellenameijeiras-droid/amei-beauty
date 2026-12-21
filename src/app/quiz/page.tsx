@@ -352,9 +352,8 @@ export default function QuizPage() {
 
   // Produtos recomendados em etapas da rotina
   const prescribedRoutine = useMemo(() => {
-    const focus = answers.niche || "Skincare Coreano";
-    let pool = products.filter((p) => p.category === focus);
-    if (pool.length === 0) pool = products;
+  return getPrescribedRoutine(products, answers);
+}, [answers]);
 
     const selected = pool.slice(0, 3);
     const stepLabels = [
