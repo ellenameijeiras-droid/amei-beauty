@@ -1,16 +1,17 @@
 // src/lib/recommendRoutine.ts
 
-export type RoutineStep = "limpeza" | "tratamento" | "hidratacao" | "protetor";
+export type RoutineStep = "limpeza" | "tonico" | "tratamento" | "hidratacao" | "protetor";
 export type StrongActiveGroup = "retinoide" | "acido_esfoliante" | "spicule";
 
 export interface RoutineMeta {
   eligible: boolean;
   step?: RoutineStep;
   goals?: string[];           // ex.: ["manchas", "poros", "firmeza", "hidratacao"]
-  actives?: string[];         // ex.: ["niacinamida", "acido_tranexamico"]
-  isGentle?: boolean;         // true para fórmulas calmantes/equilibrantes
+  actives?: string[];         // ex.: ["niacinamida", "acido_tranexamico", "retinal"]
+  isGentle?: boolean;
   strongActive?: StrongActiveGroup;
-  reason?: string;            // frase escrita manualmente por você para o "Por que indicamos"
+  bestsellerBoost?: number;   // bônus manual opcional para priorizar ainda mais um SKU
+  reason?: string;            // justificativa técnica escrita manualmente
 }
 
 export interface QuizAnswers {
@@ -24,6 +25,7 @@ export interface QuizAnswers {
 export interface Product {
   id: string;
   name: string;
+  brand?: string;
   category?: string;
   categoryLabel?: string;
   description?: string;
@@ -41,6 +43,7 @@ export interface RoutineItem<T extends Product = Product> {
   order: number;
   reason: string;
   strongActive?: StrongActiveGroup;
+  isGlobalBestseller: boolean;
 }
 
 export interface CuratedRoutineResult<T extends Product = Product> {
@@ -63,29 +66,153 @@ const normalize = (value = "") =>
 const toSlug = (value = "") =>
   normalize(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Dicionário validado por queixa/perfil (usado com word boundaries \b)
+function hasWord(text: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escaped}\\b`, "i").test(text);
+}
+
+// ---------------------------------------------------------------------------
+// 1. Marcas e best-sellers globais (baseados nos mais vendidos mundiais de 2026)
+// ---------------------------------------------------------------------------
+const TRUSTED_BRANDS = new Set([
+  "medicube",
+  "celimax",
+  "numbuzin",
+  "haruharu",
+  "haruharu wonder",
+  "anua",
+  "skin1004",
+  "skin 1004",
+  "dr. althea",
+  "dr althea",
+  "beauty of joseon",
+  "round lab",
+  "purito",
+  "purito seoul",
+  "cosrx",
+  "biodance",
+  "torriden",
+]);
+
+const GLOBAL_BESTSELLER_RULES: { pattern: RegExp; boost: number }[] = [
+  // Medicube
+  { pattern: /\bmedicube\b.*\bzero pore pad\b/i, boost: 18 },
+  { pattern: /\bmedicube\b.*\bpdrn pink collagen\b/i, boost: 14 },
+  { pattern: /\bmedicube\b.*\b(deep vita c|kojic acid)\b/i, boost: 12 },
+
+  // Celimax
+  { pattern: /\bcelimax\b.*\b(vita[- ]?a|retinal shot|retinal)\b/i, boost: 20 },
+  { pattern: /\bcelimax\b.*\bpore\s*\+?\s*dark\s*spot\b/i, boost: 18 },
+  { pattern: /\bcelimax\b.*\b(oil control|dark spot).*sunscreen\b/i, boost: 16 },
+  { pattern: /\bcelimax\b.*\bheartleaf bha peeling pad\b/i, boost: 14 },
+
+  // numbuzin
+  { pattern: /\bnumbuzin\b.*\bno\.?\s*(5|9|3)\b/i, boost: 16 },
+  { pattern: /\bnumbuzin\b.*\b(serum|toner|essence)\b/i, boost: 12 },
+
+  // Haruharu Wonder
+  { pattern: /\bharuharu\b.*\bblack rice\b.*\b(toner|tonico|airyfit|sunscreen|cleansing)\b/i, boost: 16 },
+
+  // Anua
+  { pattern: /\banua\b.*\bniacinamide\s*10.*txa\s*4\b/i, boost: 16 },
+  { pattern: /\banua\b.*\bazelaic\s*acid\s*10\b/i, boost: 15 },
+  { pattern: /\banua\b.*\bheartleaf\b.*\b(cleansing|quercetinol|77)\b/i, boost: 14 },
+  { pattern: /\banua\b.*\bpdrn\b/i, boost: 12 },
+
+  // SKIN1004 / Dr. Althea / Beauty of Joseon / Round Lab / Purito / COSRX
+  { pattern: /\bskin\s*1004\b.*\bcentella\b/i, boost: 14 },
+  { pattern: /\bdr\.?\s*althea\b.*\b345 relief cream\b/i, boost: 16 },
+  { pattern: /\bbeauty of joseon\b.*\brelief sun\b/i, boost: 16 },
+  { pattern: /\bround lab\b.*\bbirch juice.*sunscreen\b/i, boost: 15 },
+  { pattern: /\bpurito\b.*\bmighty bamboo\b/i, boost: 13 },
+  { pattern: /\bcosrx\b.*\b(salicylic acid|low ph good morning|bha blackhead)\b/i, boost: 13 },
+];
+
+// ---------------------------------------------------------------------------
+// 2. Dicionário de palavras-chave validadas por queixa/perfil
+// ---------------------------------------------------------------------------
 const KEYWORD_MAP: Record<string, string[]> = {
   // Perfis de pele
-  oleosa: ["bha", "salicilico", "salicylic", "niacinamida", "niacinamide", "niacin", "poro", "pore", "sebo", "sebum", "matte"],
-  seca: ["ceramida", "ceramide", "hialuronico", "hyaluronic", "hyaluron", "pantenol", "panthenol", "barreira", "barrier"],
-  mista: ["niacinamida", "niacinamide", "niacin", "equilibr", "gel", "leve", "poro", "pore", "hialuronico", "hyaluronic"],
-  acneica: ["acne", "cica", "centella", "heartleaf", "bha", "salicilico", "salicylic", "azelaico", "azelaic", "tea tree", "calm"],
-  madura: ["retinol", "retinal", "peptideo", "peptide", "colageno", "collagen", "pdrn", "exossoma", "exosome", "firming"],
+  oleosa: ["bha", "salicilico", "salicylic", "niacinamida", "niacinamide", "niacin", "poro", "pore", "sebo", "sebum", "oil control", "matte"],
+  seca: ["ceramida", "ceramide", "hialuronico", "hyaluronic", "hyaluron", "pantenol", "panthenol", "barreira", "barrier", "black rice", "arroz"],
+  mista: ["niacinamida", "niacinamide", "niacin", "equilibr", "gel", "leve", "poro", "pore", "hialuronico", "hyaluronic", "black rice"],
+  acneica: ["acne", "cica", "centella", "heartleaf", "bha", "salicilico", "salicylic", "azelaico", "azelaic", "zero pore", "calm"],
+  madura: ["retinol", "retinal", "peptideo", "peptide", "colageno", "collagen", "pdrn", "exossoma", "exosome", "firming", "tightening"],
 
   // Objetivos principais (Skincare)
-  manchas: ["niacinamida", "niacinamide", "niacin", "tranexamico", "tranexamic", "txa", "vitamina c", "vitamin c", "arbutin", "alpha-arbutin"],
-  firmeza: ["retinol", "retinal", "peptideo", "peptide", "colageno", "collagen", "pdrn", "exossoma", "exosome", "firming"],
-  poros: ["bha", "salicilico", "salicylic", "lha", "niacinamida", "niacinamide", "niacin", "pore", "poro"],
-  hidratacao: ["ceramida", "ceramide", "pantenol", "panthenol", "cica", "centella", "heartleaf", "hialuronico", "hyaluronic", "hyaluron", "barrier", "barreira"],
+  manchas: [
+    "dark spot",
+    "pore dark",
+    "txa",
+    "tranexamico",
+    "tranexamic",
+    "arbutin",
+    "alpha-arbutin",
+    "niacinamida",
+    "niacinamide",
+    "niacin",
+    "vitamina c",
+    "vitamin c",
+    "vita",
+    "azelaico",
+    "azelaic",
+    "blemish",
+    "glutathione",
+    "kojic",
+  ],
+  firmeza: [
+    "retinal",
+    "retinol",
+    "vita-a",
+    "tightening",
+    "peptideo",
+    "peptide",
+    "colageno",
+    "collagen",
+    "pdrn",
+    "exossoma",
+    "exosome",
+    "firming",
+    "nad+",
+  ],
+  poros: [
+    "zero pore",
+    "pore",
+    "poro",
+    "bha",
+    "aha",
+    "salicilico",
+    "salicylic",
+    "lha",
+    "niacinamida",
+    "niacinamide",
+    "niacin",
+    "oil control",
+    "peeling pad",
+  ],
+  hidratacao: [
+    "ceramida",
+    "ceramide",
+    "pantenol",
+    "panthenol",
+    "cica",
+    "centella",
+    "heartleaf",
+    "hialuronico",
+    "hyaluronic",
+    "hyaluron",
+    "barrier",
+    "barreira",
+    "black rice",
+    "relief",
+  ],
 
-  // Haircare
+  // Haircare / Perfumes
   fino: ["volume", "leve", "raiz", "oleos"],
   seco: ["nutri", "frizz", "oleo", "oil", "repara", "sela", "brilho"],
   quimica: ["reconstru", "aminoacido", "proteina", "queratina", "danific", "peptideo", "repair"],
   queda: ["queda", "biotina", "cafeina", "caffeine", "tonico", "tonic", "fortale", "crescimento", "densidade", "exosome"],
   brilho: ["brilho", "espelhado", "maciez", "alinhamento", "seda", "silky"],
-
-  // Perfumes
   doce: ["baunilha", "gourmand", "caramelo", "doce", "ambar", "fava tonka"],
   floral: ["floral", "rosa", "jasmim", "frutado", "fresco", "almiscar"],
   amadeirado: ["oud", "amadeirado", "especiaria", "intenso", "ambar", "extrait"],
@@ -93,11 +220,14 @@ const KEYWORD_MAP: Record<string, string[]> = {
   frasco: ["100ml", "frasco", "lacrado", "edp"],
 };
 
+// Mantém toner pads (como Medicube Zero Pore Pad) elegíveis!
+// Bloqueia apenas itens fora da rotina facial básica.
 const INELIGIBLE_SKINCARE_REGEX =
-  /\b(kit|duo|set|combo|discovery|capilar|cabelo|shampoo|hair|scalp|steamer|cartuchos?|refil|escova|cepillo|massageadora|roller|gua sha|brush|cilios|lash|labial|lip|labios|corporal|body|maos|hand|olhos|eye|sheet mask|clay pack|mascara|mask|patches?|spot care|spot cover|pads?|discos?)\b/i;
+  /\b(kit|duo|set|combo|discovery|capilar|cabelo|shampoo|hair|scalp|steamer|cartuchos?|refil|escova|cepillo|massageadora|roller|gua sha|brush|cilios|lash|labial|lip|labios|corporal|body|maos|hand|olhos|eye|sheet mask|clay pack|wrapping mask|gel mask|spot care|spot cover|microdart|acne patch|pimple patch)\b/i;
 
 const STEP_LABELS: Record<string, string> = {
   limpeza: "Limpeza",
+  tonico: "Tonificação / Preparo",
   tratamento: "Tratamento",
   hidratacao: "Hidratação e Reparação",
   protetor: "Proteção Solar",
@@ -108,14 +238,151 @@ const STEP_LABELS: Record<string, string> = {
   "finalizador-capilar": "Finalização",
 };
 
-function hasWord(text: string, term: string): boolean {
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`\\b${escaped}\\b`, "i").test(text);
-}
+// ---------------------------------------------------------------------------
+// 3. Base científica para o "Por que indicamos"
+// ---------------------------------------------------------------------------
+const ACTIVE_SCIENCE: Record<string, { label: string; mechanism: string }> = {
+  niacinamida: {
+    label: "Niacinamida (Vitamina B3)",
+    mechanism:
+      "inibe a transferência de melanossomas para os queratinócitos (reduzindo manchas superficiais), regula a produção de sebo e estimula a síntese de ceramidas",
+  },
+  acido_tranexamico: {
+    label: "Ácido Tranexâmico",
+    mechanism:
+      "modula a cascata inflamatória (via plasmina) que ativa os melanócitos, sendo referência cosmética para manchas pós-inflamatórias e melasma leve",
+  },
+  vitamina_c: {
+    label: "Vitamina C",
+    mechanism:
+      "neutraliza radicais livres induzidos por UV e inibe a enzima tirosinase, reduzindo a síntese de melanina e aumentando o viço",
+  },
+  alpha_arbutin: {
+    label: "Alpha-Arbutin",
+    mechanism:
+      "inibe competitivamente a tirosinase de forma gradual e com baixo potencial irritativo, auxiliando no clareamento progressivo de áreas hiperpigmentadas",
+  },
+  acido_azelaico: {
+    label: "Ácido Azelaico",
+    mechanism:
+      "possui ação anti-inflamatória, normaliza a queratinização dos poros e reduz a hiperatividade dos melanócitos — ótimo para peles com acne e vermelhidão",
+  },
+  retinal: {
+    label: "Retinaldeído (Retinal)",
+    mechanism:
+      "converte-se em ácido retinoico em apenas uma etapa metabólica na pele, promovendo renovação celular e estímulo de colágeno com resposta mais rápida que o retinol",
+  },
+  retinol: {
+    label: "Retinol",
+    mechanism:
+      "acelera a renovação epidérmica e estimula a síntese de colágeno dérmico, suavizando linhas finas e textura irregular com uso contínuo",
+  },
+  peptideos: {
+    label: "Peptídeos",
+    mechanism:
+      "atuam como sinalizadores celulares que apoiam firmeza, elasticidade e integridade da matriz extracelular com excelente tolerabilidade",
+  },
+  colageno: {
+    label: "Colágeno",
+    mechanism:
+      "forma um filme umectante na superfície que retém água, melhora o viço e suaviza linhas finas de desidratação",
+  },
+  pdrn: {
+    label: "PDRN",
+    mechanism:
+      "fração de DNA purificado usada para apoiar a reparação tecidual, elasticidade e recuperação da barreira em peles sensibilizadas ou maduras",
+  },
+  bha: {
+    label: "Ácido Salicílico (BHA)",
+    mechanism:
+      "por ser lipossolúvel, penetra nos poros para solubilizar sebo oxidado e células mortas, auxiliando no controle de cravos e oleosidade",
+  },
+  aha: {
+    label: "AHA (Ácido Glicólico/Lático)",
+    mechanism:
+      "promove esfoliação química superficial, desprendendo células mortas para refinar a textura e suavizar o relevo da pele",
+  },
+  lha: {
+    label: "LHA",
+    mechanism:
+      "derivado lipossolúvel de esfoliação mais lenta e superficial que o BHA, ideal para desobstruir poros com menor risco de irritação",
+  },
+  ceramidas: {
+    label: "Ceramidas",
+    mechanism:
+      "repõem os lipídios estruturais do estrato córneo, reduzindo a perda transepidérmica de água (TEWL) e fortalecendo a barreira",
+  },
+  pantenol: {
+    label: "Pantenol (Pró-vitamina B5)",
+    mechanism:
+      "atua como umectante e reparador epidérmico, auxiliando na recuperação da barreira e na redução de desconforto em peles reativas",
+  },
+  centella_asiatica: {
+    label: "Centella Asiática / Heartleaf",
+    mechanism:
+      "concentram compostos calmantes e antioxidantes que ajudam a reduzir mediadores inflamatórios, vermelhidão e sensibilidade",
+  },
+  acido_hialuronico: {
+    label: "Ácido Hialurônico",
+    mechanism:
+      "molécula higroscópica que retém grande volume de água na epiderme, restaurando turgor e hidratação sem ocluir os poros",
+  },
+  extrato_arroz: {
+    label: "Extrato de Arroz (Black Rice)",
+    mechanism:
+      "rico em polifenóis e aminoácidos antioxidantes, ajuda a proteger contra estresse oxidativo, hidratar e uniformizar o viço",
+  },
+};
+
+const ACTIVE_DETECTORS: { key: string; pattern: RegExp }[] = [
+  { key: "niacinamida", pattern: /\b(niacinamid[ae]a?|niacin)\b/i },
+  { key: "acido_tranexamico", pattern: /\b(acido tranexamico|tranexamic|txa)\b/i },
+  { key: "vitamina_c", pattern: /\b(vitamina?\s*c|ascorbic|deep vita c)\b/i },
+  { key: "alpha_arbutin", pattern: /\b(alpha[- ]?arbutin|alfa[- ]?arbutin|arbutin)\b/i },
+  { key: "acido_azelaico", pattern: /\b(acido azelaico|azelaic)\b/i },
+  { key: "retinal", pattern: /\b(retinal|vita[- ]?a)\b/i },
+  { key: "retinol", pattern: /\bretinol\b/i },
+  { key: "peptideos", pattern: /\b(peptideos?|peptides?)\b/i },
+  { key: "colageno", pattern: /\b(colageno|collagen)\b/i },
+  { key: "pdrn", pattern: /\bpdrn\b/i },
+  { key: "bha", pattern: /\b(bha|salicylic|acido salicilico|zero pore pad)\b/i },
+  { key: "aha", pattern: /\b(aha|glicolico|glycolic|lactic)\b/i },
+  { key: "lha", pattern: /\blha\b/i },
+  { key: "ceramidas", pattern: /\b(ceramid[ae]s?)\b/i },
+  { key: "pantenol", pattern: /\b(pantenol|panthenol)\b/i },
+  { key: "centella_asiatica", pattern: /\b(centella|cica|heartleaf|madecassoside)\b/i },
+  { key: "acido_hialuronico", pattern: /\b(hyaluron(?:ic)?|hialuronico)\b/i },
+  { key: "extrato_arroz", pattern: /\b(black rice|rice|arroz)\b/i },
+];
 
 function isSensitiveSkin(answers: QuizAnswers): boolean {
   const sens = normalize(answers.sensitivity);
   return sens.includes("sensivel") || sens.includes("alta") || sens === "sim";
+}
+
+function getBestsellerBoost(product: Product): { boost: number; isBestseller: boolean } {
+  if (typeof product.routineMeta?.bestsellerBoost === "number") {
+    return {
+      boost: product.routineMeta.bestsellerBoost,
+      isBestseller: product.routineMeta.bestsellerBoost > 0,
+    };
+  }
+
+  const label = normalize(`${product.brand ?? ""} ${product.name}`);
+  let best = 0;
+  for (const rule of GLOBAL_BESTSELLER_RULES) {
+    if (rule.pattern.test(label) && rule.boost > best) {
+      best = rule.boost;
+    }
+  }
+
+  if (best > 0) return { boost: best, isBestseller: true };
+
+  const brand = normalize(product.brand);
+  if (brand && TRUSTED_BRANDS.has(brand)) {
+    return { boost: 4, isBestseller: false };
+  }
+  return { boost: 0, isBestseller: false };
 }
 
 function detectStrongActive(product: Product): StrongActiveGroup | undefined {
@@ -125,12 +392,14 @@ function detectStrongActive(product: Product): StrongActiveGroup | undefined {
   if (/\b(spicule|microespicula|reedle|shot\s*\d+|7500)\b/i.test(name)) {
     return "spicule";
   }
-  if (/\b(retinol|retinal)\b/i.test(name)) {
+  if (/\b(retinol|retinal|vita[- ]?a)\b/i.test(name)) {
     return "retinoide";
   }
-  // Ácidos esfoliantes em leave-on (exclui limpadores com enxágue)
   const isWashOff = /\b(cleanser|espuma|foam|gel de limpeza|limpador)\b/i.test(name);
-  if (!isWashOff && /\b(aha|bha|glicolico|glycolic|salicilico|salicylic|peeling)\b/i.test(name)) {
+  if (
+    !isWashOff &&
+    /\b(aha|bha|glicolico|glycolic|salicilico|salicylic|peeling|zero pore pad)\b/i.test(name)
+  ) {
     return "acido_esfoliante";
   }
   return undefined;
@@ -140,7 +409,6 @@ function isProductEligible(product: Product, nicheSlug: string): boolean {
   if (product.routineMeta && typeof product.routineMeta.eligible === "boolean") {
     return product.routineMeta.eligible;
   }
-
   if (nicheSlug.includes("skincare")) {
     return !INELIGIBLE_SKINCARE_REGEX.test(normalize(product.name));
   }
@@ -151,14 +419,12 @@ function getProductSlot(product: Product, nicheSlug: string): { slot: string; or
   if (product.routineMeta?.step) {
     const stepOrder: Record<RoutineStep, number> = {
       limpeza: 1,
-      tratamento: 2,
-      hidratacao: 3,
-      protetor: 4,
+      tonico: 2,
+      tratamento: 3,
+      hidratacao: 4,
+      protetor: 5,
     };
-    return {
-      slot: product.routineMeta.step,
-      order: stepOrder[product.routineMeta.step],
-    };
+    return { slot: product.routineMeta.step, order: stepOrder[product.routineMeta.step] };
   }
 
   const name = normalize(product.name);
@@ -176,42 +442,44 @@ function getProductSlot(product: Product, nicheSlug: string): { slot: string; or
     return { slot: "hair-extra", order: 6 };
   }
 
-  // Skincare: ordem estrita (protetor antes de creme para não confundir "Sun Cream")
-  if (/\b(spf\s*\d+|fps\s*\d+|sun\s*(?:cream|fluid|stick|serum)|sunscreen|protetor solar)\b/.test(name)) {
-    return { slot: "protetor", order: 4 };
+  // Skincare: ordem fisiológica estrita (protetor antes de creme!)
+  if (/\b(spf\s*\d+|fps\s*\d+|sun\s*(?:cream|fluid|stick|serum)|sunscreen|protetor solar|airyfit)\b/.test(name)) {
+    return { slot: "protetor", order: 5 };
   }
   if (/\b(cleanser|cleansing|espuma|foam|gel de limpeza|limpador|oleo de limpeza|agua de limpeza|micelar|balm|sabonete)\b/.test(name)) {
     return { slot: "limpeza", order: 1 };
   }
-  if (/\b(serum|ampola|ampoule|shot|booster|essencia|essence|toner|tonico|bruma|mist)\b/.test(name)) {
-    return { slot: "tratamento", order: 2 };
+  if (/\b(toner|tonico|pads?|discos?|essence|essencia)\b/.test(name)) {
+    return { slot: "tonico", order: 2 };
   }
-  if (/\b(cream|creme|lotion|locao|moisturizer|milk|hidratante)\b/.test(name)) {
-    return { slot: "hidratacao", order: 3 };
+  if (/\b(serum|ampola|ampoule|shot|booster|bruma|mist)\b/.test(name)) {
+    return { slot: "tratamento", order: 3 };
+  }
+  if (/\b(cream|creme|lotion|locao|moisturizer|milk|hidratante|jelly cream)\b/.test(name)) {
+    return { slot: "hidratacao", order: 4 };
   }
 
-  return { slot: "outro", order: 5 };
+  return { slot: "outro", order: 6 };
 }
 
 function getSearchText(product: Product): string {
-  // Se houver curadoria manual (routineMeta), usa apenas ela + nome
   if (product.routineMeta) {
     return normalize(
       [
+        product.brand ?? "",
         product.name,
         ...(product.routineMeta.actives ?? []),
         ...(product.routineMeta.goals ?? []),
       ].join(" ")
     );
   }
-  // Sem curadoria manual: lê APENAS o nome para não herdar falsos positivos de description
-  return normalize(product.name);
+  return normalize(`${product.brand ?? ""} ${product.name}`);
 }
 
 function isGentleProduct(product: Product): boolean {
   if (product.routineMeta?.isGentle !== undefined) return product.routineMeta.isGentle;
   const name = normalize(product.name);
-  return /\b(cica|centella|calm|calming|soothing|pantenol|panthenol|ceramid|ceramide|heartleaf|madecassoside|gentle|suave|mild|low ph|barrier|barreira|relief|hyaluronic|hialuronico)\b/.test(
+  return /\b(cica|centella|calm|calming|soothing|pantenol|panthenol|ceramid|ceramide|heartleaf|madecassoside|gentle|suave|mild|low ph|barrier|barreira|relief|hyaluronic|hialuronico|black rice)\b/.test(
     name
   );
 }
@@ -232,33 +500,98 @@ function scoreProduct(product: Product, answers: QuizAnswers, sensitive: boolean
     }
   };
 
-  matchField(answers.mainGoal, 4);
+  matchField(answers.mainGoal, 5);
   matchField(answers.profile, 3);
   matchField(answers.routineStyle, 1);
 
+  const goal = normalize(answers.mainGoal);
+  if (goal.includes("manchas") && /\b(dark\s*spot|txa|tranexamic|tranexamico|arbutin)\b/i.test(text)) {
+    score += 12;
+  }
+  if (goal.includes("firmeza") && /\b(retinal|vita[- ]?a|pdrn|peptide|peptideo)\b/i.test(text)) {
+    score += 10;
+  }
+  if (goal.includes("poros") && /\b(zero pore|bha|peeling pad|oil control)\b/i.test(text)) {
+    score += 12;
+  }
+
+  // Bônus para mais vendidos mundiais e marcas consolidadas
+  score += getBestsellerBoost(product).boost;
+
   if (sensitive && isGentleProduct(product)) {
-    score += 6;
+    score += 8;
   }
 
   return score;
 }
 
+function extractActives(product: Product): string[] {
+  if (product.routineMeta?.actives?.length) {
+    return product.routineMeta.actives;
+  }
+  const name = normalize(product.name);
+  return ACTIVE_DETECTORS.filter((d) => d.pattern.test(name)).map((d) => d.key);
+}
+
 function buildReason(product: Product, slot: string, answers: QuizAnswers): string {
-  // 1. Se você escreveu um motivo curado no catálogo, usa ele
   if (product.routineMeta?.reason) {
     return product.routineMeta.reason;
   }
 
-  // 2. Se o produto tiver benefícios reais e não genéricos, usa o primeiro benefício
-  const firstBenefit = product.benefits?.find((b) => b && b.trim().length > 10);
-  if (firstBenefit) {
-    return firstBenefit;
+  const name = normalize(product.name);
+  const goal = normalize(answers.mainGoal);
+
+  // Explicações específicas para ícones globais quando ainda não há reason manual
+  if (/\bcelimax\b/.test(name) && /\bpore\s*\+?\s*dark\s*spot\b/.test(name) && slot !== "protetor") {
+    return "Combina Niacinamida (inibe a transferência de melanina para a superfície e regula o sebo nos poros) com Ácido Tranexâmico (modula o estímulo inflamatório que agrava manchas pós-inflamatórias), com baixo risco de sensibilização.";
+  }
+  if (/\bmedicube\b/.test(name) && /\bzero pore pad\b/.test(name)) {
+    return "Pads de esfoliação química (AHA/BHA) que removem células mortas na superfície e penetram nos poros para solubilizar sebo oxidado, auxiliando no controle de cravos e textura.";
+  }
+  if (/\bcelimax\b/.test(name) && /\b(retinal|vita[- ]?a)\b/.test(name)) {
+    return "Atua com Retinaldeído, retinoide que se converte em ácido retinoico em apenas uma etapa metabólica na pele — estimulando renovação celular e colágeno com uso noturno gradual.";
   }
 
-  // 3. Fallback honesto baseado apenas no que está no nome/etapa
-  const goal = answers.mainGoal ? ` com foco em ${answers.mainGoal.toLowerCase()}` : "";
-  const label = STEP_LABELS[slot] ?? "Cuidado";
-  return `Selecionado para a etapa de ${label}${goal}.`;
+  const actives = extractActives(product).filter((key) => ACTIVE_SCIENCE[key]);
+
+  if (slot === "protetor") {
+    const uvNote = goal.includes("manchas")
+      ? "Bloqueia a radiação UV que estimula a melanogênese, etapa indispensável para clarear manchas e evitar efeito rebote."
+      : "Protege o colágeno da degradação fotoinduzida e previne hiperpigmentação ao longo do uso da rotina.";
+
+    if (actives.length > 0) {
+      const top = ACTIVE_SCIENCE[actives[0]];
+      return `${uvNote} Contém ${top.label}, que ${top.mechanism}.`;
+    }
+    return uvNote;
+  }
+
+  if (actives.length >= 2) {
+    const a1 = ACTIVE_SCIENCE[actives[0]];
+    const a2 = ACTIVE_SCIENCE[actives[1]];
+    return `Combina ${a1.label} (${a1.mechanism}) com ${a2.label} (${a2.mechanism}).`;
+  }
+
+  if (actives.length === 1) {
+    const a1 = ACTIVE_SCIENCE[actives[0]];
+    return `Atua por meio de ${a1.label}, que ${a1.mechanism}.`;
+  }
+
+  const stepFallbacks: Record<string, string> = {
+    limpeza:
+      "Etapa de higienização formulada para remover sebo, filtro solar e partículas poluentes preservando o filme hidrolipídico.",
+    tonico:
+      "Etapa de preparo que reequilibra o pH, repõe hidratação inicial e melhora a permeação dos ativos de tratamento aplicados em seguida.",
+    tratamento:
+      "Etapa concentrada destinada a entregar ativos direcionados após a limpeza, quando a absorção epidérmica é mais uniforme.",
+    hidratacao:
+      "Etapa de manutenção da barreira cutânea, reduzindo a perda transepidérmica de água (TEWL) e melhorando a tolerabilidade da rotina.",
+  };
+
+  return (
+    stepFallbacks[slot] ??
+    "Selecionado para cumprir uma etapa específica sem sobrepor ativos irritativos na mesma rotina."
+  );
 }
 
 export function getCuratedRoutine<T extends Product>(
@@ -283,7 +616,7 @@ export function getCuratedRoutine<T extends Product>(
 
   const pool = categoryPool.length > 0 ? categoryPool : products;
 
-  // 2. Filtra elegibilidade e bloqueia ativos fortes se a pele for sensível
+  // 2. Filtra elegibilidade e trava ativos fortes se a pele for sensível
   const safePool = pool.filter((product) => {
     if (!isProductEligible(product, targetSlug)) return false;
     const strong = detectStrongActive(product);
@@ -295,6 +628,7 @@ export function getCuratedRoutine<T extends Product>(
   const ranked = safePool
     .map((product, index) => {
       const { slot, order } = getProductSlot(product, targetSlug);
+      const { isBestseller } = getBestsellerBoost(product);
       return {
         product,
         score: scoreProduct(product, answers, sensitive),
@@ -302,27 +636,27 @@ export function getCuratedRoutine<T extends Product>(
         slot,
         order,
         strongActive: detectStrongActive(product),
+        isGlobalBestseller: isBestseller,
       };
     })
     .filter((item) => item.slot !== "outro")
     .sort((a, b) => b.score - a.score || a.index - b.index);
 
-  // 4. Define quantidade de etapas
   const style = normalize(answers.routineStyle);
-  const limit = style.includes("essencial") || style.includes("minimal") ? 3 : 4;
+  const isComplete = style.includes("complet");
+  const goal = normalize(answers.mainGoal);
 
   const seenProducts = new Set<string>();
   const usedSlots = new Set<string>();
   const selected: typeof ranked = [];
   let usedStrongActive: StrongActiveGroup | undefined;
 
-  // Helper para escolher o melhor candidato de uma etapa respeitando anti-conflito
   const pickBest = (candidates: typeof ranked) => {
     for (const item of candidates) {
       const dedupeKey = `${item.product.id}::${normalize(item.product.name)}`;
       if (seenProducts.has(dedupeKey)) continue;
       if (usedSlots.has(item.slot)) continue;
-      // Nunca combinar dois ativos fortes na mesma rotina
+      // Trava anti-conflito: nunca combinar 2 ativos fortes na mesma rotina
       if (usedStrongActive && item.strongActive) continue;
 
       seenProducts.add(dedupeKey);
@@ -335,31 +669,39 @@ export function getCuratedRoutine<T extends Product>(
   };
 
   if (isSkincare) {
-    // Em skincare, garante primeiro a ordem lógica de etapas (com protetor solar obrigatório)
-    const mandatoryOrder: RoutineStep[] =
-      limit === 3 && !normalize(answers.mainGoal).includes("manchas")
-        ? ["limpeza", "tratamento", "hidratacao"]
+    // Se for rotina completa (ou foco em poros onde o Zero Pore Pad entra), inclui a etapa de tônico/pad
+    const mandatoryOrder: RoutineStep[] = isComplete
+      ? ["limpeza", "tonico", "tratamento", "hidratacao", "protetor"]
+      : goal.includes("poros")
+        ? ["limpeza", "tonico", "tratamento", "hidratacao", "protetor"]
         : ["limpeza", "tratamento", "hidratacao", "protetor"];
 
-    for (const slot of mandatoryOrder) {
-      pickBest(ranked.filter((item) => item.slot === slot));
+    // Para poros (pele não sensível), prioriza o tônico/pad antes do tratamento para que Zero Pore Pad entre sem ser bloqueado
+    if (goal.includes("poros") && !sensitive) {
+      pickBest(ranked.filter((item) => item.slot === "limpeza"));
+      pickBest(ranked.filter((item) => item.slot === "tonico"));
+      pickBest(ranked.filter((item) => item.slot === "tratamento"));
+      pickBest(ranked.filter((item) => item.slot === "hidratacao"));
+      pickBest(ranked.filter((item) => item.slot === "protetor"));
+    } else {
+      for (const slot of mandatoryOrder) {
+        pickBest(ranked.filter((item) => item.slot === slot));
+      }
     }
 
-    // Se ainda não incluiu protetor solar mas existe um ativo forte selecionado, força protetor
     if (usedStrongActive && !usedSlots.has("protetor")) {
       pickBest(ranked.filter((item) => item.slot === "protetor"));
     }
   } else {
-    // Haircare e Perfumes: 1 produto por etapa
+    const limit = isComplete ? 4 : 3;
     while (selected.length < limit) {
       if (!pickBest(ranked)) break;
     }
   }
 
-  // 5. Ordena na sequência real de uso
   const ordered = selected.sort((a, b) => a.order - b.order);
 
-  // 6. Alertas obrigatórios de segurança
+  // Alertas obrigatórios
   const warnings: string[] = [];
   if (usedStrongActive === "retinoide" || usedStrongActive === "acido_esfoliante") {
     warnings.push(
@@ -377,7 +719,7 @@ export function getCuratedRoutine<T extends Product>(
     );
   }
 
-  if (isSkincare && !usedSlots.has("protetor") && (usedStrongActive || normalize(answers.mainGoal).includes("manchas"))) {
+  if (isSkincare && !usedSlots.has("protetor") && (usedStrongActive || goal.includes("manchas"))) {
     warnings.push(
       "Esta rotina exige protetor solar diário (FPS 50+), mas nenhum produto elegível foi encontrado nesta categoria."
     );
@@ -391,6 +733,7 @@ export function getCuratedRoutine<T extends Product>(
       order: item.order,
       reason: buildReason(item.product, item.slot, answers),
       strongActive: item.strongActive,
+      isGlobalBestseller: item.isGlobalBestseller,
     })),
     warnings,
     disclaimer: COSMETIC_DISCLAIMER,
@@ -398,7 +741,6 @@ export function getCuratedRoutine<T extends Product>(
   };
 }
 
-// Mantém 100% de compatibilidade com o restante do seu código atual
 export function getPrescribedRoutine<T extends Product>(
   products: T[],
   answers: QuizAnswers
