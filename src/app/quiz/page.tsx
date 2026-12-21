@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ShoppingBag,
   RotateCcw,
-  ShieldCheck,
   Gift,
   Copy,
   Check,
@@ -797,12 +796,20 @@ export default function QuizPage() {
                 ))}
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-graphite-muted pt-2 text-center">
-                <ShieldCheck className="w-4 h-4 text-sage shrink-0" />
-                <span>
-                  {curatedResult.disclaimer ||
-                    "Diagnóstico informativo de curadoria cosmética. Todos os produtos são 100% originais e importados."}
-                </span>
+              {/* Aviso em destaque no final da rotina */}
+              <div className="bg-amber-50/90 border border-amber-300 border-l-4 border-l-amber-500 rounded-2xl p-5 sm:p-6 flex items-start gap-3.5 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="w-5 h-5 text-amber-600" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-900">
+                    Aviso Importante
+                  </p>
+                  <p className="text-sm sm:text-base font-medium text-amber-950 leading-relaxed">
+                    {curatedResult.disclaimer ||
+                      "Esta é uma sugestão cosmética da curadoria da loja e não substitui uma consulta com dermatologista (especialmente em casos de melasma persistente, acne moderada/grave, rosácea ou gestação)."}
+                  </p>
+                </div>
               </div>
             </div>
           )}
